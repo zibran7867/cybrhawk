@@ -2727,23 +2727,39 @@
         min-height: 1400px;
     }
 
-    .industry-recognition .ir__grid,
-    .industry-recognition .ir__awards {
+    .industry-recognition .ir__grid {
         grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
         gap: 72px;
     }
 
-    /* The seals sit on the dashed rule and break out of it. */
+    /* Awards span the full width under a dashed rule, title above the seals. */
     .industry-recognition .ir__awards {
-        display: grid;
         border-top: 1px dashed var(--ir-rule);
     }
 
     .industry-recognition .ir__awards .ir__group-title {
         padding-top: 40px;
     }
+}
 
-    .industry-recognition .ir__seals {
-        margin-top: calc(var(--ir-seal) * -0.2);
+/* One row of seals from 768px, however many awards there are: each seal
+   fills its column up to its 260px design size, and everything inside it
+   scales with --ir-seal. Needs container units; without them the seals
+   keep their fixed size and wrap. */
+@supports (width: 1cqi) {
+    @media (min-width: 768px) {
+        .industry-recognition .ir__seals {
+            grid-template-columns: none;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+        }
+
+        .industry-recognition .ir__seal-item {
+            container-type: inline-size;
+        }
+
+        .industry-recognition .ir__award {
+            --ir-seal: min(260px, 100cqi);
+        }
     }
 }
