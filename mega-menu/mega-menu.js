@@ -560,6 +560,14 @@
         alt: "Cybersecurity Breakthrough Award 2026",
         src: "https://cybrhawk.com/wp-content/uploads/2026/10/Cybersecurity_Breakthrough_Award-Badge_2026.webp"
       },
+      {
+        alt: "MSSP Alert",
+        src: "https://cybrhawk.com/wp-content/uploads/2026/12/mssp-alert.webp"
+      },
+      {
+        alt: "Info tech champion",
+        src: "https://cybrhawk.com/wp-content/uploads/2026/12/info-tech-champion.webp"
+      },
     ];
 
     // Build the entity at runtime ("&#" + code + ";") instead of writing
