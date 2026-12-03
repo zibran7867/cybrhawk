@@ -1,5 +1,5 @@
 /* =====================================================================
-   CybrHawk — Cybersecurity Services page, sections 01–10
+   CybrHawk - Cybersecurity Services page, sections 01–10
    ---------------------------------------------------------------------
    The Elementor container markup is fixed, so this script injects each
    section's markup into its own empty container and pairs with
@@ -20,14 +20,14 @@
    stopping the others.
 
    "The Watch Floor": every service belongs to a mode that says when it
-   works for you — Prepare (before an attack), Defend (every hour), Respond
+   works for you - Prepare (before an attack), Defend (every hour), Respond
    (when something gets through), Support (across every stage). The mode
    is both the page's structure and its colour: an element with
    `cs-mode--<mode>` sets --cs-tone and --cs-tone-ink, which its lights,
    chips and numbers read. A mode is never shown by colour alone; its
    label always travels with it. Red means Respond and nothing else.
 
-   If a live class differs, change SECTIONS below — they are the only
+   If a live class differs, change SECTIONS below - they are the only
    selectors this file touches (service.css is scoped to the same
    classes, so rename it there too).
    ===================================================================== */
@@ -62,7 +62,7 @@
      The copy is a DRAFT for business approval. Every open item carries a
      // TODO: beside it. Curly apostrophes (’) throughout.
 
-     Every CTA and phone link carries data-cs-cta="<placement>" for click
+     Every CTA carries data-cs-cta="<placement>" for click
      tracking in GTM.
      -------------------------------------------------------------------- */
   var CONTENT = {
@@ -80,7 +80,7 @@
       eyebrow: "Cybersecurity Services",
       // From the homepage card. Line 2 is the accent.
       title: "Expertise when and where\n[[your organization needs it.]]",
-      text: "Eight services, one accountable team. CybrHawk analysts, responders, and assessors work alongside your staff — watching your environment around the clock, preparing you before an attack, and standing with you when one gets through.",
+      text: "Eight services, one accountable team. CybrHawk analysts, responders, and assessors work alongside your staff - watching your environment around the clock, preparing you before an attack, and standing with you when one gets through.",
       // From the homepage card.
       tagline: ["Expertise.", "Readiness.", "Resilience."],
       primary: { label: "Talk to a Security Expert", href: "https://cybrhawk.com/contact/" },
@@ -113,10 +113,10 @@
       // The order here numbers the services (01–08) everywhere on the page.
       // id: the service's key; its detail block on this page is #cs-<id>.
       rows: [
-        { id: "soc",        name: "24/7 Managed SOC",                      summary: "Continuous monitoring, triage, and response — around the clock.",   mode: "defend",  status: "24/7", href: "#cs-soc" },
-        { id: "ir",         name: "Incident Response & Digital Forensics", summary: "Contain, investigate, and recover — with evidence that holds up.",  mode: "respond", status: "",     href: "#cs-ir" },
+        { id: "soc",        name: "24/7 Managed SOC",                      summary: "Continuous monitoring, triage, and response - around the clock.",   mode: "defend",  status: "24/7", href: "#cs-soc" },
+        { id: "ir",         name: "Incident Response & Digital Forensics", summary: "Contain, investigate, and recover - with evidence that holds up.",  mode: "respond", status: "",     href: "#cs-ir" },
         { id: "ccc",        name: "Cyber Command Center",                  summary: "One operational picture for your leadership and security teams.",   mode: "defend",  status: "24/7", href: "#cs-ccc" },
-        { id: "risk",       name: "Risk Assessments",                      summary: "Know which risks matter most to your business — and why.",          mode: "prepare", status: "",     href: "#cs-risk" },
+        { id: "risk",       name: "Risk Assessments",                      summary: "Know which risks matter most to your business - and why.",          mode: "prepare", status: "",     href: "#cs-risk" },
         { id: "pentest",    name: "Penetration Testing",                   summary: "Find the paths an attacker would take, before they do.",            mode: "prepare", status: "",     href: "#cs-pentest" },
         { id: "assess",     name: "Security Assessments",                  summary: "An honest measure of your controls, architecture, and posture.",    mode: "prepare", status: "",     href: "#cs-assess" },
         { id: "compliance", name: "Compliance Readiness",                  summary: "Get audit-ready, and stay that way.",                               mode: "prepare", status: "",     href: "#cs-compliance" },
@@ -152,7 +152,7 @@
       ],
       support: {
         label: "SUPPORT · ACROSS EVERY STAGE",
-        text: "Professional Services — the specialists behind every stage, from planning and deployment to day-to-day operations.",
+        text: "Professional Services - the specialists behind every stage, from planning and deployment to day-to-day operations.",
         link: { label: "Explore Professional Services", href: "#cs-pro" }
       },
       // Rides the loop arrow (Respond back to Prepare) on wide screens, and
@@ -163,11 +163,11 @@
     defend: {
       eyebrow: "Defend · Around the Clock",
       title: "Eyes on your environment,\n[[every hour of every day.]]",
-      text: "Attackers don’t keep office hours, and neither do we. Our analysts watch, investigate, and act — and our command center keeps everyone working from the same picture.",
+      text: "Attackers don’t keep office hours, and neither do we. Our analysts watch, investigate, and act - and our command center keeps everyone working from the same picture.",
       soc: {
         icon: "headset",
         title: "24/7 Managed SOC",
-        text: "Our analysts monitor your environment continuously, separate real threats from noise, and act on them — so your team isn’t left sorting alerts at 3 a.m.",
+        text: "Our analysts monitor your environment continuously, separate real threats from noise, and act on them - so your team isn’t left sorting alerts at 3 a.m.",
         list: [
           "Continuous monitoring across endpoints, network, cloud, and identity",
           "Alert triage and investigation by experienced analysts",
@@ -184,7 +184,7 @@
       ccc: {
         icon: "command",
         title: "Cyber Command Center",
-        text: "A single operational view of your security — threats, incidents, exposure, and response — shared by your leadership and ours, so decisions are made on the same facts.",
+        text: "A single operational view of your security - threats, incidents, exposure, and response - shared by your leadership and ours, so decisions are made on the same facts.",
         list: [
           "Live view of active threats and open incidents",
           "Coordinated escalation and decision-making during major events",
@@ -202,10 +202,6 @@
       eyebrow: "Respond · When It Matters",
       title: "When something gets through,\n[[call in the responders.]]",
       text: "Our incident responders contain the threat, uncover how it happened, and help you recover. Our forensic investigators preserve the evidence your legal, insurance, and regulatory teams will ask for.",
-      // Same number and treatment as the IR page.
-      // TODO: swap in the dedicated 24/7 IR hotline if one exists.
-      emergency: { label: "Get Emergency Help: 954-324-4750", href: "tel:+19543244750" },
-      secondary: { label: "Explore Incident Response", href: "https://cybrhawk.com/incident-response/" },
       // Two case files. tab: the folder-tab label (decoration; the h3 names it).
       files: [
         { tab: "IR", icon: "shield-refresh", title: "Incident Response",
@@ -228,7 +224,7 @@
     prepare: {
       eyebrow: "Prepare · Before an Attack",
       title: "Know where you stand\n[[before an attacker does.]]",
-      text: "Clear, prioritized findings — not a stack of reports. Each assessment ends with what to fix first and how.",
+      text: "Clear, prioritized findings - not a stack of reports. Each assessment ends with what to fix first and how.",
       labels: { lookAt: "What we look at", get: "What you get" },
       // id must match a board row: it gives the sheet its number and anchor.
       items: [
@@ -254,7 +250,7 @@
     pentest: {
       mode: "prepare",
       title: "Penetration Testing",
-      text: "HawkStrike combines autonomous testing with expert-led engagements to find the paths an attacker would take — and shows you how to close them.",
+      text: "HawkStrike combines autonomous testing with expert-led engagements to find the paths an attacker would take - and shows you how to close them.",
       // TODO: HawkStrike page URL (empty hides the button).
       button: { label: "Explore HawkStrike", href: "" }
     },
@@ -282,7 +278,7 @@
       text: "",
       steps: [
         { title: "Scope",   text: "We learn your environment, priorities, and constraints, and agree on what success looks like." },
-        { title: "Assess",  text: "We establish a baseline — where you’re exposed and what to fix first." },
+        { title: "Assess",  text: "We establish a baseline - where you’re exposed and what to fix first." },
         { title: "Operate", text: "We deliver the service with clear owners, regular reporting, and no surprises." },
         { title: "Improve", text: "We review results with you and adjust as your business and the threats change." }
       ],
@@ -382,10 +378,6 @@
     check:
       '<path d="m6.6 12.4 3.6 3.6 7.2-7.6"/>',
 
-    // From incident-response.js
-    phone:
-      '<path d="M5.2 3.6h3.2l1.6 4-2 1.3a10.6 10.6 0 0 0 5.1 5.1l1.3-2 4 1.6v3.2a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 3.2 5.8a2 2 0 0 1 2-2.2z"/>',
-
     // New for this page
     // A magnifier over a document: evidence, examined.
     forensics:
@@ -463,12 +455,6 @@
     return nl2br(s).replace(/\[\[(.+?)\]\]/g, function (_, run) {
       return '<span class="cs-accent">' + run + "</span>";
     });
-  }
-
-  // A phone number at the end of a label is set in tabular figures, so
-  // its digits line up.
-  function phoneText(s) {
-    return esc(s).replace(/(\+?\d[\d\s().-]{6,}\d)\s*$/, '<span class="cs-num">$1</span>');
   }
 
   function pad(n) {
@@ -593,20 +579,15 @@
     );
   }
 
-  /* kind: "primary" (solid blue), "ghost" (blue outline, light grounds),
-     "ghost-dark" (white outline, dark grounds), "respond" (the emergency
-     fill). A tel: link leads with the phone glyph; anything else ends on
-     the arrow. No href, no button: an empty or "#" link would only
-     reload the page. */
+  /* kind: "primary" (solid blue) or "ghost-dark" (white outline, dark
+     grounds); both end on the arrow. No href, no button: an empty or "#"
+     link would only reload the page. */
   function button(b, kind, placement) {
     if (!b || !b.label || !b.href || b.href === "#") return "";
-    var tel = /^tel:/i.test(b.href);
     return (
       '<a class="cs-btn cs-btn--' + kind + '" href="' + esc(b.href) + '" ' +
         'data-cs-cta="' + esc(placement) + '">' +
-        (tel ? icon("phone") : "") +
-        '<span class="cs-btn__label">' + phoneText(b.label) + "</span>" +
-        (tel ? "" : ARROW) +
+        '<span class="cs-btn__label">' + esc(b.label) + "</span>" + ARROW +
       "</a>"
     );
   }
@@ -1065,8 +1046,8 @@
 
   /* ---- 05 · Respond ---------------------------------------------------------
      Active-incident territory, so red appears, but only on the eyebrow
-     light, the section's top rule, the mode chip and the emergency
-     button. The copy column sticks on desktop beside two case files.
+     light, the section's top rule and the mode chip. The copy column
+     sticks on desktop beside two case files.
      Deliberately shorter than the IR page: it summarises and links out.
      -------------------------------------------------------------------- */
   function buildRespond(host, c) {
@@ -1095,9 +1076,6 @@
       );
     }).join("");
 
-    var actions = button(c.emergency, "respond", "respond-call") +
-                  button(c.secondary, "ghost", "respond-ir");
-
     mount(
       host,
       '<div class="' + rootClass("cs-rs") + ' cs-mode--respond" id="cs-ir">' +
@@ -1105,7 +1083,6 @@
           '<div class="cs-rs__lede">' +
             head({ id: "cs-respond-title", tag: serviceTag("ir"), eyebrow: c.eyebrow,
                    title: c.title, sub: c.text, align: "start" }) +
-            (actions ? '<div class="cs-rs__actions cs-reveal"' + at(1) + ">" + actions + "</div>" : "") +
           "</div>" +
           (files ? '<div class="cs-rs__files">' + files + "</div>" : "") +
         "</div>" +

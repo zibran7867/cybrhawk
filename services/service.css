@@ -55,8 +55,7 @@
   --cs-defend: #1e40af;                 /* dark blue: 8.7:1 white, 8.3:1 tint */
   --cs-defend-ink: #1e40af;
   --cs-defend-on-dark: #60a5fa;         /* 7.2:1 navy, 6.9:1 navy-2 */
-  --cs-respond: #d92d2d;                /* the emergency fill and rule: white on it 4.8:1; 4.8:1 on white */
-  --cs-respond-hover: #b82222;          /* white on it 6.4:1 */
+  --cs-respond: #d92d2d;                /* the Respond rule and lights: 4.8:1 on white */
   --cs-respond-ink: #c42525;            /* 5.8:1 white, 5.5:1 tint */
   --cs-respond-on-dark: #ff7a7a;        /* 7.2:1 navy, 7.0:1 navy-2 */
   --cs-support: #5b6478;                /* 5.9:1 white, 5.6:1 tint */
@@ -232,12 +231,6 @@
 /* Set by [[double brackets]] in any title. */
 .cs-section .cs-accent {
   color: var(--cs-c-accent);
-}
-
-/* A phone number's digits, in tabular figures so they line up. */
-.cs-section .cs-num {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
 }
 
 /* Anchor targets clear the sticky site header. */
@@ -419,9 +412,8 @@
 }
 
 /* ---- Buttons --------------------------------------------------------------
-   Solid blue is the action everywhere; the ghosts are its quiet twins on
-   light and dark; red is the emergency call and nothing else. All lift
-   2px on a real hover.
+   Solid blue is the action everywhere; the ghost is its quiet twin on
+   dark grounds. Both lift 2px on a real hover.
    ----------------------------------------------------------------------- */
 .cs-section .cs-btn {
   display: inline-flex;
@@ -464,20 +456,6 @@
   text-decoration: none;
 }
 
-.cs-section .cs-btn--ghost {
-  background: transparent;
-  border-color: var(--cs-accent-ink);
-  color: var(--cs-accent-ink);
-}
-
-.cs-section .cs-btn--ghost:hover,
-.cs-section .cs-btn--ghost:focus {
-  background: var(--cs-accent-soft);
-  border-color: var(--cs-accent-ink);
-  color: var(--cs-accent-ink);
-  text-decoration: none;
-}
-
 /* White at 55% on ink is about 7:1, well over 3:1 for the outline. */
 .cs-section .cs-btn--ghost-dark {
   background: transparent;
@@ -493,29 +471,9 @@
   text-decoration: none;
 }
 
-/* The IR page's emergency treatment: hover darkens, never moves. */
-.cs-section .cs-btn--respond {
-  background: var(--cs-respond);
-  border-color: var(--cs-respond);
-  color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 10px 26px rgba(217, 45, 45, 0.22);
-}
-
-.cs-section .cs-btn--respond:hover,
-.cs-section .cs-btn--respond:focus {
-  background: var(--cs-respond-hover);
-  border-color: var(--cs-respond-hover);
-  color: #ffffff;
-  text-decoration: none;
-}
-
 @media (hover: hover) {
   .cs-section .cs-btn:hover {
     transform: translateY(-2px);
-  }
-  .cs-section .cs-btn--respond:hover {
-    transform: none;
   }
 }
 
@@ -1727,8 +1685,7 @@
 
 /* =====================================================================
    05 · Respond (.cs-respond → .cs-rs)
-   Red only on the eyebrow light, the top rule, the mode chip and the
-   emergency button.
+   Red only on the eyebrow light, the top rule and the mode chip.
    ===================================================================== */
 .cs-section.cs-respond {
   background-color: var(--cs-bg);
@@ -1754,13 +1711,6 @@
 
 .cs-respond .cs-rs__lede .cs-head {
   margin-bottom: 0;
-}
-
-.cs-respond .cs-rs__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: clamp(28px, 3vw, 36px);
 }
 
 @media (min-width: 1025px) {
@@ -1865,12 +1815,6 @@
   .cs-respond .cs-rs__inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
-  }
-}
-
-@media (max-width: 520px) {
-  .cs-respond .cs-rs__actions .cs-btn {
-    width: 100%;
   }
 }
 
