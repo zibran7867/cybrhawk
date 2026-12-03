@@ -1,0 +1,2583 @@
+/* =====================================================================
+   CybrHawk — Cybersecurity Services page styles
+   (markup injected by service.js, sections 01–10)
+
+   Every rule is scoped under a section container. The shared tokens and
+   primitives sit on `.cs-section`, which the script adds to each
+   container it builds into (plus `.cs-section--dark` on the three dark
+   grounds); the per-section blocks below also name the container's own
+   class (.cs-hero, .cs-board, …), so nothing leaks onto the page.
+
+   Order: tokens, modes, shared primitives (reset, shell, header, type,
+   chip, tag, buttons, reveal, focus), then one block per section in page
+   order, each with its own responsive and reduced-motion rules.
+
+   The palette and type follow the homepage: Figtree throughout (the
+   site font, inherited), navy #0d1330 for dark grounds and headings,
+   blue #3b52f6 for action, and white or the #f8f9fd tint for light
+   grounds.
+
+   Every service belongs to a mode (Prepare, Defend, Respond, Support);
+   an element with `cs-mode--<mode>` sets --cs-tone (lights, rules,
+   graphics) and --cs-tone-ink (small coloured text), and both swap to
+   their on-dark values on a dark ground. Prepare and Defend are two
+   blues; a mode always travels with its label, never colour alone. Red
+   is Respond and nothing else.
+
+   Specificity: Elementor's page CSS writes selectors up to (0,4,0), but
+   it never targets the injected markup, which carries its own classes.
+   The only Elementor wrappers styled here are the container itself and
+   its .e-con-inner, and those rules carry an extra class to win.
+
+   Background images: Elementor's lazy-load blanks background-image on
+   containers below the fold until they near the viewport, so anything
+   drawn with a gradient also declares a solid background-color first.
+
+   Contrast: ratios beside the tokens were measured with the WCAG
+   relative-luminance formula. Text needs 4.5:1, UI parts and graphics
+   3:1.
+   ===================================================================== */
+
+.cs-section {
+  /* Tweak to rebrand */
+  /* Brand / action */
+  --cs-accent: #3b52f6;                 /* the homepage blue: buttons, links, title accents. 5.6:1 on white, 5.4:1 on the tint; white on it 5.6:1 */
+  --cs-accent-hover: #2b40e0;           /* white on it 7.2:1 */
+  --cs-accent-ink: #2b40e0;             /* blue AS TEXT on light: 7.2:1 on white, 6.9:1 on the tint */
+  --cs-accent-soft: #eef1ff;
+  --cs-accent-on-dark: #60a5fa;         /* 7.2:1 on #0d1330, 6.9:1 on #0b1736 */
+
+  /* Modes: a signal (fills, graphics), an ink (small text on light) and
+     an on-dark ink. */
+  --cs-prepare: #3b52f6;                /* 5.6:1 white, 5.4:1 tint */
+  --cs-prepare-ink: #2b40e0;            /* 7.2:1 white, 6.9:1 tint */
+  --cs-prepare-on-dark: #a5b4fc;        /* 9.1:1 navy, 8.9:1 navy-2 */
+  --cs-defend: #1e40af;                 /* dark blue: 8.7:1 white, 8.3:1 tint */
+  --cs-defend-ink: #1e40af;
+  --cs-defend-on-dark: #60a5fa;         /* 7.2:1 navy, 6.9:1 navy-2 */
+  --cs-respond: #d92d2d;                /* the emergency fill and rule: white on it 4.8:1; 4.8:1 on white */
+  --cs-respond-hover: #b82222;          /* white on it 6.4:1 */
+  --cs-respond-ink: #c42525;            /* 5.8:1 white, 5.5:1 tint */
+  --cs-respond-on-dark: #ff7a7a;        /* 7.2:1 navy, 7.0:1 navy-2 */
+  --cs-support: #5b6478;                /* 5.9:1 white, 5.6:1 tint */
+  --cs-support-ink: #4a5266;            /* 7.8:1 white, 7.4:1 tint */
+  --cs-support-on-dark: #9aa3bd;        /* 7.2:1 navy, 7.0:1 navy-2 */
+
+  /* Grounds and neutrals (the homepage's) */
+  --cs-ink: #0d1330;                    /* navy: dark grounds */
+  --cs-ink-2: #0b1736;
+  --cs-bg-tint: #f8f9fd;                /* light grey ground */
+  --cs-bg: #ffffff;
+  --cs-heading: #0d1330;                /* 18.2:1 white, 17.3:1 tint */
+  --cs-text: #5b6478;                   /* body grey: 5.9:1 white, 5.6:1 tint */
+  --cs-on-dark: #ffffff;                /* 18.2:1 navy, 17.7:1 navy-2 */
+  --cs-on-dark-body: #c3cadb;           /* 11.1:1 navy, 10.8:1 navy-2 */
+  --cs-on-dark-muted: #9aa3bd;          /* 7.2:1 navy, 7.0:1 navy-2. Nothing dimmer for real copy on dark */
+  --cs-border: #e8ebf3;
+  --cs-border-dark: rgba(255, 255, 255, 0.10);
+
+  /* Type: Figtree, inherited from the site, as on the homepage. */
+  --cs-body-size: clamp(16px, 1.35vw, 18px);
+
+  /* Shape and space */
+  --cs-shadow: 0 1px 2px rgba(13, 19, 48, 0.04),
+               0 8px 24px rgba(13, 19, 48, 0.05);
+  --cs-shadow-hover: 0 2px 4px rgba(13, 19, 48, 0.05),
+                     0 16px 38px rgba(13, 19, 48, 0.10);
+  --cs-radius: 14px;
+  --cs-radius-sm: 8px;
+  --cs-measure: 1320px;
+  --cs-gutter: 24px;                    /* 22px ≤980px, 18px ≤520px */
+  --cs-pad-y: clamp(56px, 7vw, 104px);
+  --cs-gap: clamp(16px, 1.6vw, 24px);
+
+  /* The theme header sits over the top of the page (positioned absolutely,
+     as on the IR, UCD and HawkINT pages), so the hero clears its height
+     before any content. Measured on cybrhawk.com: at most 90px on phones,
+     102px on tablets, 100px + 1.5vw on desktop. If this template's header
+     does not overlay, set 0px. */
+  --cs-header-offset: 90px;
+
+  /* Roles: what the shared primitives paint with. Light by default;
+     .cs-section--dark swaps them. */
+  --cs-c-heading: var(--cs-heading);
+  --cs-c-body: var(--cs-text);
+  --cs-c-eyebrow: var(--cs-accent-ink);
+  --cs-c-border: var(--cs-border);
+  --cs-c-accent: var(--cs-accent);      /* [[accent]] runs in titles (large text) */
+  --cs-c-link: var(--cs-accent-ink);
+  --cs-c-focus: rgba(59, 82, 246, 0.45);
+
+  /* Per section or per item; the mode classes below set both. */
+  --cs-tone: var(--cs-accent);
+  --cs-tone-ink: var(--cs-accent-ink);
+}
+
+.cs-section {
+  position: relative;
+  background-color: var(--cs-bg);
+}
+
+/* Dark grounds (01, 04, 07). Cards on them are translucent with a
+   hairline and no drop shadow. */
+.cs-section.cs-section--dark {
+  --cs-c-heading: var(--cs-on-dark);
+  --cs-c-body: var(--cs-on-dark-body);
+  --cs-c-eyebrow: var(--cs-accent-on-dark);
+  --cs-c-border: var(--cs-border-dark);
+  --cs-c-accent: var(--cs-accent-on-dark);
+  --cs-c-link: var(--cs-accent-on-dark);
+  --cs-c-focus: rgba(96, 165, 250, 0.7);
+  --cs-tone: var(--cs-accent-on-dark);
+  --cs-tone-ink: var(--cs-accent-on-dark);
+  background-color: var(--cs-ink);
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .cs-section {
+    --cs-header-offset: 102px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .cs-section {
+    --cs-header-offset: calc(100px + 1.5vw);
+  }
+}
+
+@media (max-width: 980px) {
+  .cs-section {
+    --cs-gutter: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-section {
+    --cs-gutter: 18px;
+  }
+}
+
+/* The site's Additional CSS gives every .e-con-inner 0.5% side padding
+   and no max-width; both are reset so the shell alone sets the measure. */
+.cs-section.e-con > .e-con-inner {
+  width: 100%;
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ---- Modes --------------------------------------------------------------- */
+.cs-section .cs-mode--prepare { --cs-tone: var(--cs-prepare); --cs-tone-ink: var(--cs-prepare-ink); }
+.cs-section .cs-mode--defend  { --cs-tone: var(--cs-defend);  --cs-tone-ink: var(--cs-defend-ink); }
+.cs-section .cs-mode--respond { --cs-tone: var(--cs-respond); --cs-tone-ink: var(--cs-respond-ink); }
+.cs-section .cs-mode--support { --cs-tone: var(--cs-support); --cs-tone-ink: var(--cs-support-ink); }
+
+.cs-section.cs-section--dark .cs-mode--prepare { --cs-tone: var(--cs-prepare-on-dark); --cs-tone-ink: var(--cs-prepare-on-dark); }
+.cs-section.cs-section--dark .cs-mode--defend  { --cs-tone: var(--cs-defend-on-dark);  --cs-tone-ink: var(--cs-defend-on-dark); }
+.cs-section.cs-section--dark .cs-mode--respond { --cs-tone: var(--cs-respond-on-dark); --cs-tone-ink: var(--cs-respond-on-dark); }
+.cs-section.cs-section--dark .cs-mode--support { --cs-tone: var(--cs-support-on-dark); --cs-tone-ink: var(--cs-support-on-dark); }
+
+/* ---- Reset -------------------------------------------------------------
+   The theme styles bare elements (p margins, list bullets, heading
+   fonts). :where() adds no weight, so this sits at (0,2,0): above any
+   element or kit rule, below every component rule that follows it.
+   ----------------------------------------------------------------------- */
+.cs-section .cs-root :where(h1, h2, h3, h4, p, ul, ol, li, figure) {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+}
+
+.cs-section .cs-root :where(ul, ol) {
+  list-style: none;
+}
+
+.cs-section .cs-root {
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+}
+
+.cs-section .cs-root,
+.cs-section .cs-root *,
+.cs-section .cs-root *::before,
+.cs-section .cs-root *::after {
+  box-sizing: border-box;
+}
+
+/* ---- Shell ------------------------------------------------------------- */
+.cs-section .cs-shell {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--cs-measure) + 2 * var(--cs-gutter));
+  margin: 0 auto;
+  padding: var(--cs-pad-y) var(--cs-gutter);
+}
+
+/* Read by screen readers, never shown. */
+.cs-section .cs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Set by [[double brackets]] in any title. */
+.cs-section .cs-accent {
+  color: var(--cs-c-accent);
+}
+
+/* A phone number's digits, in tabular figures so they line up. */
+.cs-section .cs-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Anchor targets clear the sticky site header. */
+.cs-section .cs-bd,
+.cs-section .cs-df__panel,
+.cs-section .cs-rs,
+.cs-section .cs-pp__sheet,
+.cs-section .cs-pt,
+.cs-section .cs-ps {
+  scroll-margin-top: 96px;
+}
+
+/* A link moves focus to its target (tabindex="-1") so the keyboard
+   carries on from there; the block itself needs no ring. */
+.cs-section [tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---- Headings ------------------------------------------------------------
+   Figtree 700, as on the homepage. Never 800 or 900: the site loads
+   Figtree only up to 700, and anything heavier falls back to Helvetica.
+   ----------------------------------------------------------------------- */
+.cs-section .cs-hr__title,
+.cs-section .cs-head__title,
+.cs-section .cs-bd__name,
+.cs-section .cs-tr__num,
+.cs-section .cs-ps__numeral {
+  font-family: inherit;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+/* ---- Section header ---------------------------------------------------- */
+.cs-section .cs-head {
+  max-width: 760px;
+  margin: 0 auto clamp(36px, 4.4vw, 64px);
+  text-align: center;
+}
+
+.cs-section .cs-head--start {
+  max-width: 720px;
+  margin-left: 0;
+  text-align: left;
+}
+
+/* The homepage eyebrow (700, spaced capitals, in the accent), led by an
+   8px square in the section's tone. The square is pinned to the first
+   line, so it stays put if the eyebrow wraps. */
+.cs-section .cs-eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cs-c-eyebrow);
+}
+
+.cs-section .cs-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: calc(0.75em - 4px);
+  background: var(--cs-tone);
+}
+
+.cs-section .cs-head:not(.cs-head--start) .cs-eyebrow {
+  justify-content: center;
+}
+
+.cs-section .cs-head__title {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -1.2px;
+  color: var(--cs-c-heading);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.cs-section .cs-head__sub {
+  margin: 20px 0 0;
+  font-size: var(--cs-body-size);
+  line-height: 1.65;
+  color: var(--cs-c-body);
+  text-wrap: pretty;
+}
+
+.cs-section .cs-head:not(.cs-head--start) .cs-head__sub {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 640px;
+}
+
+/* ---- Mode chip, status, tag ---------------------------------------------
+   The chip's border is its ink, so the outline meets 3:1 wherever the
+   text meets 4.5:1.
+   ----------------------------------------------------------------------- */
+.cs-section .cs-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cs-tone-ink);
+}
+
+.cs-section .cs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--cs-tone-ink);
+}
+
+/* The "on watch" light. Static everywhere but the hero. */
+.cs-section .cs-live {
+  flex: none;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cs-tone);
+}
+
+.cs-section .cs-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 18px;
+}
+
+.cs-section .cs-tag__num {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-tone-ink);
+}
+
+.cs-section .cs-tag__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  border: 1px solid var(--cs-c-border);
+  border-radius: var(--cs-radius-sm);
+  color: var(--cs-tone-ink);
+}
+
+.cs-section .cs-tag__icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* ---- Buttons --------------------------------------------------------------
+   Solid blue is the action everywhere; the ghosts are its quiet twins on
+   light and dark; red is the emergency call and nothing else. All lift
+   2px on a real hover.
+   ----------------------------------------------------------------------- */
+.cs-section .cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+              border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cs-section .cs-btn svg {
+  flex: none;
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.cs-section .cs-btn--primary {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(59, 82, 246, 0.24);
+}
+
+.cs-section .cs-btn--primary:hover,
+.cs-section .cs-btn--primary:focus {
+  background: var(--cs-accent-hover);
+  border-color: var(--cs-accent-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.cs-section .cs-btn--ghost {
+  background: transparent;
+  border-color: var(--cs-accent-ink);
+  color: var(--cs-accent-ink);
+}
+
+.cs-section .cs-btn--ghost:hover,
+.cs-section .cs-btn--ghost:focus {
+  background: var(--cs-accent-soft);
+  border-color: var(--cs-accent-ink);
+  color: var(--cs-accent-ink);
+  text-decoration: none;
+}
+
+/* White at 55% on ink is about 7:1, well over 3:1 for the outline. */
+.cs-section .cs-btn--ghost-dark {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+.cs-section .cs-btn--ghost-dark:hover,
+.cs-section .cs-btn--ghost-dark:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffffff;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* The IR page's emergency treatment: hover darkens, never moves. */
+.cs-section .cs-btn--respond {
+  background: var(--cs-respond);
+  border-color: var(--cs-respond);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(217, 45, 45, 0.22);
+}
+
+.cs-section .cs-btn--respond:hover,
+.cs-section .cs-btn--respond:focus {
+  background: var(--cs-respond-hover);
+  border-color: var(--cs-respond-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .cs-section .cs-btn:hover {
+    transform: translateY(-2px);
+  }
+  .cs-section .cs-btn--respond:hover {
+    transform: none;
+  }
+}
+
+/* A quiet text link whose arrow slides on hover. */
+.cs-section .cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--cs-c-link);
+  text-decoration: none;
+}
+
+.cs-section .cs-link svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+.cs-section .cs-link:hover,
+.cs-section .cs-link:focus {
+  color: var(--cs-c-link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cs-section .cs-link:hover svg,
+.cs-section .cs-link:focus-visible svg {
+  transform: translateX(4px);
+}
+
+/* ---- Focus ------------------------------------------------------------- */
+.cs-section .cs-root a:focus-visible {
+  outline: 3px solid var(--cs-c-focus);
+  outline-offset: 3px;
+}
+
+/* ---- Scroll reveal ------------------------------------------------------
+   Builders mark what rises with .cs-reveal and an inline --i for the
+   stagger. The hero has its own load sequence instead (see 01).
+   ----------------------------------------------------------------------- */
+.cs-section .is-animated .cs-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 0.07s);
+}
+
+.cs-section .is-animated.is-visible .cs-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-section .is-animated .cs-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .cs-section .cs-btn,
+  .cs-section .cs-link svg {
+    transition: none;
+  }
+  .cs-section .cs-btn:hover,
+  .cs-section .cs-btn:focus,
+  .cs-section .cs-link:hover svg,
+  .cs-section .cs-link:focus-visible svg {
+    transform: none;
+  }
+}
+
+
+/* =====================================================================
+   01 · Hero (.cs-hero → .cs-hr)
+   ===================================================================== */
+.cs-section.cs-hero {
+  background-color: var(--cs-ink);
+  background-image: linear-gradient(180deg, var(--cs-ink) 0%, var(--cs-ink-2) 100%);
+}
+
+/* The console's glow reaches past the section edge. */
+.cs-hero .cs-hr {
+  overflow: clip;
+}
+
+.cs-hero .cs-hr__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 4vw, 72px);
+  min-height: min(88vh, 860px);
+  padding-top: calc(var(--cs-header-offset) + clamp(16px, 2vw, 32px));
+  padding-bottom: clamp(48px, 5vw, 80px);
+}
+
+/* Side by side (≥1025px), the hero has to fit a laptop screen, which is
+   wide but short: 1920 × 1080 at 125% scaling leaves about 1536 × 650.
+   The copy takes the wider column so each headline line stays on one
+   line, and the H1 is also capped by the screen's height, so the
+   buttons sit above the fold. */
+@media (min-width: 1025px) {
+  .cs-hero .cs-hr__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+  /* .cs-hr in each selector: these come before the base rules below. */
+  .cs-hero .cs-hr .cs-hr__copy {
+    max-width: 720px;
+  }
+  .cs-hero .cs-hr .cs-hr__title {
+    font-size: clamp(40px, 4.4vw, 64px);
+    font-size: min(64px, 7.6cqi, 8.6vh);
+  }
+  .cs-hero .cs-hr .cs-hr__text {
+    max-width: 600px;
+  }
+}
+
+/* A size container, so the H1 can be capped by the column's own width
+   (cqi) and the longest word always fits. */
+.cs-hero .cs-hr__copy {
+  max-width: 620px;
+  container-type: inline-size;
+}
+
+.cs-hero .cs-hr__title {
+  margin: 0;
+  /* Before container units: a size the longest word fits at. */
+  font-size: clamp(34px, 5vw, 64px);
+  font-size: min(clamp(32px, 5.2vw, 68px), 14.5cqi);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--cs-on-dark);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.cs-hero .cs-hr__line {
+  display: block;
+}
+
+.cs-hero .cs-hr__text {
+  max-width: 560px;
+  margin-top: clamp(20px, 2vw, 28px);
+  font-size: var(--cs-body-size);
+  line-height: 1.65;
+  color: var(--cs-on-dark-body);
+  text-wrap: pretty;
+}
+
+.cs-hero .cs-hr__tagline {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  margin-top: 24px;
+}
+
+.cs-hero .cs-hr__word {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cs-on-dark);
+}
+
+.cs-hero .cs-hr__word + .cs-hr__word {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.cs-hero .cs-hr__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+/* ---- The coverage console --------------------------------------------------
+   The homepage card idiom on navy: a translucent panel with a hairline,
+   a header bar (the live light and the viewer's local time), then one
+   row per mode, each with its tone on a short rule down the left and
+   its services as chips. Decoration only (aria-hidden in the markup).
+   ----------------------------------------------------------------------- */
+.cs-hero .cs-hr__visual {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 540px;
+}
+
+/* One soft blue glow behind the console. */
+.cs-hero .cs-hr__visual::before {
+  content: "";
+  position: absolute;
+  inset: -18% -14%;
+  background: radial-gradient(closest-side, rgba(59, 82, 246, 0.28), rgba(59, 82, 246, 0));
+  pointer-events: none;
+}
+
+.cs-hero .cs-hr__console {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--cs-ink-2);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--cs-radius);
+  box-shadow: 0 30px 70px rgba(2, 6, 23, 0.5);
+}
+
+.cs-hero .cs-hr__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--cs-border-dark);
+}
+
+.cs-hero .cs-hr__watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cs-defend-on-dark);
+}
+
+.cs-hero .cs-hr__light {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cs-defend-on-dark);
+}
+
+.cs-hero .cs-hr__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cs-defend-on-dark);
+  opacity: 0;
+}
+
+.cs-hero .cs-hr__clock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cs-hero .cs-hr__time {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--cs-on-dark);
+}
+
+.cs-hero .cs-hr__local {
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cs-on-dark-muted);
+}
+
+.cs-hero .cs-hr__row {
+  position: relative;
+  padding: 12px 20px 14px 23px;
+}
+
+.cs-hero .cs-hr__row + .cs-hr__row {
+  border-top: 1px solid var(--cs-border-dark);
+}
+
+/* The mode's tone, as a short rule down the row's left edge. */
+.cs-hero .cs-hr__row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--cs-tone);
+}
+
+.cs-hero .cs-hr__row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.cs-hero .cs-hr__mode {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cs-tone-ink);
+}
+
+.cs-hero .cs-hr__when {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--cs-on-dark-muted);
+}
+
+.cs-hero .cs-hr__status {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--cs-tone-ink);
+}
+
+/* Defend's day: 24 lit hours, and a white marker on the current one. */
+.cs-hero .cs-hr__hours {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  height: 8px;
+  margin-top: 12px;
+}
+
+.cs-hero .cs-hr__hour {
+  display: block;
+  border-radius: 1px;
+  background: var(--cs-tone);
+}
+
+.cs-hero .cs-hr__now {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--cs-on-dark);
+  transform: translateX(-50%);
+}
+
+.cs-hero .cs-hr__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.cs-hero .cs-hr__chip {
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cs-on-dark-body);
+}
+
+/* ---- The watch comes on ---------------------------------------------------
+   One sequence on load, then quiet: the copy rises in its stagger (--d),
+   the console and its rows follow, Defend's 24 hours light in turn, and
+   the light starts a slow pulse that rests off screen.
+   ----------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-hero .cs-hr.is-animated .cs-hr__in {
+    animation: cs-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .cs-hero .cs-hr.is-animated .cs-hr__hour {
+    animation: cs-fade 0.3s ease both;
+    animation-delay: calc(900ms + var(--t, 0) * 25ms);
+  }
+
+  .cs-hero .cs-hr.is-animated .cs-hr__pulse {
+    animation: cs-pulse 2.8s ease-out 1.8s infinite;
+  }
+
+  .cs-hero .cs-hr.is-paused .cs-hr__pulse {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes cs-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes cs-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cs-pulse {
+  0%        { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (max-width: 1024px) {
+  .cs-hero .cs-hr__inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .cs-hero .cs-hr__copy {
+    max-width: 680px;
+  }
+  .cs-hero .cs-hr__visual {
+    justify-self: start;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-hero .cs-hr__bar {
+    padding: 12px 16px;
+  }
+  .cs-hero .cs-hr__row {
+    padding: 12px 16px 14px 19px;
+  }
+  .cs-hero .cs-hr__row::before {
+    top: 12px;
+    bottom: 14px;
+  }
+  .cs-hero .cs-hr__chip {
+    font-size: 12.5px;
+  }
+  .cs-hero .cs-hr__actions .cs-btn {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================================
+   02 · Service board (.cs-board → .cs-bd)
+   ===================================================================== */
+.cs-section.cs-board {
+  background-color: var(--cs-bg-tint);
+}
+
+/* Shared by the header row and every board row. */
+.cs-board .cs-bd__header,
+.cs-board .cs-bd__row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1.15fr) minmax(0, 1fr) 112px 24px;
+  align-items: center;
+  column-gap: clamp(16px, 2.2vw, 36px);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.cs-board .cs-bd__header {
+  padding-bottom: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cs-text);
+}
+
+.cs-board .cs-bd__list {
+  border-top: 1px solid var(--cs-border);
+  perspective: 1400px;
+}
+
+.cs-board .cs-bd__row {
+  position: relative;
+  padding-top: clamp(18px, 2vw, 26px);
+  padding-bottom: clamp(18px, 2vw, 26px);
+  border-bottom: 1px solid var(--cs-border);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+
+/* The rule turns to the row's tone on hover and focus: a 2px line laid
+   over the 1px rule, drawn from the left. */
+.cs-board .cs-bd__row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--cs-tone);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-board a.cs-bd__row:hover,
+.cs-board a.cs-bd__row:focus-visible {
+  background-color: rgba(255, 255, 255, 0.55);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cs-board a.cs-bd__row:hover::after,
+.cs-board a.cs-bd__row:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.cs-board .cs-bd__num {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-tone-ink);
+}
+
+.cs-board .cs-bd__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-width: 0;
+}
+
+.cs-board .cs-bd__name {
+  min-width: 0;
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--cs-heading);
+  overflow-wrap: break-word;
+}
+
+.cs-board .cs-bd__sum {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--cs-text);
+  text-wrap: pretty;
+}
+
+.cs-board .cs-bd__mode {
+  display: flex;
+}
+
+.cs-board .cs-bd__arrow {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--cs-text);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.cs-board .cs-bd__arrow svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.cs-board a.cs-bd__row:hover .cs-bd__arrow,
+.cs-board a.cs-bd__row:focus-visible .cs-bd__arrow {
+  color: var(--cs-tone-ink);
+  transform: translateX(4px);
+}
+
+.cs-board .cs-bd__row--static .cs-bd__arrow {
+  visibility: hidden;
+}
+
+/* The board turns in like split-flap panels, row by row, once. Only
+   transform and opacity move. */
+.cs-board .cs-bd.is-animated .cs-bd__item {
+  opacity: 0;
+  transform: rotateX(-90deg);
+  transform-origin: 50% 0;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.cs-board .cs-bd.is-animated .cs-bd__list.is-flipped .cs-bd__item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 980px) {
+  .cs-board .cs-bd__header {
+    display: none;
+  }
+  .cs-board .cs-bd__row {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num title mode"
+      "num sum   arrow";
+    align-items: start;
+    row-gap: 10px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .cs-board .cs-bd__num   { grid-area: num; padding-top: 0.5em; }
+  .cs-board .cs-bd__title { grid-area: title; }
+  .cs-board .cs-bd__sum   { grid-area: sum; }
+  .cs-board .cs-bd__mode  { grid-area: mode; justify-content: flex-end; }
+  .cs-board .cs-bd__arrow { grid-area: arrow; align-self: end; }
+}
+
+@media (max-width: 520px) {
+  .cs-board .cs-bd__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "num   mode"
+      "title title"
+      "sum   sum";
+    row-gap: 8px;
+  }
+  .cs-board .cs-bd__num {
+    align-self: center;
+    padding-top: 0;
+  }
+  .cs-board .cs-bd__arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-board .cs-bd.is-animated .cs-bd__item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .cs-board .cs-bd__row,
+  .cs-board .cs-bd__row::after,
+  .cs-board .cs-bd__arrow {
+    transition: none;
+  }
+  .cs-board a.cs-bd__row:hover .cs-bd__arrow,
+  .cs-board a.cs-bd__row:focus-visible .cs-bd__arrow {
+    transform: none;
+  }
+}
+
+
+/* =====================================================================
+   03 · Lifecycle (.cs-lifecycle → .cs-lc)
+   ===================================================================== */
+.cs-section.cs-lifecycle {
+  background-color: var(--cs-bg);
+}
+
+/* The loop and its caption stay inside the section. */
+.cs-lifecycle .cs-lc {
+  overflow: clip;
+}
+
+.cs-lifecycle .cs-lc__map {
+  position: relative;
+}
+
+.cs-lifecycle .cs-lc__cols {
+  display: grid;
+  /* Prepare holds four services, Respond one. */
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: var(--cs-gap);
+}
+
+.cs-lifecycle .cs-lc__col {
+  padding: 24px 4px 8px;
+  border-top: 3px solid var(--cs-tone);
+}
+
+/* The time label, led by its mode's square. */
+.cs-lifecycle .cs-lc__time {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cs-tone-ink);
+}
+
+.cs-lifecycle .cs-lc__time::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: calc(0.75em - 4px);
+  background: var(--cs-tone);
+}
+
+.cs-lifecycle .cs-lc__title {
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--cs-heading);
+}
+
+.cs-lifecycle .cs-lc__text {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--cs-text);
+  text-wrap: pretty;
+}
+
+.cs-lifecycle .cs-lc__links {
+  margin-top: 18px;
+}
+
+.cs-lifecycle .cs-lc__links li + li {
+  border-top: 1px solid var(--cs-border);
+}
+
+.cs-lifecycle .cs-lc__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--cs-heading);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cs-lifecycle .cs-lc__link svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--cs-accent-ink);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.cs-lifecycle .cs-lc__link:hover,
+.cs-lifecycle .cs-lc__link:focus-visible {
+  color: var(--cs-accent-ink);
+  text-decoration: none;
+}
+
+.cs-lifecycle .cs-lc__link:hover svg,
+.cs-lifecycle .cs-lc__link:focus-visible svg {
+  opacity: 1;
+  transform: none;
+}
+
+/* Support cuts across every stage: a tinted band under all three. */
+.cs-lifecycle .cs-lc__band {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px clamp(16px, 2vw, 28px);
+  margin-top: clamp(20px, 2.4vw, 32px);
+  padding: clamp(18px, 2vw, 24px) clamp(18px, 2.4vw, 32px);
+  background: var(--cs-bg-tint);
+  border-left: 3px solid var(--cs-tone);
+  border-radius: var(--cs-radius-sm);
+}
+
+.cs-lifecycle .cs-lc__band-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-bg);
+  color: var(--cs-tone-ink);
+}
+
+.cs-lifecycle .cs-lc__band-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cs-lifecycle .cs-lc__band-text {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--cs-heading);
+  text-wrap: pretty;
+}
+
+.cs-lifecycle .cs-lc__band .cs-link {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+/* The loop caption as text: for screen readers on wide screens (the
+   arrow carries it visibly there), and for everyone once it stacks. */
+.cs-lifecycle .cs-lc__caption {
+  margin-top: 18px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--cs-text);
+  text-align: center;
+}
+
+/* ---- The feedback loop (wide screens) -------------------------------------
+   Drawn over the top of the columns, from Respond back to Prepare. The
+   viewBox stretches with the row, so x = 873 and 203 stay over the two
+   column centres (≈ 87.3% and 20.3% of a 1.35/1/0.85 row).
+   ----------------------------------------------------------------------- */
+.cs-lifecycle .cs-lc__loop {
+  display: none;
+}
+
+@media (min-width: 981px) {
+  .cs-lifecycle .cs-lc__map--loop {
+    padding-top: 92px;
+  }
+
+  .cs-lifecycle .cs-lc__map--loop .cs-lc__caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cs-lifecycle .cs-lc__loop {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 84px;
+    pointer-events: none;
+  }
+}
+
+.cs-lifecycle .cs-lc__loop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cs-lifecycle .cs-lc__loop-svg path {
+  fill: none;
+  stroke: var(--cs-text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.cs-lifecycle .cs-lc__loop-head {
+  position: absolute;
+  left: 20.3%;
+  bottom: 2px;
+  width: 12px;
+  transform: translateX(-50%);
+  color: var(--cs-text);
+}
+
+.cs-lifecycle .cs-lc__loop-head svg {
+  display: block;
+  width: 12px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs-lifecycle .cs-lc__loop-cap {
+  position: absolute;
+  left: 53.8%;
+  top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  transform: translate(-50%, -50%);
+  background: var(--cs-bg);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--cs-heading);
+}
+
+.cs-lifecycle .cs-lc__loop-cap svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--cs-accent-ink);
+}
+
+/* Drawn once on enter; the head and caption follow the line. */
+.cs-lifecycle .cs-lc.is-animated .cs-lc__loop-svg path {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cs-lifecycle .cs-lc.is-animated .cs-lc__loop-head,
+.cs-lifecycle .cs-lc.is-animated .cs-lc__loop-cap {
+  opacity: 0;
+  transition: opacity 0.4s ease 1.2s;
+}
+
+.cs-lifecycle .cs-lc.is-animated .cs-lc__loop.is-drawn path {
+  stroke-dashoffset: 0;
+}
+
+.cs-lifecycle .cs-lc.is-animated .cs-lc__loop.is-drawn .cs-lc__loop-head,
+.cs-lifecycle .cs-lc.is-animated .cs-lc__loop.is-drawn .cs-lc__loop-cap {
+  opacity: 1;
+}
+
+@media (max-width: 980px) {
+  .cs-lifecycle .cs-lc__cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-lifecycle .cs-lc__band {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .cs-lifecycle .cs-lc__band .cs-link {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-lifecycle .cs-lc.is-animated .cs-lc__loop-svg path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .cs-lifecycle .cs-lc.is-animated .cs-lc__loop-head,
+  .cs-lifecycle .cs-lc.is-animated .cs-lc__loop-cap {
+    opacity: 1;
+    transition: none;
+  }
+  .cs-lifecycle .cs-lc__link,
+  .cs-lifecycle .cs-lc__link svg {
+    transition: none;
+  }
+  .cs-lifecycle .cs-lc__link svg {
+    transform: none;
+  }
+}
+
+
+/* =====================================================================
+   04 · Defend (.cs-defend → .cs-df), dark
+   ===================================================================== */
+.cs-section.cs-defend {
+  background-color: var(--cs-ink);
+}
+
+/* A fine 1px dot grid, fading out towards every edge. */
+.cs-defend .cs-df__decor {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%);
+          mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+
+.cs-defend .cs-df__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: stretch;
+  gap: var(--cs-gap);
+}
+
+.cs-defend .cs-df__panel {
+  padding: clamp(24px, 2.6vw, 40px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--cs-border-dark);
+  border-radius: var(--cs-radius);
+}
+
+.cs-defend .cs-df__visual {
+  margin-bottom: clamp(24px, 2.4vw, 32px);
+}
+
+.cs-defend .cs-df__title {
+  font-weight: 700;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--cs-on-dark);
+}
+
+.cs-defend .cs-df__text {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--cs-on-dark-body);
+  text-wrap: pretty;
+}
+
+.cs-defend .cs-df__list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cs-border-dark);
+}
+
+.cs-defend .cs-df__item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--cs-on-dark-body);
+}
+
+.cs-defend .cs-df__check {
+  display: flex;
+  padding-top: 2px;
+  color: var(--cs-tone);
+}
+
+.cs-defend .cs-df__check svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---- SOC: the shift strip ---------------------------------------------- */
+.cs-defend .cs-df__segs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 3px;
+  height: 28px;
+}
+
+.cs-defend .cs-df__seg {
+  display: block;
+  border-radius: 2px;
+  background: var(--cs-tone);
+}
+
+/* Every other hour a shade deeper, so 24 segments read as hours. */
+.cs-defend .cs-df__seg:nth-child(2n) {
+  opacity: 0.82;
+}
+
+/* The viewer's current hour: a notch through the strip, a caret above. */
+.cs-defend .cs-df__now {
+  position: absolute;
+  top: -10px;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--cs-ink);
+}
+
+.cs-defend .cs-df__now::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--cs-on-dark);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+.cs-defend .cs-df__scale {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--cs-on-dark-muted);
+}
+
+.cs-defend .cs-df__caption {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-align: center;
+  color: var(--cs-defend-on-dark);
+}
+
+/* ---- Command Center: one picture -----------------------------------------
+   Every pane shares one grid cell and is pushed down and right by its
+   place (--k), so the cell grows to fit the stack without a fixed height.
+   ----------------------------------------------------------------------- */
+.cs-defend .cs-df__panes {
+  display: grid;
+  --cs-step-x: 24px;
+  --cs-step-y: 22px;
+}
+
+.cs-defend .cs-df__pane {
+  grid-area: 1 / 1;
+  width: calc(100% - var(--n, 3) * var(--cs-step-x));
+  min-height: 86px;
+  margin-left: calc(var(--k, 0) * var(--cs-step-x));
+  margin-top: calc(var(--k, 0) * var(--cs-step-y));
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: #141d3f;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: var(--cs-on-dark-muted);
+}
+
+.cs-defend .cs-df__pane:nth-child(2) { background: #172246; }
+.cs-defend .cs-df__pane:nth-child(3) { background: #1a264d; }
+
+.cs-defend .cs-df__pane--front {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px 14px;
+  background: #1e2b57;
+  border-color: var(--cs-tone);
+  color: var(--cs-defend-on-dark);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.cs-defend .cs-df__bars {
+  display: grid;
+  gap: 6px;
+}
+
+.cs-defend .cs-df__bars i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--cs-tone);
+  opacity: 0.55;
+}
+
+.cs-defend .cs-df__bars i:nth-child(1) { width: 82%; }
+.cs-defend .cs-df__bars i:nth-child(2) { width: 64%; }
+.cs-defend .cs-df__bars i:nth-child(3) { width: 74%; }
+
+@media (max-width: 1024px) {
+  .cs-defend .cs-df__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Twelve segments, two hours each. */
+@media (max-width: 520px) {
+  .cs-defend .cs-df__segs {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .cs-defend .cs-df__seg:nth-child(2n) {
+    display: none;
+  }
+  .cs-defend .cs-df__seg:nth-child(4n + 3) {
+    opacity: 0.82;
+  }
+  .cs-defend .cs-df__scale {
+    gap: 8px;
+  }
+  .cs-defend .cs-df__panes {
+    --cs-step-x: 16px;
+    --cs-step-y: 20px;
+  }
+}
+
+
+/* =====================================================================
+   05 · Respond (.cs-respond → .cs-rs)
+   Red only on the eyebrow light, the top rule, the mode chip and the
+   emergency button.
+   ===================================================================== */
+.cs-section.cs-respond {
+  background-color: var(--cs-bg);
+}
+
+/* The page's only red ground detail: a 3px rule across the full width. */
+.cs-respond .cs-rs::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--cs-respond);
+}
+
+.cs-respond .cs-rs__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.cs-respond .cs-rs__lede .cs-head {
+  margin-bottom: 0;
+}
+
+.cs-respond .cs-rs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 3vw, 36px);
+}
+
+@media (min-width: 1025px) {
+  .cs-respond .cs-rs__lede {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+/* Room above each file for its folder tab. */
+.cs-respond .cs-rs__files {
+  display: grid;
+  gap: 56px;
+  padding-top: 30px;
+}
+
+.cs-respond .cs-rs__file {
+  position: relative;
+  padding: clamp(22px, 2.4vw, 32px);
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  border-radius: 0 var(--cs-radius) var(--cs-radius) var(--cs-radius);
+  box-shadow: var(--cs-shadow);
+}
+
+/* The tab's foot overlaps the file's top border, so the two read as one
+   folder with no seam. */
+.cs-respond .cs-rs__tab {
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  padding: 6px 16px 5px;
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: var(--cs-heading);
+}
+
+.cs-respond .cs-rs__file-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.cs-respond .cs-rs__title {
+  font-weight: 700;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--cs-heading);
+}
+
+.cs-respond .cs-rs__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-sm);
+  color: var(--cs-heading);
+}
+
+.cs-respond .cs-rs__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cs-respond .cs-rs__phase {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--cs-border);
+}
+
+.cs-respond .cs-rs__step {
+  padding-top: 3px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-text);
+}
+
+.cs-respond .cs-rs__phase-text {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--cs-heading);
+}
+
+@media (max-width: 1024px) {
+  .cs-respond .cs-rs__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-respond .cs-rs__actions .cs-btn {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================================
+   06 · Prepare (.cs-prepare → .cs-pp)
+   ===================================================================== */
+.cs-section.cs-prepare {
+  background-color: var(--cs-bg-tint);
+}
+
+.cs-prepare .cs-pp__sheets {
+  display: grid;
+  gap: clamp(28px, 3vw, 40px);
+}
+
+/* A page from an assessment report: sharp corners, a thin blue rule down
+   the left, and the next page peeking out 6px behind (two hard shadows,
+   white over rule, no blur). */
+.cs-prepare .cs-pp__sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+  gap: clamp(24px, 3vw, 48px);
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  border-left: 3px solid var(--cs-tone);
+  border-radius: var(--cs-radius-sm);
+  box-shadow: 6px 6px 0 -1px var(--cs-bg), 6px 6px 0 0 var(--cs-border);
+}
+
+.cs-prepare .cs-pp__title {
+  font-weight: 700;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--cs-heading);
+}
+
+.cs-prepare .cs-pp__text {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--cs-text);
+  text-wrap: pretty;
+}
+
+.cs-prepare .cs-pp__frameworks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.cs-prepare .cs-pp__fw {
+  padding: 3px 9px;
+  border: 1px solid var(--cs-border);
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--cs-heading);
+}
+
+.cs-prepare .cs-pp__lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);
+}
+
+.cs-prepare .cs-pp__col {
+  padding-left: clamp(20px, 2.4vw, 32px);
+  border-left: 1px solid var(--cs-border);
+}
+
+.cs-prepare .cs-pp__label {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cs-border);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cs-text);
+}
+
+.cs-prepare .cs-pp__list {
+  display: grid;
+  gap: 10px;
+}
+
+/* "What we look at": a small square in the mode's tone. */
+.cs-prepare .cs-pp__item {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--cs-heading);
+}
+
+.cs-prepare .cs-pp__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(0.775em - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--cs-tone);
+}
+
+/* "What you get": the deliverables, each marked as a document. */
+.cs-prepare .cs-pp__item--get {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  padding-left: 0;
+}
+
+.cs-prepare .cs-pp__item--get::before {
+  content: none;
+}
+
+.cs-prepare .cs-pp__glyph {
+  display: flex;
+  padding-top: 1px;
+  color: var(--cs-tone-ink);
+}
+
+.cs-prepare .cs-pp__glyph svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 980px) {
+  .cs-prepare .cs-pp__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-prepare .cs-pp__col {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-prepare .cs-pp__lists {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+
+/* =====================================================================
+   07 · Penetration Testing strip (.cs-pentest → .cs-pt), dark
+   A slim hand-off band, about a third of a normal section.
+   ===================================================================== */
+.cs-section.cs-pentest {
+  background-color: var(--cs-ink-2);
+}
+
+.cs-pentest .cs-pt__decor {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 1px, rgba(255, 255, 255, 0) 1px 11px);
+  pointer-events: none;
+}
+
+.cs-pentest .cs-pt__inner {
+  display: grid;
+  grid-template-columns: 44px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px clamp(20px, 2.6vw, 40px);
+  padding-top: clamp(28px, 3.5vw, 44px);
+  padding-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.cs-pentest .cs-pt__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cs-tone);
+  border-radius: var(--cs-radius-sm);
+  color: var(--cs-tone);
+}
+
+.cs-pentest .cs-pt__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cs-pentest .cs-pt__head .cs-tag {
+  margin-bottom: 6px;
+}
+
+/* An h2 for the outline, set at card-title size: this is a hand-off. */
+.cs-pentest .cs-pt__title {
+  font-weight: 700;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--cs-on-dark);
+}
+
+.cs-pentest .cs-pt__text {
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--cs-on-dark-body);
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .cs-pentest .cs-pt__inner {
+    grid-template-columns: 44px minmax(0, 1fr);
+    justify-items: start;
+  }
+  .cs-pentest .cs-pt__title {
+    white-space: normal;
+  }
+  .cs-pentest .cs-pt__text,
+  .cs-pentest .cs-pt__inner > .cs-btn {
+    grid-column: 1 / -1;
+  }
+  .cs-pentest .cs-pt__inner > .cs-btn {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================================
+   08 · Professional Services (.cs-pro → .cs-ps)
+   A bento on six columns; service.js hands each item its span (--span,
+   and --span-md at two columns), so any count lands on a full grid.
+   ===================================================================== */
+.cs-section.cs-pro {
+  background-color: var(--cs-bg);
+}
+
+.cs-pro .cs-ps__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--cs-gap);
+}
+
+.cs-pro .cs-ps__item {
+  display: flex;
+  grid-column: span var(--span, 2);
+}
+
+.cs-pro .cs-ps__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: clamp(22px, 2.2vw, 28px);
+  overflow: hidden;
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  box-shadow: var(--cs-shadow);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.cs-pro .cs-ps__card--lg {
+  min-height: 240px;
+  padding: clamp(26px, 2.8vw, 40px);
+}
+
+.cs-pro .cs-ps__icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: var(--cs-radius-sm);
+  background: #f1f3f7;
+  color: var(--cs-tone-ink);
+}
+
+.cs-pro .cs-ps__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cs-pro .cs-ps__title {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  font-size: clamp(18px, 1.4vw, 20px);
+  line-height: 1.25;
+  color: var(--cs-heading);
+}
+
+.cs-pro .cs-ps__card--lg .cs-ps__title {
+  font-size: clamp(19px, 1.6vw, 22px);
+}
+
+.cs-pro .cs-ps__text {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--cs-text);
+  text-wrap: pretty;
+}
+
+.cs-pro .cs-ps__card--lg .cs-ps__text {
+  max-width: 440px;
+  font-size: 16px;
+}
+
+/* An oversized numeral in the corner of each large card. */
+.cs-pro .cs-ps__numeral {
+  position: absolute;
+  right: clamp(16px, 2vw, 28px);
+  bottom: -0.14em;
+  font-size: clamp(96px, 10vw, 160px);
+  line-height: 1;
+  color: var(--cs-heading);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* A card with a link: the whole card is the target, and only it lifts. */
+.cs-pro .cs-ps__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cs-pro .cs-ps__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.cs-pro .cs-ps__card--link:hover,
+.cs-pro .cs-ps__card--link:focus-within {
+  border-color: rgba(59, 82, 246, 0.35);
+  box-shadow: var(--cs-shadow-hover);
+}
+
+@media (hover: hover) {
+  .cs-pro .cs-ps__card--link:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.cs-pro .cs-ps__cta {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+@media (max-width: 980px) {
+  .cs-pro .cs-ps__item {
+    grid-column: span var(--span-md, 3);
+  }
+  .cs-pro .cs-ps__card--lg {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-pro .cs-ps__item {
+    grid-column: 1 / -1;
+  }
+  .cs-pro .cs-ps__cta .cs-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-pro .cs-ps__card {
+    transition: none;
+  }
+  .cs-pro .cs-ps__card--link:hover {
+    transform: none;
+  }
+}
+
+
+/* =====================================================================
+   09 · How we work (.cs-engage → .cs-en)
+   ===================================================================== */
+.cs-section.cs-engage {
+  background-color: var(--cs-bg-tint);
+  background-image: radial-gradient(ellipse 640px 520px at 100% 45%, rgba(59, 82, 246, 0.09), rgba(59, 82, 246, 0) 70%);
+}
+
+/* Steps sit edge to edge (no column gap), so each circle's centre is
+   exactly (k − ½)/n of the row. */
+.cs-engage .cs-en__steps {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+}
+
+.cs-engage .cs-en__step {
+  position: relative;
+  padding: 0 clamp(10px, 1.6vw, 24px);
+  text-align: center;
+}
+
+.cs-engage .cs-en__num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 20px;
+  border: 1.5px solid var(--cs-accent);
+  border-radius: 50%;
+  background: var(--cs-bg);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-accent-ink);
+}
+
+/* The connector back to the previous circle, edge to edge. */
+.cs-engage .cs-en__step + .cs-en__step::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  right: calc(50% + 24px);
+  width: calc(100% - 48px);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(59, 82, 246, 0.3), rgba(59, 82, 246, 0.7));
+}
+
+.cs-engage .cs-en__title {
+  font-weight: 700;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--cs-heading);
+}
+
+.cs-engage .cs-en__text {
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--cs-text);
+  text-wrap: pretty;
+}
+
+/* ---- The return loop: from the last step, under the row, back to 2 ---- */
+.cs-engage .cs-en__loop {
+  position: relative;
+  height: 64px;
+  margin-top: 16px;
+  pointer-events: none;
+}
+
+.cs-engage .cs-en__loop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cs-engage .cs-en__loop-svg path {
+  fill: none;
+  stroke: var(--cs-text);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+
+.cs-engage .cs-en__loop-head {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  transform: translateX(-50%);
+  color: var(--cs-text);
+}
+
+.cs-engage .cs-en__loop-head svg {
+  display: block;
+  width: 12px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cs-engage .cs-en__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--cs-heading);
+}
+
+.cs-engage .cs-en__caption svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--cs-accent-ink);
+}
+
+/* Under the loop's lowest point. */
+@media (min-width: 981px) {
+  .cs-engage .cs-en__caption--loop {
+    width: max-content;
+    max-width: 100%;
+    margin-top: -8px;
+    margin-left: var(--mid, 50%);
+    translate: -50% 0;
+  }
+}
+
+@media (max-width: 980px) {
+  .cs-engage .cs-en__steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+  .cs-engage .cs-en__step {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 18px;
+    padding: 0;
+    text-align: left;
+  }
+  .cs-engage .cs-en__num {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .cs-engage .cs-en__title {
+    padding-top: 11px;
+  }
+  .cs-engage .cs-en__text {
+    grid-column: 2;
+  }
+  /* The line runs down the left, from each circle to the next one. */
+  .cs-engage .cs-en__step + .cs-en__step::before {
+    content: none;
+  }
+  .cs-engage .cs-en__step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    bottom: -28px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(59, 82, 246, 0.7), rgba(59, 82, 246, 0.3));
+  }
+  .cs-engage .cs-en__loop {
+    display: none;
+  }
+  .cs-engage .cs-en__caption {
+    justify-content: flex-start;
+    margin-top: 28px;
+    padding-left: 66px;
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-engage .cs-en__caption {
+    padding-left: 0;
+  }
+}
+
+
+/* =====================================================================
+   10 · Why CybrHawk (.cs-trust → .cs-tr)
+   The last section built here: white, normal bottom padding, so the
+   closing CTA component joins without a seam.
+   ===================================================================== */
+.cs-section.cs-trust {
+  background-color: var(--cs-bg);
+}
+
+.cs-trust .cs-tr__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.cs-trust .cs-tr__lede .cs-head {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1025px) {
+  .cs-trust .cs-tr__lede {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+.cs-trust .cs-tr__item {
+  display: grid;
+  grid-template-columns: clamp(56px, 5.6vw, 80px) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+  padding: clamp(22px, 2.4vw, 30px) 0;
+  border-top: 1px solid var(--cs-border);
+}
+
+.cs-trust .cs-tr__item:last-child {
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-trust .cs-tr__num {
+  font-size: clamp(36px, 3.6vw, 52px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-accent);
+}
+
+.cs-trust .cs-tr__title {
+  font-weight: 700;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--cs-heading);
+}
+
+.cs-trust .cs-tr__text {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--cs-text);
+  text-wrap: pretty;
+}
+
+.cs-trust .cs-tr__powered {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
+.cs-trust .cs-tr__pb-label {
+  margin-bottom: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cs-text);
+}
+
+.cs-trust .cs-tr__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cs-trust .cs-tr__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+  background: var(--cs-bg);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--cs-heading);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.cs-trust .cs-tr__chip-icon {
+  display: flex;
+  color: var(--cs-accent-ink);
+}
+
+.cs-trust .cs-tr__chip-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cs-trust .cs-tr__chip--link:hover,
+.cs-trust .cs-tr__chip--link:focus-visible {
+  border-color: var(--cs-accent-ink);
+  color: var(--cs-accent-ink);
+  text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+  .cs-trust .cs-tr__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-trust .cs-tr__chip {
+    transition: none;
+  }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  =====================================================================
+  CybrHawk — Cybersecurity Services page: local preview harness
+  ---------------------------------------------------------------------
+  For previewing service.js + service.css in a browser. This file is not
+  deployed; on the live site Elementor supplies the containers below.
+
+  Elementor setup
+  ---------------
+  1. Create 10 containers, in this order, each with Content Width set to
+     Full Width, padding 0 and no background, and its class typed into
+     Advanced → CSS Classes:
+
+       01  cs-hero       Hero (24-hour watch dial)
+       02  cs-board      Service board
+       03  cs-lifecycle  Before, during and after
+       04  cs-defend     Defend: 24/7 Managed SOC + Cyber Command Center
+       05  cs-respond    Respond: Incident Response & Digital Forensics
+       06  cs-prepare    Prepare: Risk, Security, Compliance
+       07  cs-pentest    Penetration Testing strip (hand-off to HawkStrike)
+       08  cs-pro        Professional Services
+       09  cs-engage     How we work
+       10  cs-trust      Why CybrHawk
+
+     Leave each one empty: service.js builds the section inside it and
+     adds `cs-section` (and `cs-section--dark` where it applies), so
+     nothing else needs typing. Leave Overflow at Default on 05 and 10:
+     their copy column is sticky on desktop, and a hidden overflow on the
+     container stops sticky from working.
+
+  2. Load service.css and service.js the same way the other pages' files
+     are loaded.
+
+  3. The hero holds the page's only <h1>. If the page template prints the
+     WordPress page title as a second H1, hide it (Page Settings → Hide
+     Title).
+
+  4. Paste Appendix B of the brief into the closing CTA component that
+     follows section 10, and Appendix C (SEO title, meta description,
+     focus keyphrase, slug) into the SEO plugin.
+
+  5. Once this page is live, point the homepage "Cybersecurity Services"
+     card at its URL (outside this task).
+
+  6. Before launch, resolve every `// TODO:` in the CONTENT block of
+     service.js: the SOC and Command Center links, the dedicated IR
+     hotline (if one exists), the compliance frameworks, the HawkStrike
+     and Unified Cyber Defense URLs, the Professional Services item list,
+     and the page slug (suggested /cybersecurity-services/).
+
+  Also check
+  ----------
+  - The site header overlays the page, so the hero clears its measured
+    height before any content (--cs-header-offset in service.css: 90px
+    phone, 102px tablet, 100px + 1.5vw desktop). If this template's
+    header does not overlay, set it to 0px. The fake header below is
+    sticky and overlays the hero the same way, so anchor jumps land as
+    they will on the site.
+  - Click tracking: every CTA and phone link carries
+    data-cs-cta="hero-primary | hero-secondary | board-<id> |
+    lifecycle-<id> | defend-<id> | respond-call | respond-ir | pentest |
+    pro | trust-<product>" for GTM.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cybersecurity Services — preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="service.css">
+  <style>
+    /* Preview only. */
+    body { margin: 0; font-family: "Figtree", sans-serif; }
+    /* Sticky, and pulled over the hero by its own height, the way the
+       live header overlays the page. */
+    .preview-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; margin-bottom: -72px; padding: 0 24px; box-sizing: border-box;
+      background: rgba(13, 19, 48, 0.88); color: #fff;
+      font-weight: 700; font-size: 18px;
+    }
+    .preview-header span { font-weight: 500; font-size: 14px; opacity: 0.7; }
+    .preview-rest {
+      display: flex; align-items: center; justify-content: center;
+      height: 400px; background: #e9ecf2; color: #5b6478;
+      font-size: 15px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-header">CybrHawk <span>Fake 72px site header</span></header>
+
+  <div class="e-con e-con-full cs-hero"></div>
+  <div class="e-con e-con-full cs-board"></div>
+  <div class="e-con e-con-boxed cs-lifecycle"><div class="e-con-inner"></div></div>
+  <div class="e-con e-con-full cs-defend"></div>
+  <div class="e-con e-con-full cs-respond"></div>
+  <div class="e-con e-con-full cs-prepare"></div>
+  <div class="e-con e-con-full cs-pentest"></div>
+  <div class="e-con e-con-boxed cs-pro"><div class="e-con-inner"></div></div>
+  <div class="e-con e-con-full cs-engage"></div>
+  <div class="e-con e-con-full cs-trust"></div>
+
+  <div class="preview-rest">Closing CTA component (not built here)</div>
+
+  <script src="service.js"></script>
+</body>
+</html>
