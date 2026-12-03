@@ -135,10 +135,11 @@
         ["incident response & management", "incident response and management"],
         ["autonomous soc", "hyper automation"]
       ],
-      // "Services" — explicit 2-column arrangement.
-      //   Col 1: AI Governance.  Col 2: NOC + its sub-items.
+      // "Services" — explicit 3-column arrangement.
+      //   Col 1: AI Governance.  Col 2: Services.  Col 3: NOC + its sub-items.
       [
         ["ai governance"],
+        ["services"],
         ["network operations center", "noc"]
       ],
       // "Resources" — explicit 3-column arrangement.
