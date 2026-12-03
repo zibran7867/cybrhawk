@@ -1412,6 +1412,21 @@
             external: true,
             isPdf: false,
             logo: ""
+          },
+          {
+            publisher: "SoftwareReviews",
+            year: "2026",
+            type: "Review Profile",
+            title: "SoftwareReviews: CybrHawk Platform Customer Reviews",
+            highlight: "",
+            description:
+              "Verified user reviews of the CybrHawk Platform in the " +
+              "Extended Detection & Response category on SoftwareReviews.",
+            cta: "Read Verified Reviews",
+            url: "https://www.softwarereviews.com/products/cybrhawk-platform?c_id=391",
+            external: true,
+            isPdf: false,
+            logo: ""
           }
         ]
       },
@@ -1445,6 +1460,25 @@
             url:
               "https://cloud-computing.tmcnet.com/breaking-news/articles/" +
               "462108-tmcnet-cloud-computing-magazine-announce-winners-the-2025.htm",
+            external: true,
+            isPdf: false,
+            logo: ""
+          },
+          {
+            publisher: "SoftwareReviews",
+            year: "2026",
+            type: "Award",
+            title: "2026 SoftwareReviews Data Quadrant Awards",
+            highlight: "Data Quadrant Champion",
+            description:
+              "Named a Data Quadrant Champion in the Extended Detection & " +
+              "Response category, based solely on authentic user reviews.",
+            cta: "View Award",
+            url:
+              "https://www.softwarereviews.com/categories/extended-detection-response" +
+              "?entitlement=dq_ef_champion_CybrHawk_Platform_data_quadrant_awards_2026_extended_detection_response" +
+              "&utm_campaign=award-data-quadrant-awards-extended-detection-response-2026-11-30" +
+              "&utm_medium=referral&utm_source=cybrhawk",
             external: true,
             isPdf: false,
             logo: ""
