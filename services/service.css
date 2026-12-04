@@ -1,6 +1,6 @@
 /* =====================================================================
    CybrHawk — Cybersecurity Services page styles
-   (markup injected by service.js, sections 01–10)
+   (markup injected by service.js, sections 01–11)
 
    Every rule is scoped under a section container. The shared tokens and
    primitives sit on `.cs-section`, which the script adds to each
@@ -239,6 +239,7 @@
 .cs-section .cs-rs,
 .cs-section .cs-pp__sheet,
 .cs-section .cs-pt,
+.cs-section .cs-ac,
 .cs-section .cs-ps {
   scroll-margin-top: 96px;
 }
@@ -1145,7 +1146,8 @@
 
 .cs-lifecycle .cs-lc__cols {
   display: grid;
-  /* Prepare holds four services, Respond one. */
+  /* Prepare holds five services, Respond one. Prepare's links stack, so
+     a fifth adds height, not width: the ratios still hold. */
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr);
   gap: var(--cs-gap);
 }
@@ -2049,7 +2051,485 @@
 
 
 /* =====================================================================
-   08 · Professional Services (.cs-pro → .cs-ps)
+   08 · Website Accessibility Assessment (.cs-access → .cs-ac)
+   The opening pages of an audit report, on the tint between the dark
+   pentest strip and white Professional Services. Every string is the
+   approved PDF copy, so nothing here re-cases text. No red: it is
+   Prepare, and the section shows no severities or results.
+
+   Contrast (WCAG formula), white / tint:
+     body --cs-text           5.9:1 / 5.6:1
+     headings, lead-ins       18.2:1 / 17.3:1
+     "1 in 6" --cs-accent     5.6:1 on its white block (large text)
+     numbers, glyphs (ink)    7.2:1 / 6.9:1
+     icon squares, connector,
+     sheet and band rules,
+     dashed ring --cs-accent  5.6:1 / 5.4:1
+     focus ring --cs-accent-ink 7.2:1 / 6.9:1
+     white on the button      5.6:1 (7.2:1 hovered)
+   On --cs-accent-soft (icon tiles, the ask panel): body 5.3:1,
+   headings 16.2:1, ink icons 6.4:1, the button's edge 5.0:1.
+   The grey hairlines (--cs-border, 1.2:1) only separate rows; the list
+   markup carries the structure, so nothing depends on them.
+   ===================================================================== */
+.cs-section.cs-access {
+  /* The shared ring is 45% blue, about 2:1 here; this section sells
+     accessibility, so its focus ring is the solid ink (7.2:1 / 6.9:1). */
+  --cs-c-focus: var(--cs-accent-ink);
+  background-color: var(--cs-bg-tint);
+}
+
+/* The eyebrow is the PDF's own title-case heading: no uppercasing, and
+   tighter tracking to suit mixed case. */
+.cs-access .cs-eyebrow {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 15px;
+}
+
+.cs-access .cs-ac__top .cs-head {
+  margin-bottom: 0;
+}
+
+.cs-access .cs-ac__text {
+  max-width: 720px;
+}
+
+/* ---- The stat: one sentence, three sizes ------------------------------
+   A white block with a 2px dashed ring 6px outside it, a nod to a
+   keyboard focus ring. Decoration only: the block is not focusable.
+   ----------------------------------------------------------------------- */
+.cs-access .cs-ac__stat {
+  max-width: 420px;
+  margin: 32px 8px 0;
+  padding: clamp(24px, 2.6vw, 36px);
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-sm);
+  outline: 2px dashed var(--cs-accent);
+  outline-offset: 6px;
+}
+
+.cs-access .cs-ac__stat-lead,
+.cs-access .cs-ac__stat-value,
+.cs-access .cs-ac__stat-label {
+  display: block;
+}
+
+.cs-access .cs-ac__stat-lead {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--cs-heading);
+}
+
+/* Larger than the H2, so the figure reads at a glance. */
+.cs-access .cs-ac__stat-value {
+  margin: 6px 0 10px;
+  font-weight: 700;
+  font-size: clamp(44px, 5.4vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--cs-accent);
+}
+
+.cs-access .cs-ac__stat-label {
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--cs-heading);
+  text-wrap: pretty;
+}
+
+/* "1 in 6", drawn: six people under a dashed rule, the first filled in
+   the accent and the rest outlined, so it is told by shape as well as
+   colour. aria-hidden: the sentence above says it. */
+.cs-access .cs-ac__figures {
+  display: flex;
+  gap: clamp(4px, 0.6vw, 8px);
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--cs-border);
+}
+
+.cs-access .cs-ac__person {
+  display: flex;
+  color: var(--cs-text);
+  opacity: 0.45;
+}
+
+/* Six fit across the stat block at 320px. */
+.cs-access .cs-ac__person svg {
+  width: clamp(26px, 2.6vw, 36px);
+  height: clamp(26px, 2.6vw, 36px);
+}
+
+.cs-access .cs-ac__person.is-on {
+  color: var(--cs-accent);
+  opacity: 1;
+}
+
+.cs-access .cs-ac__person.is-on svg {
+  fill: currentColor;
+}
+
+/* Side by side: the head and intro on the left, the stat beside both.
+   The stat stays first in the DOM; the grid areas move it. */
+@media (min-width: 1025px) {
+  .cs-access .cs-ac__top {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(280px, 380px);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "head stat"
+      "text stat";
+    justify-content: space-between;
+    column-gap: clamp(48px, 6vw, 112px);
+  }
+  .cs-access .cs-ac__top > .cs-head { grid-area: head; }
+  .cs-access .cs-ac__top > .cs-ac__text { grid-area: text; }
+  .cs-access .cs-ac__stat {
+    grid-area: stat;
+    align-self: center;
+    max-width: none;
+    margin: 8px;
+  }
+}
+
+/* ---- Shared type -------------------------------------------------------- */
+.cs-access .cs-ac__h3 {
+  font-weight: 700;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--cs-heading);
+  text-transform: none;
+}
+
+.cs-access .cs-ac__row-text,
+.cs-access .cs-ac__step-text,
+.cs-access .cs-ac__get-text,
+.cs-access .cs-ac__para {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--cs-text);
+  text-wrap: pretty;
+}
+
+/* Each lead-in sits on its own line as the row's title. Only the layout
+   splits it: the words, colon and the space after it are unchanged. */
+.cs-access .cs-ac__row-text strong,
+.cs-access .cs-ac__step-text strong,
+.cs-access .cs-ac__get-text strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--cs-heading);
+}
+
+/* ---- What We Assess: a ruled ledger, not cards ----------------------------
+   Two columns of hairline-ruled rows; the first (standards) runs the
+   full measure, as the line the rest of the audit answers to.
+   ----------------------------------------------------------------------- */
+.cs-access .cs-ac__assess {
+  margin-top: clamp(48px, 5.6vw, 80px);
+}
+
+/* No column gap: rows carry their own side padding, so the column rule
+   between them runs the full height of each row. */
+.cs-access .cs-ac__ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-access .cs-ac__row {
+  --ac-side: clamp(20px, 2.6vw, 40px);
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 18px;
+  padding: 24px var(--ac-side) 24px 0;
+  border-top: 1px solid var(--cs-border);
+}
+
+/* Rows 3 and 5 sit in the right column, behind the column rule. */
+.cs-access .cs-ac__row:nth-child(2n + 3) {
+  padding-left: var(--ac-side);
+  padding-right: 0;
+  border-left: 1px solid var(--cs-border);
+}
+
+/* Standards: the line the rest of the audit answers to, set as the
+   report's scope line on white across the full measure. */
+.cs-access .cs-ac__row:first-child {
+  grid-column: 1 / -1;
+  padding: 24px clamp(20px, 2.4vw, 32px);
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  border-left: 3px solid var(--cs-tone);
+  border-radius: var(--cs-radius-sm);
+  margin-bottom: 8px;
+}
+
+.cs-access .cs-ac__row:first-child .cs-ac__row-text {
+  max-width: 860px;
+}
+
+.cs-access .cs-ac__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--cs-accent-soft);
+  border-radius: var(--cs-radius-sm);
+  color: var(--cs-tone-ink);
+}
+
+.cs-access .cs-ac__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cs-access .cs-ac__row-text {
+  grid-column: 2;
+  padding-top: 9px;
+}
+
+/* ---- Process beside deliverables, 5/7 ------------------------------------ */
+.cs-access .cs-ac__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: clamp(32px, 4.4vw, 72px);
+  margin-top: clamp(48px, 5.6vw, 80px);
+}
+
+/* Our Process: small and vertical, so it doesn't echo the horizontal
+   stepper in How we work. Numbers sit on one thin line. */
+.cs-access .cs-ac__steps {
+  margin-top: 20px;
+}
+
+.cs-access .cs-ac__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-bottom: 20px;
+}
+
+.cs-access .cs-ac__step:last-child {
+  padding-bottom: 0;
+}
+
+.cs-access .cs-ac__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 15.5px;
+  top: 32px;
+  bottom: 0;
+  width: 1px;
+  background: var(--cs-tone);
+}
+
+.cs-access .cs-ac__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-tone);
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--cs-tone-ink);
+}
+
+.cs-access .cs-ac__step-text {
+  padding-top: 4px;
+  font-size: 15.5px;
+}
+
+.cs-access .cs-ac__step-text strong {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+/* What You Get: a report sheet, as in Prepare (06). Sharp corners, a
+   thin blue rule down the left, the next page 6px behind, and its top
+   corner turned down. */
+.cs-access .cs-ac__sheet {
+  position: relative;
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  border-left: 3px solid var(--cs-tone);
+  border-radius: var(--cs-radius-sm);
+  box-shadow: 6px 6px 0 -1px var(--cs-bg), 6px 6px 0 0 var(--cs-border);
+}
+
+/* The fold: the ground showing through the top half, the turned-down
+   page in the bottom half. */
+.cs-access .cs-ac__sheet::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 30px;
+  height: 30px;
+  background-color: var(--cs-accent-soft);
+  background-image: linear-gradient(225deg, var(--cs-bg-tint) 50%, var(--cs-accent-soft) 50%);
+  border-bottom-left-radius: 4px;
+  pointer-events: none;
+}
+
+/* Four deliverables, two by two, each under a hairline. */
+.cs-access .cs-ac__gets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(20px, 2.4vw, 36px);
+  margin-top: 20px;
+}
+
+.cs-access .cs-ac__get {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--cs-border);
+}
+
+.cs-access .cs-ac__glyph {
+  display: flex;
+  padding-top: 3px;
+  color: var(--cs-tone-ink);
+}
+
+.cs-access .cs-ac__glyph svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---- Closing band ---------------------------------------------------------
+   White, with a 3px blue rule on top: the argument, then the ask. Kept
+   short, since the site's closing CTA component still ends the page.
+   ----------------------------------------------------------------------- */
+.cs-access .cs-ac__band {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  margin-top: clamp(48px, 5.6vw, 80px);
+  overflow: hidden;
+  background: var(--cs-bg);
+  border: 1px solid var(--cs-border);
+  border-top: 3px solid var(--cs-accent);
+  border-radius: 0 0 var(--cs-radius-sm) var(--cs-radius-sm);
+}
+
+.cs-access .cs-ac__why,
+.cs-access .cs-ac__ask {
+  padding: clamp(24px, 3.2vw, 44px);
+}
+
+/* The ask on soft blue, set apart from the argument. */
+.cs-access .cs-ac__ask {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--cs-accent-soft);
+}
+
+/* One block alone spans the band. */
+.cs-access .cs-ac__band > :only-child {
+  grid-column: 1 / -1;
+}
+
+.cs-access .cs-ac__para {
+  margin-top: 10px;
+}
+
+.cs-access .cs-ac__action {
+  margin-top: 22px;
+}
+
+@media (max-width: 1024px) {
+  .cs-access .cs-ac__text {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 980px) {
+  .cs-access .cs-ac__pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cs-access .cs-ac__ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-access .cs-ac__row,
+  .cs-access .cs-ac__row:nth-child(2n + 3) {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+  }
+  .cs-access .cs-ac__row:first-child {
+    padding: 20px;
+    border-left: 3px solid var(--cs-tone);
+  }
+  .cs-access .cs-ac__band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-access .cs-ac__gets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .cs-access .cs-ac__row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .cs-access .cs-ac__icon {
+    width: 40px;
+    height: 40px;
+  }
+  .cs-access .cs-ac__row-text {
+    padding-top: 7px;
+  }
+  .cs-access .cs-ac__row:first-child {
+    padding: 18px 16px;
+  }
+  .cs-access .cs-ac__action .cs-btn {
+    width: 100%;
+  }
+}
+
+/* Only the shared reveal and button lift move here; both already stop
+   under reduced motion, and this makes sure of it for this block. */
+@media (prefers-reduced-motion: reduce) {
+  .cs-access .cs-ac.is-animated .cs-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* =====================================================================
+   09 · Professional Services (.cs-pro → .cs-ps)
    A bento on six columns; service.js hands each item its span (--span,
    and --span-md at two columns), so any count lands on a full grid.
    ===================================================================== */
@@ -2205,7 +2685,7 @@
 
 
 /* =====================================================================
-   09 · How we work (.cs-engage → .cs-en)
+   10 · How we work (.cs-engage → .cs-en)
    ===================================================================== */
 .cs-section.cs-engage {
   background-color: var(--cs-bg-tint);
@@ -2399,7 +2879,7 @@
 
 
 /* =====================================================================
-   10 · Why CybrHawk (.cs-trust → .cs-tr)
+   11 · Why CybrHawk (.cs-trust → .cs-tr)
    The last section built here: white, normal bottom padding, so the
    closing CTA component joins without a seam.
    ===================================================================== */

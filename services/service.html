@@ -8,7 +8,7 @@
 
   Elementor setup
   ---------------
-  1. Create 10 containers, in this order, each with Content Width set to
+  1. Create 11 containers, in this order, each with Content Width set to
      Full Width, padding 0 and no background, and its class typed into
      Advanced → CSS Classes:
 
@@ -19,13 +19,14 @@
        05  cs-respond    Respond: Incident Response & Digital Forensics
        06  cs-prepare    Prepare: Risk, Security, Compliance
        07  cs-pentest    Penetration Testing strip (hand-off to HawkStrike)
-       08  cs-pro        Professional Services
-       09  cs-engage     How we work
-       10  cs-trust      Why CybrHawk
+       08  cs-access     Website Accessibility Assessment
+       09  cs-pro        Professional Services
+       10  cs-engage     How we work
+       11  cs-trust      Why CybrHawk
 
      Leave each one empty: service.js builds the section inside it and
      adds `cs-section` (and `cs-section--dark` where it applies), so
-     nothing else needs typing. Leave Overflow at Default on 05 and 10:
+     nothing else needs typing. Leave Overflow at Default on 05 and 11:
      their copy column is sticky on desktop, and a hidden overflow on the
      container stops sticky from working.
 
@@ -37,7 +38,7 @@
      Title).
 
   4. Paste Appendix B of the brief into the closing CTA component that
-     follows section 10, and Appendix C (SEO title, meta description,
+     follows section 11, and Appendix C (SEO title, meta description,
      focus keyphrase, slug) into the SEO plugin.
 
   5. Once this page is live, point the homepage "Cybersecurity Services"
@@ -46,8 +47,11 @@
   6. Before launch, resolve every `// TODO:` in the CONTENT block of
      service.js: the SOC and Command Center links, the compliance
      frameworks, the HawkStrike and Unified Cyber Defense URLs, the
-     Professional Services item list, and the page slug (suggested
-     /cybersecurity-services/).
+     Professional Services item list, the page slug (suggested
+     /cybersecurity-services/), and for the accessibility section its
+     mode, its button label and the "Nine services" count. Its copy is
+     verbatim from the approved PDF: don't edit it to match the rest of
+     the page.
 
   Also check
   ----------
@@ -59,7 +63,8 @@
     they will on the site.
   - Click tracking: every CTA carries
     data-cs-cta="hero-primary | hero-secondary | board-<id> |
-    lifecycle-<id> | defend-<id> | pentest | pro | trust-<product>"
+    lifecycle-<id> | defend-<id> | pentest | access | pro |
+    trust-<product>"
     for GTM.
   =====================================================================
 -->
@@ -102,6 +107,7 @@
   <div class="e-con e-con-full cs-respond"></div>
   <div class="e-con e-con-full cs-prepare"></div>
   <div class="e-con e-con-full cs-pentest"></div>
+  <div class="e-con e-con-full cs-access"></div>
   <div class="e-con e-con-boxed cs-pro"><div class="e-con-inner"></div></div>
   <div class="e-con e-con-full cs-engage"></div>
   <div class="e-con e-con-full cs-trust"></div>
