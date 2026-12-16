@@ -1,0 +1,784 @@
+/* =====================================================================
+   CybrHawk — HawkStrike walkthrough hero (markup injected by HawkStrike.js)
+
+   One section, one scope: every rule below sits under `.hs-hero`, the
+   class typed into the empty Elementor container. Nothing leaks onto the
+   rest of the page, and no existing widget or global sheet is touched.
+
+   Order: tokens, container reset, ground, copy column, player frame,
+   control bar, chapter rail, motion, responsive.
+
+   The page family speaks in dark consoles with hairline grids and one
+   blue. This hero keeps the grid, the mono second voice and the single
+   blue, but runs them on a LIGHT ground, because the thing it frames is
+   a 1080p capture of a light-themed console: a dark band around it made
+   the band the event and the recording a hole in it. On white the frame
+   reads as a device sitting on the page, and the hero joins the white
+   vl-about widget below it without a seam. Blue still means exactly one
+   thing: played / active / primary action. There is no second accent.
+
+   To go back to the dark build, only the token block below changes.
+
+   Contrast (WCAG relative luminance, measured on --hs-bg #ffffff, with
+   the figure for the gradient's other end --hs-bg-2 #eef2fb after it):
+     --hs-heading   #0b1020  18.9 / 16.9   headings
+     --hs-text      #4a5570   7.4 /  6.6   body copy, AA at any size
+     --hs-muted     #5f6b87   5.3 /  4.8   mono labels, timecodes, icons —
+                                           clears AA for normal text too
+     --hs-accent    #0c68ff   4.7 /  4.2   blue AS TEXT only in the heading,
+                                           which is 30-44px, so it is large
+                                           text and the bar is 3:1
+     --hs-accent-ink #0a58d6  6.2 /  5.5   blue as SMALL text on light
+     white on --hs-accent              4.7   the primary button
+   ===================================================================== */
+
+.hs-hero {
+  /* Tweak to rebrand */
+  --hs-bg: #ffffff;
+  --hs-bg-2: #eef2fb;
+  --hs-accent: #0c68ff;
+  --hs-accent-soft: rgba(12, 104, 255, .09);
+  /* Blue as SMALL text on the light ground: #0c68ff is only 4.7:1 on white
+     and 4.2:1 on the tinted end, so it is fine for the large heading but
+     short of AA below 24px. */
+  --hs-accent-ink: #0a58d6;
+  --hs-heading: #0b1020;
+  --hs-text: #4a5570;
+  --hs-muted: #5f6b87;
+  --hs-border: rgba(11, 16, 32, .12);
+  --hs-ctl-bg: rgba(255, 255, 255, .92);
+  /* The player's own ground: a shade off the page so the frame reads as a
+     device against the band, and so the stage never flashes dark before
+     the light-UI recording paints. */
+  --hs-surface: #f1f4fb;
+  --hs-stage: #e9edf7;
+
+  --hs-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --hs-ease: cubic-bezier(.22, 1, .36, 1);
+  --hs-gutter: 24px;
+
+  position: relative;
+  display: block;
+  overflow: clip;
+  /* Tinted under the dark breadcrumb band, resolving to white at the
+     bottom so the hero joins the white vl-about widget below it without a
+     seam — the same join the other pages in this family make. */
+  background: linear-gradient(180deg, var(--hs-bg-2) 0%, var(--hs-bg) 100%);
+  background-color: var(--hs-bg);          /* Elementor blanks lazy backgrounds */
+  color: var(--hs-text);
+  font-family: inherit;
+  /* The hero is the first scroll target under the sticky nav. */
+  scroll-margin-top: 120px;
+}
+
+.hs-hero *,
+.hs-hero *::before,
+.hs-hero *::after { box-sizing: border-box; }
+
+/* Elementor's own padding and max-width would fight the full-bleed ground. */
+.hs-hero > .e-con-inner,
+.hs-hero.e-con > .e-con-inner {
+  max-width: none;
+  padding: 0;
+  width: 100%;
+}
+
+.hs-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  column-gap: 48px;
+  row-gap: 34px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) var(--hs-gutter);
+}
+
+.hs-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---- Ground ---------------------------------------------------------- */
+.hs-hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The family's time-ruler motif: 48px hairlines, every 4th a shade brighter,
+   behind the copy column only. */
+.hs-hero__grid {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(46%, 620px);
+  background:
+    repeating-linear-gradient(90deg, rgba(11, 16, 32, .09) 0 1px, transparent 1px 192px),
+    repeating-linear-gradient(90deg, rgba(11, 16, 32, .05) 0 1px, transparent 1px 48px);
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
+}
+
+/* Lights the player's top-left corner so the frame feels lit, not pasted on. */
+.hs-hero__glow {
+  position: absolute;
+  top: -8%; left: 42%;
+  width: 46%; aspect-ratio: 1;
+  /* Lighter than the dark build's .20: the same wash reads twice as loud
+     against white. */
+  background: radial-gradient(circle, rgba(12, 104, 255, .11), transparent 68%);
+}
+
+/* ---- Copy ------------------------------------------------------------ */
+.hs-hero__copy { min-width: 0; }
+/* The copy column is vertically centred against the player, so a trailing
+   margin would shift it off centre. Matters whenever an optional block at
+   the end (the meta strip) is switched off in CONTENT. */
+.hs-hero__copy > *:last-child { margin-bottom: 0; }
+
+.hs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-family: var(--hs-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--hs-muted);
+}
+
+.hs-eyebrow__mark {
+  flex: 0 0 auto;
+  width: 34px; height: 1px;
+  background: var(--hs-border);
+  position: relative;
+}
+.hs-eyebrow__mark::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 5px; height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--hs-accent);
+}
+
+.hs-title {
+  margin: 0 0 20px;
+  /* The brief's upper bound was 56px. At that size "run a full assessment."
+     is wider than the 5fr copy column and each written line wraps inside
+     itself, which loses the two-line structure the line break exists for.
+     44px keeps both lines whole in the 5fr column with enough slack that
+     a wider theme font than the preview's still holds the break. */
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -.02em;
+  color: var(--hs-heading);
+}
+.hs-title span { display: block; }
+.hs-title__accent { color: var(--hs-accent); }
+
+.hs-lede {
+  margin: 0 0 30px;
+  max-width: 56ch;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.65;
+  color: var(--hs-text);
+  text-wrap: pretty;
+}
+
+.hs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.hs-hero .hs-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.hs-hero .hs-cta--primary {
+  background: var(--hs-accent);
+  color: #fff;
+}
+.hs-hero .hs-cta--primary:hover { background: #0a58d6; }
+.hs-hero .hs-cta--ghost {
+  border-color: var(--hs-border);
+  color: var(--hs-heading);
+}
+.hs-hero .hs-cta--ghost:hover {
+  background: var(--hs-accent-soft);
+  border-color: var(--hs-accent);
+}
+
+.hs-meta {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--hs-border);
+  font-family: var(--hs-mono);
+  font-size: 13px;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hs-muted);
+}
+
+/* ---- Player frame ---------------------------------------------------- */
+.hs-player {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--hs-border);
+  border-radius: 14px;
+  background: var(--hs-surface);
+  box-shadow: 0 24px 60px -32px rgba(11, 16, 32, .30);
+  overflow: hidden;
+}
+.hs-player:focus { outline: none; }
+
+/* Decoration, not a control surface: no fake traffic lights. */
+.hs-player__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 34px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--hs-border);
+  background: var(--hs-surface);
+  font-family: var(--hs-mono);
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  color: var(--hs-muted);
+}
+.hs-player__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-transform: uppercase;
+}
+.hs-player__state i {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--hs-accent);
+}
+
+.hs-player__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;          /* explicit, so the stage contributes no CLS */
+  background: var(--hs-stage);
+}
+/* Short landscape phones only: cap the height rather than let the frame run
+   off the screen. This is the one place the 16:9 box may letterbox. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hs-player__stage { max-height: 78vh; }
+}
+
+.hs-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;           /* never crop a 1080p screen capture */
+  background: var(--hs-stage);
+}
+.hs-video::cue {
+  background: rgba(7, 13, 31, .82);
+  color: #fff;
+}
+.hs-video__fallback { padding: 24px; color: var(--hs-text); }
+
+.hs-player[data-state="error"] .hs-video,
+.hs-player[data-state="error"] .hs-bigplay { display: none; }
+
+/* ---- Big play -------------------------------------------------------- */
+.hs-bigplay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  /* A light scrim over the light console poster, so the label reads in the
+     page's own ink rather than reversing out of a dark wash. */
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .84));
+  color: var(--hs-heading);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hs-player[data-state="playing"] .hs-bigplay,
+.hs-player[data-state="paused"] .hs-bigplay,
+.hs-player[data-state="loading"] .hs-bigplay { display: none; }
+
+.hs-bigplay__ic {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--hs-accent);
+  box-shadow: 0 10px 26px -10px rgba(12, 104, 255, .55);
+  transition: transform .25s var(--hs-ease);
+}
+.hs-bigplay__ic .hs-i { width: 26px; height: 26px; margin-left: 3px; }
+.hs-bigplay:hover .hs-bigplay__ic { transform: scale(1.06); }
+
+.hs-bigplay__tx { font-size: 17px; font-weight: 600; }
+.hs-bigplay__tx small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--hs-mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hs-muted);
+}
+
+.hs-player__spinner {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--hs-accent);
+}
+.hs-player__spinner .hs-i {
+  width: 34px; height: 34px;
+  animation: hs-spin 1s linear infinite;
+}
+@keyframes hs-spin { to { transform: rotate(360deg); } }
+
+/* Needed: the author `display: grid` below would otherwise beat the UA's
+   [hidden] { display: none } and show the error box permanently. */
+.hs-player__err[hidden] { display: none; }
+.hs-player__err {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: var(--hs-text);
+}
+.hs-player__err a { color: var(--hs-accent-ink); }
+
+/* ---- Control bar ----------------------------------------------------- */
+.hs-ctl {
+  padding: 10px 12px 12px;
+  background: var(--hs-ctl-bg);
+  border-top: 1px solid var(--hs-border);
+  opacity: 1;
+  transition: opacity .25s var(--hs-ease);
+}
+/* Hidden in idle/error, but still occupying its space, so nothing reflows. */
+.hs-player[data-state="idle"] .hs-ctl,
+.hs-player[data-state="error"] .hs-ctl {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Auto-hide, playing only; hover and focus always win it back. */
+.hs-player.is-hushed .hs-ctl { opacity: 0; }
+.hs-player.is-hushed .hs-player__stage { cursor: none; }
+.hs-player:hover .hs-ctl,
+.hs-player:focus-within .hs-ctl { opacity: 1; }
+.hs-player[data-state="idle"]:hover .hs-ctl { opacity: 0; }
+
+/* ---- Seek: the chapter rail doubles as the scrub bar ----------------- */
+.hs-ctl__seek {
+  position: relative;
+  height: 26px;
+  margin-bottom: 2px;
+}
+.hs-ctl__seek > * {
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+}
+
+.hs-seek__buffered {
+  background: rgba(95, 107, 135, .3);     /* --hs-muted at 30% */
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(0);
+  border-radius: 3px;
+}
+
+.hs-seek__segments {
+  display: flex;
+  gap: 1px;
+  pointer-events: none;          /* the range input owns the pointer */
+}
+.hs-seg {
+  position: relative;
+  overflow: hidden;
+  background: rgba(11, 16, 32, .13);
+  border-radius: 2px;
+  transition: transform .18s var(--hs-ease), background-color .18s;
+}
+.hs-seg.is-hot {
+  transform: translateY(-2px);
+  background: rgba(11, 16, 32, .22);
+}
+.hs-seg__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--hs-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* A real <input type="range">, made invisible: keyboard, screen readers
+   and touch all keep working, and only the thumb is drawn. */
+.hs-seek__input {
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.hs-seek__input::-webkit-slider-runnable-track { height: 26px; background: none; }
+.hs-seek__input::-moz-range-track { height: 26px; background: none; }
+.hs-seek__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px; height: 13px;
+  margin-top: 6.5px;
+  border: 0; border-radius: 50%;
+  /* Reversed for the light ground: a blue head inside a white ring, rather
+     than a white head inside a blue one. */
+  background: var(--hs-accent);
+  box-shadow: 0 0 0 3px #fff, 0 1px 4px rgba(11, 16, 32, .35);
+}
+.hs-seek__input::-moz-range-thumb {
+  width: 13px; height: 13px;
+  border: 0; border-radius: 50%;
+  background: var(--hs-accent);
+  box-shadow: 0 0 0 3px #fff, 0 1px 4px rgba(11, 16, 32, .35);
+}
+
+.hs-seek__tip {
+  top: auto;
+  bottom: 28px;
+  left: 0; right: auto;
+  height: auto;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  border: 1px solid var(--hs-border);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 20px -10px rgba(11, 16, 32, .4);
+  font-family: var(--hs-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--hs-heading);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- Buttons and readouts -------------------------------------------- */
+.hs-ctl__row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.hs-hero .hs-btn {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;     /* tap target */
+  padding: 0;
+  border: 0; border-radius: 8px;
+  background: none;
+  color: var(--hs-text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color .18s, color .18s;
+}
+.hs-hero .hs-btn:hover { background: rgba(11, 16, 32, .06); color: var(--hs-heading); }
+/* Blue is "active", so only captions-on earns it. A muted speaker is a
+   state, not an active one, and reads from its own icon. */
+.hs-hero .hs-btn--cc[aria-pressed="true"] { color: var(--hs-accent); }
+.hs-i { width: 20px; height: 20px; }
+
+.hs-hero :focus-visible {
+  outline: 2px solid var(--hs-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.hs-time {
+  margin: 0 8px 0 10px;
+  font-family: var(--hs-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--hs-muted);
+  white-space: nowrap;
+}
+.hs-time__now { color: var(--hs-heading); }
+
+.hs-vol { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.hs-vol__input {
+  width: 76px; height: 4px;
+  appearance: none; -webkit-appearance: none;
+  border-radius: 2px;
+  background: rgba(11, 16, 32, .16);
+  cursor: pointer;
+}
+.hs-vol__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px; height: 12px;
+  border: 0; border-radius: 50%;
+  background: var(--hs-accent);
+}
+.hs-vol__input::-moz-range-thumb {
+  width: 12px; height: 12px;
+  border: 0; border-radius: 50%;
+  background: var(--hs-accent);
+}
+
+.hs-rate { position: relative; }
+.hs-hero .hs-btn--rate {
+  width: auto;
+  min-width: 44px;
+  padding: 0 10px;
+  font-family: var(--hs-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.hs-rate__menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  z-index: 3;
+  display: grid;
+  min-width: 86px;
+  padding: 5px;
+  border: 1px solid var(--hs-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 16px 40px -20px rgba(11, 16, 32, .38);
+}
+.hs-rate__menu[hidden] { display: none; }
+.hs-rate__menu button {
+  padding: 8px 10px;
+  border: 0; border-radius: 6px;
+  background: none;
+  color: var(--hs-text);
+  font-family: var(--hs-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+.hs-rate__menu button:hover { background: rgba(11, 16, 32, .06); color: var(--hs-heading); }
+.hs-rate__menu button[aria-checked="true"] { color: var(--hs-accent-ink); }
+
+/* Fullscreen is requested on the figure, not the <video>, so the custom bar
+   comes along; the stage then takes whatever height is left. */
+.hs-player:fullscreen,
+.hs-player:-webkit-full-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw; height: 100vh;
+  border: 0; border-radius: 0;
+  background: var(--hs-stage);
+}
+.hs-player:fullscreen .hs-player__stage,
+.hs-player:-webkit-full-screen .hs-player__stage {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  max-height: none;
+  min-height: 0;
+}
+
+/* ---- Chapter rail ----------------------------------------------------- */
+.hs-rail {
+  grid-column: 2;
+  /* Without this the rail is a grid item at its auto minimum (the width of
+     all eleven chapters), which widens the page instead of scrolling inside
+     itself at tablet and below. */
+  min-width: 0;
+  display: grid;
+  /* minmax(0, …), not 1fr: a plain 1fr track takes its automatic minimum
+     from the item's max-content, so the longest chapter name would set
+     every column's width and push the rail outside the frame. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hs-rail li { margin: 0; }
+
+.hs-hero .hs-rail__item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  background: none;
+  color: var(--hs-muted);
+  font-family: var(--hs-mono);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .18s, color .18s, border-color .18s;
+}
+.hs-hero .hs-rail__item:hover { background: rgba(11, 16, 32, .05); color: var(--hs-heading); }
+.hs-hero .hs-rail__item[aria-current="true"] {
+  border-left-color: var(--hs-accent);
+  background: var(--hs-accent-soft);
+  color: var(--hs-heading);
+}
+.hs-rail__n { flex: 0 0 auto; font-variant-numeric: tabular-nums; opacity: .8; }
+.hs-rail__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hs-rail__t {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  opacity: .7;
+}
+
+/* ---- Motion ----------------------------------------------------------
+   The resting style IS the final state. `.is-armed` (added by JS, only
+   when motion is welcome) is what hides things, so with JS off or an
+   observer that never fires, nothing is ever invisible. */
+.hs-hero.is-armed .hs-anim {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.hs-hero.is-armed .hs-anim--frame { transform: translateY(16px) scale(.98); }
+.hs-hero.is-armed .hs-ctl__seek::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: var(--hs-border);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.hs-hero.is-armed.is-in .hs-anim {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s var(--hs-ease) var(--d, 0ms),
+              transform .7s var(--hs-ease) var(--d, 0ms);
+}
+.hs-hero.is-armed.is-in .hs-ctl__seek::after {
+  transform: scaleX(1);
+  transition: transform .6s var(--hs-ease) 520ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-hero .hs-anim { opacity: 1 !important; transform: none !important; }  /* beats the inline --d stagger */
+  .hs-hero *,
+  .hs-hero *::before,
+  .hs-hero *::after {
+    animation-duration: .01ms !important;   /* the spinner keeps its meaning as a static mark */
+    transition-duration: .01ms !important;
+  }
+  /* Controls never fade out when motion is unwelcome. */
+  .hs-player.is-hushed .hs-ctl { opacity: 1; }
+  .hs-player.is-hushed .hs-player__stage { cursor: default; }
+}
+
+/* ---- Responsive ------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .hs-hero__inner { grid-template-columns: 1fr 1fr; column-gap: 36px; }
+  .hs-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The 6/6 split leaves the player about 500px wide — the narrowest it ever
+   gets — and the full control row needs ~530px. Drop the volume slider and
+   PiP here as well, exactly as on phones; the mute button stays. Below
+   1024px the layout stacks and the player is wide again. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .hs-vol__input,
+  .hs-btn--pip { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .hs-hero__inner { grid-template-columns: 1fr; }
+  .hs-hero__grid { width: 100%; mask-image: linear-gradient(180deg, #000 40%, transparent); }
+  .hs-rail {
+    grid-column: 1;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(190px, 1fr);
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hs-rail li { scroll-snap-align: center; }
+  .hs-hero .hs-rail__item {
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 6px;
+  }
+  .hs-hero .hs-rail__item[aria-current="true"] { border-bottom-color: var(--hs-accent); }
+}
+
+@media (max-width: 980px) { .hs-hero { --hs-gutter: 22px; } }
+
+/* Drop the controls that need a pointer or a wide bar; keep play, ±10 s,
+   seek, time, mute, CC and fullscreen. */
+@media (max-width: 767px) {
+  .hs-vol__input,
+  .hs-rate,
+  .hs-btn--pip { display: none; }
+  .hs-vol { margin-left: auto; }
+  .hs-seek__tip { display: none; }
+  .hs-bigplay { gap: 12px; }
+  .hs-bigplay__ic { width: 54px; height: 54px; }
+  .hs-bigplay__tx { font-size: 15px; }
+}
+
+@media (max-width: 520px) { .hs-hero { --hs-gutter: 18px; } }
+
+@media (max-width: 420px) {
+  .hs-hero { --hs-gutter: 16px; }
+  /* The duration already lives on the big play sub-label. */
+  .hs-time__sep,
+  .hs-time__dur { display: none; }
+  .hs-time { margin: 0 4px 0 6px; }
+  .hs-hero .hs-btn { width: 40px; }
+  .hs-rail__name { font-size: 12px; }
+  .hs-rail__t { display: none; }
+}

@@ -1,0 +1,219 @@
+<!doctype html>
+<!--
+  =====================================================================
+  CybrHawk — HawkStrike walkthrough hero: local preview harness
+  ---------------------------------------------------------------------
+  For previewing HawkStrike.js + HawkStrike.css in a browser. This file
+  is not deployed; on the live site Elementor supplies the container.
+
+  Scope: ONE section — the new hero at the top of
+  https://cybrhawk.com/hawkstrike-automated-pen-testing-security-validation/
+  (page ID 15935). No existing section, widget or global stylesheet is
+  touched.
+
+  Elementor setup
+  ---------------
+  1. Add ONE container to page 15935, positioned immediately after the
+     theme's breadcrumb band (.vl_default_breadcrumb, which holds the
+     page <h1>) and BEFORE the existing `vl-about` intro container
+     (36a5ae3, "AI-Powered Continuous Security Validation…").
+
+       Content Width : Full Width
+       Padding       : 0
+       Background    : none
+       CSS Classes   : hs-hero        (Advanced → CSS Classes)
+
+     Leave it empty. HawkStrike.js builds the whole section inside it,
+     adds aria-labelledby, and resets the .e-con-inner padding itself.
+
+  2. Ship the CSS and JS as two "Simple Custom CSS and JS" snippets and
+     register them for page 15935 in home-page/home-page-snippet.php,
+     in cybrhawk_ccj_rules():
+
+       15935 => array( CSS_ID, JS_ID ), // /hawkstrike-…/ — HawkStrike Hero
+
+     (Snippet IDs are the post IDs in Custom CSS & JS → All Custom Code;
+     hover the title → "post=12345".) Then LiteSpeed → Purge All.
+
+  3. The ONE additive edit outside the hero: give the existing
+     "Why Choose HawkStrike?" container  id="hs-why"  (Advanced → CSS ID)
+     so the hero's secondary CTA has somewhere to land. Until that id
+     exists the button scrolls nowhere — it is the only open dependency
+     in the markup.
+
+  4. Preload the poster in wp_head, following the pattern already in
+     home-page/preload-css-js.php, so the LCP element is not discovered
+     late:
+
+       <link rel="preload" as="image" fetchpriority="high"
+             href="…/2026/12/HawkStrike-poster.webp">
+
+     The stage declares aspect-ratio: 16/9, so it contributes zero CLS
+     whether the poster arrives or not.
+
+  5. The page <h1> stays where it is. The hero heading is an <h2>
+     (#hs-hero-title) — one <h1> per page.
+
+  Asset prep (run, verified)
+  --------------------------
+  Source probed and pulled from
+  …/wp-content/uploads/2026/12/HawkStrike-US.webm — VP9 1920x1080 @ 30fps,
+  Vorbis 48 kHz stereo, 36,809,570 bytes, Accept-Ranges: bytes,
+  and ffprobe reports duration=N/A (no Duration element in the container).
+  The …-US.mp4 sibling is a 404.
+
+    # 1. Remux so the container carries a Duration element. Stream copy.
+    ffmpeg -i HawkStrike-US.webm -c copy -fflags +genpts HawkStrike-US-fixed.webm
+    #    → HawkStrike-US-fixed.webm   36,800,116 bytes
+    #    → ffprobe duration=1686.271  (28:06) — the Infinity bug is gone
+
+    # 2. MP4 fallback for Safari / iOS, moov atom first.
+    ffmpeg -i HawkStrike-US.webm -c:v libx264 -preset slow -crf 28 \
+           -profile:v high -pix_fmt yuv420p -c:a aac -b:a 96k \
+           -movflags +faststart HawkStrike-US.mp4
+    #    → HawkStrike-US.mp4   51,994,700 bytes   H.264 High@5.0 + AAC-LC
+    #    → moov at byte 36, so faststart is confirmed
+    #    → duration 1686.271
+
+    # 3. Poster frame at 00:03 (Security Dashboard, risk gauge visible).
+    ffmpeg -ss 3 -i HawkStrike-US.webm -frames:v 1 -q:v 2 HawkStrike-poster.jpg
+    #    → 122,334 bytes
+    ffmpeg -ss 3 -i HawkStrike-US.webm -frames:v 1 -c:v libwebp -quality 80 \
+           HawkStrike-poster.webp
+    #    → 46,246 bytes  (budget was ≤120 KB)
+
+  Upload all four next to the original in /wp-content/uploads/2026/12/.
+  Until they exist the player still works: each missing <source> 404s and
+  falls through to the next, and the original WebM is always in the list.
+
+  SOURCE ORDER — one deliberate departure from the brief. The brief asked
+  for the MP4 as the FIRST <source>. A browser plays the first source it
+  CAN decode, not the one that suits it best, so MP4-first would hand the
+  52 MB H.264 file to Chrome, Firefox and Edge as well, in place of the
+  36.8 MB WebM. The order shipped is instead:
+
+      1. HawkStrike-US-fixed.webm   36.8 MB   VP9 + Vorbis
+      2. HawkStrike-US.webm         36.8 MB   (today's file, safety net)
+      3. HawkStrike-US.mp4          52.0 MB   H.264 + AAC
+
+  Each `type` carries its codecs string, so a Safari without VP9 reports
+  "cannot play" for entries 1 and 2 and drops straight to the MP4 without
+  fetching a byte of WebM. Safari has shipped VP9-in-WebM since 14.1
+  (2021), so in practice the MP4 serves older macOS and iOS only. This
+  gets every browser the smallest file it can play; MP4-first would not.
+
+  LOCAL PREVIEW: the <video> carries crossorigin="anonymous" per the
+  markup contract. The live page is same-origin so it costs nothing
+  there, but /wp-content/uploads/ sends no CORS headers, so opening this
+  harness from file:// will block the video. Blank
+  CONTENT.video.crossOrigin to preview, or serve the harness over http.
+
+  NO CAPTIONS ship in this pass. CONTENT.video.captions is "" , which
+  omits the <track> element and REMOVES the CC button rather than leaving
+  a dead control. Set that one string once a real WebVTT exists.
+
+  Known deviations from the brief (all deliberate, all reversible)
+  ----------------------------------------------------------------
+  1. SOURCE ORDER — WebM first, MP4 last. Reasoning above.
+  2. SIZE BUDGET — the brief asked for JS ≤10 KB and CSS ≤8 KB
+     unminified. Shipped: JS 31.5 KB, CSS 21.0 KB (9.8 KB and 5.9 KB
+     gzipped, which is what crosses the wire). Roughly a sixth of each
+     file is the house comment block. Hitting 10/8 KB would have meant
+     dropping either the comments or named features from §8; neither
+     was mine to decide, so the features are all present and the real
+     numbers are reported here.
+  3. HEADING SIZE — the brief's clamp(32px, 4.2vw, 56px) makes
+     "run a full assessment." wider than the 5fr copy column, so each
+     written line wrapped inside itself and the designed break was
+     lost. Shipped at clamp(30px, 3.2vw, 44px) with the container at
+     1360px. The second line still wraps to two visual lines in
+     Figtree at 1440px; it reads as a deliberate blue block. Drop the
+     clamp to ~38px if a single line is wanted.
+  4. CHAPTER COUNT — the brief's 07 "Vulnerability findings" is merged
+     into 06 "Scans — run and track", per the brief's own note, which
+     is what makes the eyebrow's "11 screens" correct.
+  5. MAX-HEIGHT — 78vh on the stage is scoped to short landscape
+     phones only. Applying it at every width would letterbox the 16:9
+     frame, which §5 rules out.
+
+  What happens with JS off
+  ------------------------
+  The Elementor container is empty and stays empty — there is no hero,
+  exactly as for every other section on this site family. The
+  `controls`-attribute handover protects a different failure: if the
+  markup mounts but the controller throws, the attribute is never
+  removed and the visitor gets the browser's own player over the same
+  <video>, with every <source> intact.
+
+  Also check
+  ----------
+  - CONTENT.duration = 1686 is authoritative and drives the seek max, the
+    28:06 readout, the segment widths and every chapter calculation. The
+    file's own duration is adopted only when it is finite and > 0. The
+    remuxed WebM is what makes reliable seeking possible — on the
+    original, duration is Infinity and seeking past the buffered range
+    fails in Chrome.
+  - Headline and lede are DRAFTS, marked as such in the CONTENT block.
+  - Chapter timestamps are ±15 s and UNVERIFIED against the narration —
+    see the handover note. Correct CONTENT.chapters before launch.
+  - Click tracking: both hero buttons carry
+    data-hs-cta="hero-primary | hero-secondary" for GTM.
+  - Nothing but the poster loads before the visitor clicks: preload="none"
+    is mandatory and no play() is ever called without a user gesture.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HawkStrike walkthrough hero — preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="HawkStrike.css">
+  <style>
+    /* Preview only. */
+    body { margin: 0; font-family: "Figtree", sans-serif; }
+    .preview-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; padding: 0 24px; box-sizing: border-box;
+      background: rgba(7, 11, 24, 0.85); color: #fff;
+      font-weight: 700; font-size: 18px;
+    }
+    .preview-header span { font-weight: 500; font-size: 14px; opacity: 0.7; }
+    /* Stand-in for the theme's breadcrumb band, which holds the page <h1>. */
+    .preview-crumb {
+      display: grid; place-content: center; gap: 8px;
+      min-height: 240px; padding: 96px 24px 40px; text-align: center;
+      background: #11182e; color: #fff;
+    }
+    .preview-crumb h1 { margin: 0; font-size: 34px; }
+    .preview-crumb p { margin: 0; font-size: 13px; color: #8c98b8; }
+    /* Stand-in for the existing vl-about intro that follows the hero. */
+    .preview-about {
+      display: grid; place-content: center; gap: 12px;
+      min-height: 320px; padding: 64px 24px; text-align: center;
+      background: #fff; color: #5b6478; font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-header">CybrHawk <span>Fake 72px site header</span></header>
+
+  <div class="preview-crumb">
+    <h1>HawkStrike Automated Pen Testing &amp; Security Validation</h1>
+    <p>Fake .vl_default_breadcrumb band — the page's only &lt;h1&gt;</p>
+  </div>
+
+  <!-- The one new container. Empty on the live site, exactly like this. -->
+  <div class="e-con e-con-full hs-hero"></div>
+
+  <div class="preview-about">
+    Existing <code>vl-about</code> intro widget stays here, untouched<br>
+    (&ldquo;AI-Powered Continuous Security Validation for Modern Enterprises&rdquo;)
+  </div>
+
+  <script src="HawkStrike.js"></script>
+</body>
+</html>
