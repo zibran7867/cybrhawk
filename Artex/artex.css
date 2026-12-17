@@ -1,0 +1,596 @@
+/* =====================================================================
+   CybrHawk — ARTEX product page, sections 02–06
+   (markup injected by artex.js)
+   ---------------------------------------------------------------------
+   Every rule sits under .ax-s02 … .ax-s06, the classes typed into the five
+   empty Elementor containers. Nothing leaks onto the rest of the page and
+   no existing widget or global sheet is touched. `ax-` is unused anywhere
+   else in the repo.
+
+   Order: tokens, container reset, grounds, shared parts, motion,
+   sections 02–06, responsive, reduced motion.
+
+   The hero (01) was removed at the client’s request. The remaining five
+   keep their numbering — it is the brief’s — so the page starts at 02.
+
+   THE ONE DEVICE — the attack path. A 1px line carries the argument. It
+   is MUTED and BROKEN through section 02, where the page describes the
+   old way: six dashed segments with ~18px gaps, one per problem. It is
+   ACCENT and WHOLE in 04, where it threads all six steps without a break
+   — that is the hinge. Strip the text and the page still argues. Its x is
+   held at calc(gutter + 4px) wherever it runs vertically, which is the
+   centre of every node sitting on it.
+   The crossings BETWEEN bands (.ax-seam) are off: SEAMS is false in
+   artex.js at the client’s request, so the line lives inside 02 and 04
+   only, and the two light bands carry none of it.
+
+   No second accent. Blue means ARTEX, or something ARTEX validated —
+   never the "others" columns in 06, never the problems in 02. "Yes" is
+   not green and "Varies" is not amber.
+
+   Contrast (WCAG relative luminance, measured):
+     on --ax-bg #070b18 —
+       --ax-heading  #ffffff  19.6
+       --ax-text     #aeb8d2   9.9   body copy
+       --ax-muted    #6f7da6   4.8   mono labels; clears AA at any size
+       --ax-accent-on-dark #60a5fa  7.7  blue AS TEXT on dark
+       --ax-accent   #0c68ff   4.1   NOT text here — rules, nodes, fills
+                                     and focus rings only (3:1 for UI)
+     on --ax-bg-light #f3f7ff (sections 03 and 06) —
+       --ax-ink      #070b18  18.3
+       --ax-ink-soft #5b6883   5.2   body copy, and 06’s mono labels
+       --ax-accent-ink #0a58d6 5.8   blue as text on the light band
+     on the ARTEX column’s own ground — accent at 14% over the light
+     band, which composites to #d3e3ff —
+       --ax-ink      #070b18  15.1   the cells
+       --ax-accent-ink #0a58d6 4.8   the column header, 12px, so AA small
+       --ax-accent   #0c68ff   3.7   the 2px rail; UI, not text
+       (--ax-accent-on-dark reaches 2.0 here and is NOT used in 06.)
+   ===================================================================== */
+
+/* ---- Tokens (declared once) ------------------------------------------ */
+.ax-s02, .ax-s03, .ax-s04, .ax-s05, .ax-s06 {
+  --ax-bg: #070b18;
+  --ax-bg-2: #0d1330;
+  --ax-bg-light: #f3f7ff;
+  --ax-accent: #0c68ff;
+  --ax-accent-ink: #0a58d6;
+  --ax-accent-on-dark: #60a5fa;
+  --ax-accent-soft: rgba(12, 104, 255, .14);
+  --ax-heading: #ffffff;
+  --ax-text: #aeb8d2;
+  --ax-muted: #6f7da6;
+  --ax-ink: #070b18;
+  --ax-ink-soft: #5b6883;
+  --ax-border: rgba(120, 150, 255, .16);          /* on the dark ground */
+  --ax-border-ink: rgba(7, 11, 24, .13);          /* the same, on light  */
+  --ax-border-ink-2: rgba(10, 88, 214, .2);       /* inside the ARTEX column */
+  --ax-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ax-ease: cubic-bezier(.22, 1, .36, 1);
+  --ax-gutter: 24px;
+  --ax-spine: calc(var(--ax-gutter) + 4px);   /* the path's x in every band */
+  --ax-gx: 32px;                              /* step grid: column gap */
+  --ax-gy: 58px;                              /* step grid: row gap    */
+
+  position: relative;
+  display: block;
+  overflow: clip;
+  background-color: var(--ax-bg);   /* Elementor blanks lazy backgrounds */
+  color: var(--ax-text);
+  font-family: inherit;             /* no web font is loaded by this page */
+  scroll-margin-top: 120px;         /* the sticky nav */
+}
+
+/* The site's Additional CSS gives every .e-con-inner side padding and no
+   max-width; both are reset so .ax-wrap alone sets the measure. */
+.ax-s02.e-con > .e-con-inner,
+.ax-s03.e-con > .e-con-inner,
+.ax-s04.e-con > .e-con-inner,
+.ax-s05.e-con > .e-con-inner,
+.ax-s06.e-con > .e-con-inner { width: 100%; max-width: none; padding: 0; }
+
+/* ---- Grounds ---------------------------------------------------------
+   02 opens the page under the breadcrumb band and carries the whole
+   #070b18 → #0d1330 ramp on its own — it used to be the lower half of a
+   ramp shared with the hero, whose stops therefore ran outside 0–100%.
+   03 and 06 are the two light bands — the statement and the matrix, the
+   page’s two moments of plain assertion. 02 and 04 stay dark between and
+   around them. */
+.ax-s02 { background-image: linear-gradient(180deg, var(--ax-bg), var(--ax-bg-2)); }
+.ax-s04 { background-image: linear-gradient(180deg, var(--ax-bg-2), var(--ax-bg)); }
+.ax-s03, .ax-s06 { background-color: var(--ax-bg-light); color: var(--ax-ink-soft); }
+
+/* ---- Shell ----------------------------------------------------------- */
+.ax-sec, .ax-sec *, .ax-sec *::before, .ax-sec *::after { box-sizing: border-box; }
+.ax-sec { position: relative; display: block; }
+
+/* All decoration lives in here; aria-hidden and inert in the markup. */
+.ax-sec__bg {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  max-width: 1200px; margin: 0 auto;
+  pointer-events: none;
+}
+/* Vertical hairlines at 48px pitch, every fourth brighter — behind the
+   copy column only, which is what the 1200px cap above gives us. */
+.ax-s02 .ax-sec__bg, .ax-s04 .ax-sec__bg, .ax-s05 .ax-sec__bg {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .08) 0 1px, transparent 1px 192px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 48px);
+}
+/* In 02 the grid is faded out below the heading: the problem tails are
+   1px horizontals, and a field of 1px verticals behind them turned both
+   into noise. The grid stays where the copy column actually is. */
+.ax-s02 .ax-sec__bg {
+  -webkit-mask-image: linear-gradient(180deg, #000 0 30%, transparent 46%);
+  mask-image: linear-gradient(180deg, #000 0 30%, transparent 46%);
+}
+/* A light band with no decoration at all read as a gap between the dark
+   ones rather than as part of the page. Both get the dark bands' hairline
+   field, inverted to ink and taken down to about a third of their alpha,
+   masked to the centre so each still ends clean where it meets the dark
+   band above or below it. No max-width override: the field keeps the
+   shared 1200px cap and sits behind the content column exactly as it does
+   in the dark bands. Run full-bleed it read as stripes across the band. */
+.ax-s03 .ax-sec__bg, .ax-s06 .ax-sec__bg {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(7, 11, 24, .05) 0 1px, transparent 1px 192px),
+    repeating-linear-gradient(90deg, rgba(7, 11, 24, .028) 0 1px, transparent 1px 48px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22% 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 22% 78%, transparent);
+}
+/* 03 adds one soft wash of the accent behind the statement; 06 does not.
+   Its ARTEX column already carries a blue ground, and a second one behind
+   the table muddied both. Layers cannot be appended in CSS, so the three
+   are restated rather than added to the two above. */
+.ax-s03 .ax-sec__bg {
+  background-image:
+    radial-gradient(760px 440px at 50% 62%, rgba(12, 104, 255, .07), transparent 72%),
+    repeating-linear-gradient(90deg, rgba(7, 11, 24, .05) 0 1px, transparent 1px 192px),
+    repeating-linear-gradient(90deg, rgba(7, 11, 24, .028) 0 1px, transparent 1px 48px);
+}
+.ax-wrap {
+  position: relative;
+  max-width: 1200px; margin: 0 auto;
+  padding: clamp(72px, 7.5vw, 116px) var(--ax-gutter);
+}
+
+/* ---- The path, between the sections ----------------------------------
+   Nothing carries these classes at present: SEAMS is false in artex.js at
+   the client’s request. They stay so that flipping the one toggle back
+   restores the crossings, colour change and all, in a single edit. */
+.ax-seam { position: absolute; left: var(--ax-spine); width: 1px; background: var(--ax-muted); opacity: .3; }
+.ax-seam--top { top: 0; height: 56px; }
+.ax-seam--bot { bottom: 0; height: 64px; }
+.ax-seam--full { top: 0; bottom: 0; }
+/* From section 04 on, ARTEX is acting, so the path is the accent. Section
+   03 draws no seam at all — the light band carries the path as the
+   bracket, and a blue rule down its left edge read as a stray border. */
+.ax-s04 .ax-seam, .ax-s05 .ax-seam, .ax-s06 .ax-seam {
+  background: var(--ax-accent); opacity: 1;
+}
+
+/* ---- Type ------------------------------------------------------------ */
+.ax-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 16px;
+  font-family: var(--ax-mono); font-size: 12.5px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ax-muted);
+}
+.ax-eyebrow__dot { position: relative; flex: 0 0 38px; height: 1px; background: var(--ax-border); }
+.ax-eyebrow__dot::after {
+  content: ""; position: absolute; left: 0; top: -2px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--ax-accent);
+}
+/* No section renders an eyebrow at present — every CONTENT.*.eyebrow is
+   blank at the client’s request — but the rules stay, here and above, so
+   putting a string back is the one edit it is meant to be. */
+.ax-s03 .ax-eyebrow, .ax-s06 .ax-eyebrow { color: var(--ax-ink-soft); }
+.ax-s03 .ax-eyebrow__dot, .ax-s06 .ax-eyebrow__dot { background: rgba(10, 88, 214, .3); }
+
+.ax-h2 {
+  margin: 0 0 20px;
+  font-size: clamp(30px, 3.6vw, 48px); font-weight: 700;
+  line-height: 1.08; letter-spacing: -.02em;
+  color: var(--ax-heading); text-wrap: balance;
+}
+.ax-s03 .ax-h2, .ax-s06 .ax-h2 { color: var(--ax-ink); }
+
+.ax-step__body {
+  font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65;
+  max-width: 60ch; text-wrap: pretty;
+}
+
+/* No link of the page’s own survives the hero’s removal, but the ring is
+   kept so any link added back lands on the right focus style. */
+.ax-sec a:focus-visible { outline: 2px solid var(--ax-accent-on-dark); outline-offset: 2px; border-radius: 6px; }
+
+/* ---- Motion ----------------------------------------------------------
+   The resting style IS the final state. .is-armed, added by JS just
+   before observing, is the only thing that hides anything — so a section
+   that is never armed is never invisible. */
+.ax-sec .ax-rise { transition: opacity .7s var(--ax-ease), transform .7s var(--ax-ease); }
+.ax-sec.is-armed .ax-rise { opacity: 0; transform: translateY(16px); }
+.ax-sec.is-armed .ax-rise--1 { transition-delay: .08s; }
+.ax-sec.is-armed .ax-rise--2 { transition-delay: .18s; }
+.ax-sec.is-armed .ax-rise--3 { transition-delay: .26s; }
+.ax-sec.is-armed .ax-rise--n { transition-delay: calc(.26s + var(--i, 0) * .07s); }
+.ax-sec.is-in .ax-rise { opacity: 1; transform: none; }
+
+/* =====================================================================
+   02 — The industry problem. The path is broken here, twice over: the
+   spine runs down the left in six dashed segments with 18px of nothing
+   between them, and every problem drags a hairline tail across the rest
+   of the band that is more gap than line the further down you read.
+   Row 01 is nearly whole; row 06 is nearly all absence. That decay is
+   the section's argument and it survives the text being removed — which
+   is also what fills a band that was two-thirds empty. Nothing is a
+   card, and no part of this is the accent: ARTEX is not here yet.
+   ===================================================================== */
+.ax-probs { list-style: none; margin: 44px 0 0; padding: 0; }
+.ax-prob {
+  position: relative;
+  display: flex; align-items: center; gap: 26px;
+  min-height: 74px; padding: 22px 0 22px 34px;
+  /* The tail's decay, driven by the row's own index: coverage falls from
+     95% on row 01 to 26% on row 06. */
+  --ax-dash: calc(150px - var(--i, 0) * 25px);
+  --ax-void: calc(8px + var(--i, 0) * 13px);
+}
+/* One segment per problem. The 9px inset at each end is the gap, so the
+   absence between two problems reads at 18px. */
+/* 30% of --ax-muted is the brief's figure, but on this ground it lands
+   at about 1.4:1 and simply disappears — the device that carries the
+   argument cannot be invisible. Raised until it reads, and still
+   unmistakably secondary to the accent path from section 03 on. */
+.ax-prob__seg {
+  position: absolute; left: 4px; top: 9px; bottom: 9px; width: 1px;
+  /* A gradient, not border-dashed: at 1px the browser's own dash is ~2px
+     on ~2px and reads as a solid grey line. This matches the tails. */
+  background-image: repeating-linear-gradient(180deg, var(--ax-muted) 0 6px, transparent 6px 13px);
+  opacity: .55;
+}
+.ax-prob:last-child .ax-prob__seg { bottom: 50%; }
+.ax-prob__node {
+  position: absolute; left: 0; top: 50%; margin-top: -5.5px;
+  width: 11px; height: 11px; border-radius: 50%;
+  border: 1px solid var(--ax-muted); opacity: .85;
+}
+.ax-prob__t {
+  /* min-width:0 or the flex item refuses to shrink below its longest
+     line and the copy overflows the band on narrow screens. */
+  flex: 0 1 auto; min-width: 0;
+  font-size: clamp(17px, 1.55vw, 22px); font-weight: 500; line-height: 1.4;
+  color: var(--ax-text); text-wrap: pretty;
+  transition: color .3s var(--ax-ease);
+}
+.ax-prob:hover .ax-prob__t { color: var(--ax-heading); }
+.ax-prob__tail {
+  flex: 1 1 160px; min-width: 48px; height: 1px; opacity: .5;
+  background-image: repeating-linear-gradient(90deg,
+    var(--ax-muted) 0 var(--ax-dash),
+    transparent var(--ax-dash) calc(var(--ax-dash) + var(--ax-void)));
+}
+/* Both parts draw as a reveal rather than a scale: scaleY/scaleX would
+   stretch these dash patterns instead of drawing them. Section 04's
+   rails are solid, so they keep the transform. */
+.ax-prob__seg, .ax-prob__tail { transition: clip-path .6s var(--ax-ease); }
+.ax-sec.is-armed .ax-prob__seg { clip-path: inset(0 0 100% 0); transition-delay: calc(.2s + var(--i, 0) * .07s); }
+.ax-sec.is-armed .ax-prob__tail { clip-path: inset(0 100% 0 0); transition-delay: calc(.26s + var(--i, 0) * .07s); }
+.ax-sec.is-in .ax-prob__seg, .ax-sec.is-in .ax-prob__tail { clip-path: inset(0); }
+
+/* =====================================================================
+   03 — Introducing ARTEX. The one light band, and the quietest section:
+   a single statement, three terms gathered to one point.
+
+   The statement is one sentence set as three beats — a quiet lead, the
+   three terms loud, a quiet tail — so the gaps BETWEEN the beats have to
+   beat the leading WITHIN them. Hence the flex column: the terms sit at
+   1.16 leading as one block, and 30px of air separates the three beats.
+   Left to ordinary line boxes all five lines fell at the same pitch and
+   the structure of the sentence disappeared.
+   ===================================================================== */
+.ax-s03 .ax-wrap { text-align: center; }
+.ax-s03 .ax-eyebrow { justify-content: center; }
+.ax-s03 .ax-h2 { margin-inline: auto; max-width: 20ch; }
+.ax-stmt {
+  display: flex; flex-direction: column; align-items: center; gap: 30px;
+  /* px, not ch: the constraint is that no single term wraps mid-phrase,
+     and that is a measured width, not a count of characters. The longest
+     term today runs to 555px at the top of the clamp. A longer one the
+     client approves later wraps rather than overflowing. */
+  margin: 40px auto 0; max-width: 640px;
+  font-size: clamp(24px, 2.8vw, 40px); font-weight: 600;
+  line-height: 1.3; letter-spacing: -.015em;
+  color: var(--ax-ink); text-wrap: pretty;
+}
+/* The two quiet beats: lighter, a size down, so the terms carry the line. */
+.ax-stmt__l {
+  /* Narrower than the terms, so the block tapers to them and back — but
+     wide enough that the tail holds one line; at 22ch it broke after
+     "offensive". */
+  display: block; max-width: 30ch;
+  font-size: .66em; font-weight: 400; line-height: 1.45;
+  letter-spacing: 0; color: var(--ax-ink-soft);
+}
+.ax-terms { display: flex; flex-direction: column; align-items: center; }
+.ax-term { color: var(--ax-accent-ink); line-height: 1.16; }
+/* Three lines, one point: the light band's version of the path, and the
+   only ornament in the section. It sits on the centre axis, directly
+   under the terms, so it reads as the three of them converging on the
+   platform line below rather than as a mark in the margin. */
+.ax-brace {
+  /* The box is the glyph: 110/64 is the viewBox ratio (96/56), so the
+     default xMidYMid meet neither letterboxes it nor leaves slack that
+     would fake the gap above the platform line. */
+  width: 110px; height: 64px; margin-top: 20px;
+  color: var(--ax-accent-ink); opacity: .7;
+}
+
+/* =====================================================================
+   04 — How ARTEX works. The page's spine, and the only place the path
+   runs unbroken. One line through six nodes, vertical on a phone and
+   horizontal from 768px, where it becomes the track the steps hang from.
+   Three layouts, one rule: a step draws the rail from its own node to the
+   next, and the last node in a row ends it. Nothing is drawn across a
+   row break, so there is no turn to get wrong.
+   ===================================================================== */
+.ax-steps { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: var(--ax-gy) var(--ax-gx); }
+.ax-step { position: relative; padding-left: 34px; }
+.ax-step::before {
+  content: ""; position: absolute; left: 4px; top: 4px;
+  width: 1px; bottom: calc(-1 * var(--ax-gy));
+  background: var(--ax-accent);
+  transform-origin: top;
+  transition: transform .6s var(--ax-ease);
+}
+.ax-step:last-child::before { display: none; }
+.ax-step__node {
+  position: absolute; left: 0; top: 0;
+  width: 9px; height: 9px; transform: rotate(45deg);
+  background: var(--ax-muted);
+  transition: background-color .3s var(--ax-ease);
+}
+/* Solid muted, not white at 22%: with the steps in one row the crossing
+   highlight below lands on all six at once, so the two states are seen
+   side by side on the way in and out. A half-faded white numeral next to
+   a lit one reads as disabled; a muted one next to a lit one reads as the
+   same mark in two states. */
+.ax-step__num {
+  display: block;
+  font-family: var(--ax-mono); font-size: clamp(28px, 3.2vw, 44px); font-weight: 600;
+  font-variant-numeric: tabular-nums; line-height: 1;
+  color: var(--ax-muted); opacity: .55;
+  transition: opacity .5s var(--ax-ease), color .3s var(--ax-ease);
+}
+.ax-step__name { margin: 10px 0 6px; font-size: 20px; font-weight: 700; color: var(--ax-heading); }
+.ax-step__body { margin: 0; }
+.ax-sec.is-in .ax-step__num { opacity: 1; }
+/* The step crossing the viewport's centre takes the accent. A crossing,
+   not a scrub — see near() in artex.js. In the horizontal layout the six
+   share a centre line, so the whole track lights at once; hover then does
+   the per-step work that the crossing does on a phone. */
+.ax-step.is-near .ax-step__node,
+.ax-step:hover .ax-step__node { background: var(--ax-accent); }
+.ax-step.is-near .ax-step__num,
+.ax-step:hover .ax-step__num { opacity: 1; color: var(--ax-accent-on-dark); }
+.ax-step:hover .ax-step__name { color: var(--ax-accent-on-dark); }
+.ax-step__name { transition: color .3s var(--ax-ease); }
+.ax-sec.is-armed .ax-step::before { transform: scaleY(0); transition-delay: calc(.2s + var(--i, 0) * .07s); }
+.ax-sec.is-in .ax-step::before { transform: none; }
+
+/* =====================================================================
+   05 — Testing capabilities. Mono labels on hairline rules that fill to
+   the accent. Only items flagged supported are built at all; auto-fit
+   means a short list leaves no hole.
+   ===================================================================== */
+.ax-caps {
+  list-style: none; margin: 40px 0 0; padding: 0;
+  display: grid; gap: 0 36px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.ax-cap {
+  position: relative; display: flex; align-items: center;
+  min-height: 56px;                              /* row/tap target */
+  padding: 16px 0 15px;
+  border-bottom: 1px solid var(--ax-border);
+}
+.ax-cap__l {
+  font-family: var(--ax-mono); font-size: 13px; font-weight: 600;
+  letter-spacing: .04em; color: var(--ax-text);
+  transition: color .3s var(--ax-ease);
+}
+.ax-cap__r { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; overflow: hidden; }
+.ax-cap__r::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: var(--ax-accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .45s var(--ax-ease);
+}
+.ax-cap:hover .ax-cap__r::after, .ax-cap:focus-within .ax-cap__r::after { transform: none; }
+.ax-cap:hover .ax-cap__l, .ax-cap:focus-within .ax-cap__l { color: var(--ax-heading); }
+
+/* =====================================================================
+   06 — Competitive differentiation. A real table, on the light ground
+   it shares with 03. The two "others" columns carry no weight and no
+   rail of their own; the ARTEX column sits on a 2px accent rail over a
+   soft ground that bleeds to the table's top and bottom edges. No ticks,
+   no crosses, no badge. Every colour below is an ink token: the table
+   is the only thing on the page that was written against the dark
+   ground and then moved off it, so nothing here inherits.
+   ===================================================================== */
+.ax-mx__scroll { position: relative; margin-top: 40px; }
+.ax-mx { width: 100%; border-collapse: collapse; text-align: left; }
+.ax-mx caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ax-mx th, .ax-mx td { padding: 16px 20px; vertical-align: top; }
+.ax-mx thead th {
+  padding-top: 20px;
+  font-family: var(--ax-mono); font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ax-ink-soft); border-bottom: 1px solid var(--ax-border-ink);
+}
+.ax-mx tbody th {
+  font-size: 15.5px; font-weight: 600; color: var(--ax-ink);
+  border-bottom: 1px solid var(--ax-border-ink);
+}
+.ax-mx tbody td {
+  font-size: 15px; font-weight: 400; color: var(--ax-ink-soft);
+  border-bottom: 1px solid var(--ax-border-ink);
+}
+.ax-mx tbody tr:last-child th, .ax-mx tbody tr:last-child td { border-bottom: 0; }
+/* The ARTEX column. */
+.ax-mx .ax-mx__ax {
+  background: var(--ax-accent-soft);
+  box-shadow: inset 2px 0 0 var(--ax-accent);
+  color: var(--ax-ink); font-weight: 600;
+  border-bottom-color: var(--ax-border-ink-2);
+}
+/* accent-ink, not accent-on-dark: #60a5fa is a blue for a dark ground and
+   falls to about 2:1 as 12px text on this one. */
+.ax-mx thead .ax-mx__ax { color: var(--ax-accent-ink); }
+.ax-mx tbody tr:last-child .ax-mx__ax { padding-bottom: 22px; }
+.ax-s06__note {
+  margin: 20px 0 0; max-width: 60ch;
+  font-size: 13.5px; line-height: 1.6; color: var(--ax-ink-soft);
+}
+
+/* =====================================================================
+   Responsive — 320px to 1440px+
+   ===================================================================== */
+@media (min-width: 768px) {
+  .ax-cap__l { font-size: 13.5px; }
+}
+
+@media (min-width: 768px) {
+  /* The track turns horizontal. Every step owns the piece of rail that
+     runs from its own node to the next one, so the line is continuous
+     without any element knowing how many columns there are, and the last
+     node in a row simply ends it. The rail is 1px of background, never a
+     border: a border on one cell has to be long enough to reach the next,
+     which is what the old layout did — a 1152x229px L hung off step 3
+     whose right edge read as a stray bracket in the margin and whose
+     bottom edge was the only line row 2 had, so the two rows were drawn
+     by different things and lined up only by arithmetic. */
+  .ax-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ax-step { padding-left: 0; padding-top: 34px; }
+  .ax-step::before {
+    top: 4px; bottom: auto; left: 5px; right: calc(-1 * var(--ax-gx));
+    width: auto; height: 1px;
+    transform-origin: left;
+  }
+  .ax-step:nth-child(3n)::before { display: none; }
+  /* The path runs across the band here, not down it, so the vertical stub
+     under the section joins nothing — it is the orphaned line that used
+     to sit alone under the bottom-left corner. Mobile keeps it: there the
+     spine really is vertical and the stub continues it. */
+  .ax-s04 .ax-seam--bot { display: none; }
+  .ax-sec.is-armed .ax-step::before { transform: scaleX(0); }
+}
+
+@media (min-width: 1200px) {
+  /* Six across on one rail — the page's claim that the path runs unbroken
+     here, drawn literally. A 24px gutter rather than 32: six columns need
+     the width back, and the rail crosses the gap anyway so it reads as
+     one line either way. */
+  .ax-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 24px; }
+  .ax-step::before { right: -24px; }
+  /* Order matters: 3n re-enables step 3, then last-child ends the track. */
+  .ax-step:nth-child(3n)::before { display: block; }
+  .ax-step:last-child::before { display: none; }
+  /* The column is 180px at this width. The shared body size would set
+     about twelve characters to the line and run the longest step to six
+     of them. */
+  .ax-s04 .ax-step__name { font-size: 18px; }
+  .ax-s04 .ax-step__body { font-size: 15px; line-height: 1.55; }
+}
+
+@media (max-width: 1023px) {
+  .ax-caps { grid-template-columns: repeat(auto-fit, minmax(44%, 1fr)); }
+  /* The matrix scrolls inside its own wrapper — never the page. The hint
+     is a mask, not an overlay: the ARTEX column carries its own ground,
+     so anything painted behind the table would be invisible exactly
+     where the hint has to appear. */
+  .ax-mx__scroll {
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+  .ax-mx { min-width: 720px; }
+}
+
+/* The gutter steps down on .ax-sec, not on the six containers: custom
+   property substitution is lazy, so --ax-spine's calc() picks the new
+   value up at the point of use. One short selector instead of six. */
+@media (max-width: 980px) { .ax-sec { --ax-gutter: 22px; } }
+
+@media (max-width: 767px) {
+  /* The brace used to be hidden here because it hung off the side of the
+     terms and there was no room beside them. On the centre axis it costs
+     40px of height and nothing else, so it stays. */
+  .ax-brace { width: 79px; height: 46px; margin-top: 16px; }
+  .ax-stmt { gap: 22px; }
+  .ax-caps { grid-template-columns: 1fr; }
+  /* Below 768 the band is too narrow for a tail to read as anything but
+     a stub, so the list stacks on the spine alone, as specified. */
+  .ax-prob__tail { display: none; }
+  /* Longhands only: a `padding` shorthand here would wipe the 34px rail
+     gutter and drop the copy on top of the nodes. */
+  .ax-prob { min-height: 0; gap: 0; padding-top: 14px; padding-bottom: 14px; }
+  /* The matrix becomes six blocks, one per capability, each repeating the
+     three column labels from data-ax-l. The explicit ARIA roles in the
+     markup keep it a table in row order once display: block drops the
+     native semantics; the <thead> is visually hidden, not removed. */
+  /* display:block on the table too. Left as display:table, its block
+     children get wrapped in an anonymous cell sized to content, and the
+     widest row pushes past the band. The ARIA roles carry the semantics. */
+  .ax-mx { min-width: 0; display: block; }
+  .ax-mx__scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .ax-mx thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ax-mx tbody, .ax-mx tr, .ax-mx tbody th, .ax-mx tbody td { display: block; }
+  .ax-mx tr { margin-bottom: 22px; border: 1px solid var(--ax-border-ink); border-radius: 10px; overflow: hidden; }
+  .ax-mx tbody th { padding: 16px 18px; font-size: 17px; }
+  .ax-mx tbody td { padding: 12px 18px; }
+  .ax-mx tbody tr:last-child th { border-bottom: 1px solid var(--ax-border-ink); }
+  .ax-mx tbody tr td:last-child { border-bottom: 0; }
+  .ax-mx tbody td::before {
+    content: attr(data-ax-l); display: block; margin-bottom: 3px;
+    font-family: var(--ax-mono); font-size: 11px; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--ax-ink-soft);
+  }
+  .ax-mx tbody tr:last-child .ax-mx__ax { padding-bottom: 12px; }
+}
+
+@media (max-width: 520px) { .ax-sec { --ax-gutter: 18px; } }
+
+@media (max-width: 420px) {
+  .ax-sec { --ax-gutter: 16px; --ax-spine: calc(var(--ax-gutter) + 1px); }
+  .ax-prob, .ax-step { padding-left: 22px; }
+  .ax-prob__seg, .ax-step::before { left: 1px; }
+  .ax-prob__node, .ax-step__node { width: 8px; height: 8px; left: -2px; }
+  .ax-prob__node { margin-top: -4px; }
+  .ax-step__num { font-size: 26px; }
+  /* 22px, not 23: at 23 the longest term is two pixels wider than a
+     360px screen allows and breaks after "security". */
+  .ax-stmt { font-size: 22px; gap: 18px; }
+  .ax-brace { width: 67px; height: 39px; }
+}
+
+/* =====================================================================
+   Reduced motion — everything at its final state, path drawn, nothing
+   moving. Colour is the only thing still allowed to transition.
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  /* !important because the entrance rules are keyed to .is-armed, which
+     JS has already put on the section by the time this matters. */
+  .ax-sec .ax-rise,
+  .ax-sec .ax-step::before {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .ax-sec .ax-prob__seg, .ax-sec .ax-prob__tail {
+    clip-path: none !important; transition: none !important;
+  }
+  /* The capability rule swaps colour instead of wiping. */
+  .ax-cap__r::after { transform: none; opacity: 0; transition: opacity .2s linear; }
+  .ax-cap:hover .ax-cap__r::after, .ax-cap:focus-within .ax-cap__r::after { opacity: 1; }
+}

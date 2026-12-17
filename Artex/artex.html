@@ -1,0 +1,156 @@
+<!doctype html>
+<!--
+  =====================================================================
+  CybrHawk — ARTEX product page: local preview harness
+  ---------------------------------------------------------------------
+  For previewing artex.js + artex.css in a browser. This file is not
+  deployed; on the live site Elementor supplies the five containers.
+
+  Scope: FIVE sections on one new page —
+    02 The industry problem        ax-s02
+    03 Introducing ARTEX           ax-s03
+    04 How ARTEX works             ax-s04
+    05 Testing capabilities        ax-s05
+    06 Competitive differentiation ax-s06
+  No existing page, widget or global stylesheet is touched. The `ax-`
+  prefix is unused everywhere else in the repo.
+
+  The hero (01) was removed at the client’s request. The remaining five
+  keep the brief’s numbering rather than shifting up, so nothing else —
+  class, anchor id or container — had to be renamed. The page opens on
+  section 02, directly under the breadcrumb band, and 02 now carries on
+  its own the dark ramp it used to share with the hero.
+
+  Elementor setup
+  ---------------
+  1. Add FIVE containers to the ARTEX page, in order, one per section:
+
+       Content Width : Full Width
+       Padding       : 0
+       Background    : none
+       CSS Classes   : ax-s02 … ax-s06   (Advanced → CSS Classes)
+
+     Leave every one of them empty. artex.js builds each section inside
+     its container, injects the <section> that carries the id and
+     aria-labelledby, and resets the .e-con-inner padding itself.
+
+  2. Ship the CSS and JS as two "Simple Custom CSS and JS" snippets and
+     register them for the ARTEX page ID in
+     home-page/home-page-snippet.php, in cybrhawk_ccj_rules():
+
+       PAGE_ID => array( CSS_ID, JS_ID ), // /artex/ — ARTEX Page
+
+     (Snippet IDs are the post IDs in Custom CSS & JS → All Custom Code;
+     hover the title → "post=12345".) The ARTEX page does not exist yet,
+     so PAGE_ID is still unknown — flag 8. Until the rule is added, the
+     snippets load on every page, which is the plugin's safe default but
+     is not what we want for this one.
+
+  3. Then LiteSpeed → Purge All. Without it the page keeps serving the
+     cached HTML and neither snippet appears.
+
+  4. HEADINGS. The theme prints the page title as an <h1> inside
+     .vl_default_breadcrumb, and every heading this build injects is an
+     <h2>, with <h3> per step. With the hero gone there is no second
+     candidate for the page <h1>, on this template or a standalone one.
+
+  One deliberate departure from the markup contract
+  -------------------------------------------------
+  The brief's snippet shows class, id and aria-labelledby on the same
+  <section> element. On the live site that element is Elementor's
+  container <div>, and aria-labelledby on a plain <div> announces
+  nothing. So the ax-s0N class stays on the container (it is the mount
+  hook and the styling scope) and a real <section id="ax-s0N"
+  aria-labelledby="ax-s0N-title"> is injected inside it. Everything else
+  — the aria-hidden background layer, the .ax-wrap, the element types,
+  the class names — is exactly as specified.
+
+  Previewing section 05
+  ---------------------
+  It renders EMPTY on purpose. The client's "publish only the
+  capabilities currently supported by ARTEX" is a gate: every item in
+  CONTENT.caps.items ships with supported: false, unsupported items are
+  not rendered at all, and with none flagged the whole section is
+  skipped rather than left as a heading over nothing (the console says
+  so). To see the layout, set a few of them to true in artex.js.
+
+  What happens with JS off
+  ------------------------
+  The five Elementor containers are empty and stay empty — the same as
+  every other section on this site family. Nothing half-renders.
+
+  Also check before launch
+  ------------------------
+  - DRAFT COPY. The headings for sections 02, 03 and 05, and the whole
+    of section 03's statement, are ours, not the client's. Each is
+    marked `// DRAFT — client approval` in CONTENT.
+  - The six workflow steps in section 04 are UNVALIDATED — the client's
+    own note says engineering must sign them off.
+  - The matrix ships with the client's disclaimer visible beneath it and
+    no competitor named.
+  - The hero’s copy, its two CTAs and the "Beyond Traditional Penetration
+    Testing." alternate headline went with section 01. The page now has
+    no call to action of its own — if one is still wanted, it belongs in
+    the site’s existing CTA container below section 06.
+  - ARTEX is absent from components/mega-menu/ and from
+    cybrhawk_ccj_rules(). Both are launch dependencies outside this
+    build.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARTEX — preview</title>
+  <!-- Preview only: the page CSS loads no font and inherits the theme's.
+       Figtree is loaded here so the harness reads like the live site. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="artex.css">
+  <style>
+    /* Preview only. */
+    body { margin: 0; font-family: "Figtree", sans-serif; }
+    .preview-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; padding: 0 24px; box-sizing: border-box;
+      background: rgba(7, 11, 24, .85); color: #fff;
+      font-weight: 700; font-size: 18px;
+    }
+    .preview-header span { font-weight: 500; font-size: 14px; opacity: .7; }
+    /* Stand-in for the theme's breadcrumb band, which holds the page <h1>. */
+    .preview-crumb {
+      display: grid; place-content: center; gap: 8px;
+      min-height: 240px; padding: 96px 24px 40px; text-align: center;
+      background: #11182e; color: #fff;
+    }
+    .preview-crumb h1 { margin: 0; font-size: 34px; }
+    .preview-crumb p { margin: 0; font-size: 13px; color: #8c98b8; }
+    .preview-foot {
+      display: grid; place-content: center;
+      min-height: 220px; padding: 56px 24px; text-align: center;
+      background: #fff; color: #5b6478; font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-header">CybrHawk <span>Fake 72px site header</span></header>
+
+  <div class="preview-crumb">
+    <h1>ARTEX</h1>
+    <p>Fake .vl_default_breadcrumb band — the page's only &lt;h1&gt;</p>
+  </div>
+
+  <!-- The five new containers. Empty on the live site, exactly like this. -->
+  <div class="e-con e-con-full ax-s02"></div>
+  <div class="e-con e-con-full ax-s03"></div>
+  <div class="e-con e-con-full ax-s04"></div>
+  <div class="e-con e-con-full ax-s05"></div>
+  <div class="e-con e-con-full ax-s06"></div>
+
+  <div class="preview-foot">Theme footer sits here, untouched</div>
+
+  <script src="artex.js"></script>
+</body>
+</html>
