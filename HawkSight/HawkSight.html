@@ -7,7 +7,7 @@
   NOT deployed; on the live site Elementor supplies the containers. Same
   role HawkStrike/HawkStrike.html and Artex/artex.html play.
 
-  Scope: NINE sections on a new page,
+  Scope: TEN sections on a new page,
   /hawksight-network-security-policy-exposure-management/.
   No existing section, widget or global stylesheet is touched, and
   `hsg-` is unused anywhere else in the repo (hs- is HawkStrike, hk- is
@@ -15,12 +15,15 @@
 
   Elementor setup
   ---------------
-  1. Add NINE containers to the page, in order. Each one:
+  1. Add TEN containers to the page, in order. Each one:
 
        Content Width : Full Width
        Padding       : 0
        Background    : none
-       CSS Classes   : hsg-s02 … hsg-s10   (Advanced → CSS Classes)
+       CSS Classes   : hsg-s01 … hsg-s10   (Advanced → CSS Classes)
+
+     hsg-s01 must be the FIRST container on the page — it is the
+     overview band, and the page opens on it.
 
      Leave every one of them EMPTY. HawkSight.js builds each section
      inside its container, adds the id and aria-labelledby, and resets
@@ -79,6 +82,12 @@
 
   Where each one runs, and why:
 
+    01  solid ×4, DASHED once, DOTTED once — the six pillars as six
+                readings off one spine. §01 states all six states at
+                once and §03's legend names them. Topology is dotted
+                because a person supplies it; continuous compliance
+                governance is dashed because SELECTED controls consume
+                evidence. Every row prints its state as a word too
     02  dashed  all four problems. HawkSight has observed none of this
                 yet; it is the condition, not a finding
     03  solid   the pipeline, plus THE LEGEND — the only place the three
@@ -121,6 +130,7 @@
   this is now the fifth page on it. White by default, #f6f8fc for tint
   bands, #070b18 / #0d1330 night for a few anchor sections:
 
+      01 Overview      night — the platform index; the page opens here
       02 Problem       white
       03 How it works  tint
       04 Policy        white
@@ -132,7 +142,7 @@
                        siblings' do
       10 FAQ           white
 
-  Dark at 05 and 09: two evenly spaced anchors, in the rhythm the
+  Dark at 01, 05 and 09: three evenly spaced anchors, in the rhythm the
   siem-xdr family uses.
 
   Adopted verbatim from the SIEM sheets, with their measured contrast
@@ -152,38 +162,50 @@
   The tint bands are not blank: each carries one very faint blue wash,
   masked to transparent at both ends so it ends clean where it meets the
   white above and below it. The 48px tick ruler runs on the dark grounds
-  only — on white it reads as a printing fault rather than an instrument.
+  only — §01, §05 and §09, all three — because on white it reads as a
+  printing fault rather than an instrument.
 
-  §01, the hero — REMOVED at the client's request
-  ------------------------------------------------
-  The hero band is gone from all three files, not gated off. Deleted:
-  CONTENT.hero and its stage, CTA and trust strings; the s01() builder
-  and its registry entry; the whole "01 — Hero" block in HawkSight.css
-  along with the §01 ground, gradient, wash, padding tokens and every
-  .hsg-hero__*, .hsg-stage__* and .hsg-hero--split rule; and the
-  hsg-s01 container here. The page now opens on §02.
+  §01, the hero — REMOVED, and NOT restored
+  ------------------------------------------
+  The hero band is gone from all three files, not gated off, and it has
+  not come back. Deleted and still deleted: CONTENT.hero and its stage,
+  CTA and trust strings; the original s01() hero builder; the whole
+  "01 — Hero" block in HawkSight.css along with its ground, gradient,
+  wash and padding tokens and every .hsg-hero__*, .hsg-stage__* and
+  .hsg-hero--split rule. Earlier in the build the stage, the two hero
+  buttons and the mono trust strip had already been switched off by
+  three booleans; the section they belonged to went with them. Git
+  history is the only route back to any of it.
 
-  Earlier in the build the stage, the two hero buttons and the mono
-  trust strip had already been switched off by three booleans; the
-  section they belonged to has now gone with them. Git history is the
-  only route back.
+  WHAT §01 IS NOW: an overview band on night, built in its place and
+  deliberately a quieter thing — no stage image, no split layout, no
+  <h1>, no product screenshot, no CTA. It names the product and its
+  category, indexes the six client-supplied pillars as six readings off
+  one spine, and states per pillar how far HawkSight's own evidence
+  reaches. It exists because the page could not otherwise do any of
+  those three things: §0.3 requires the category phrase in the heading
+  area and the first 100 words, and before this band the phrase appeared
+  exactly once on the page, inside FAQ answer 1.
 
-  THREE CONSEQUENCES WORTH A DECISION:
+  WHAT THE OVERVIEW BAND DOES NOT FIX:
 
-    a) The page's ONLY call to action was already the band at the end of
-       §09, and that band is itself gated off (HawkSight.js, pilot
-       .showCta). As it stands the page asks the visitor to do nothing,
-       anywhere. That is only correct if a global Elementor CTA sits
-       above or below this page.
-    b) The trust strip carried the only above-the-fold statement of what
-       HawkSight supports — "Fortinet FortiGate · Palo Alto PAN-OS /
-       Panorama · 10 mapped frameworks". That information is NOT lost:
-       it is still in §07's coverage line and in FAQ answers 2 and 6.
-    c) The evidence chain no longer has an origin. §01 was where the
-       rail was born SOLID before turning dashed in §02; the device now
-       starts mid-argument, on §02's dashed state. Nothing is broken —
-       §03 still renders the legend, and every state still carries its
-       text label — but the opening beat of the device is gone.
+    a) STILL OPEN. The page's ONLY call to action was already the band
+       at the end of §09, and that band is itself gated off
+       (HawkSight.js, pilot.showCta). §01 was built with NO CTA, because
+       whether the page asks the visitor to do anything is a content
+       decision, not a design one. As it stands the page still asks the
+       visitor to do nothing, anywhere. That is only correct if a global
+       Elementor CTA sits above or below this page.
+    b) CLOSED, differently. The trust strip carried the only
+       above-the-fold statement of what HawkSight supports — "Fortinet
+       FortiGate · Palo Alto PAN-OS / Panorama · 10 mapped frameworks".
+       §01's lead now names both platforms above the fold, and the rest
+       is still in §07's coverage line and in FAQ answers 2 and 6.
+    c) CLOSED. The evidence chain has an origin again, and a better one
+       than the hero's: §01 does not state one rail state, it states all
+       six at once, so the device is introduced as a SCALE rather than
+       as a single reading. §03 still renders the legend, and every
+       state still carries its text label.
 
   No copy was deleted from the rest of the page, and the grid ruler and
   the final CTA band are untouched.
@@ -193,6 +215,16 @@
   All of these are web-only connective copy. None is in the two PDFs.
   Every one is marked `// DRAFT — client approval` in the CONTENT block.
 
+    · §01's product title, eyebrow, legend caption and three legend
+      words, and all SIX pillar names, which are the client's marketing
+      names and are in neither PDF. Every pillar BODY is lifted from
+      HAWKSIGHT-CONTENT.md §03–§06 and trimmed to one sentence; the one
+      piece of connective wording is pillar 02's second clause, and it
+      only restates §05's own table row ("Topology and NAT | Required to
+      establish actual network paths"). Someone must approve the
+      PAIRING, particularly 02, where the client's name promises
+      topology intelligence and the honest line says topology is an
+      input a person supplies.
     · all four §02 point headings. The fourth row's BODY is a draft too:
       "Audit evidence is reconstructed at audit time rather than
       collected continuously" is only implied by the source's "Audit
@@ -215,8 +247,8 @@
      prints the page title as <h1> in .vl_default_breadcrumb, so every
      section heading is an <h2>. If the page ships standalone full-width
      instead, set CONTENT.headingTag = "h1" — one string, nothing else
-     changes. Note that §01 is gone, so the first heading on the page is
-     now §02's. OPEN.
+     changes. §01 is an <h2> like the rest; being first in the DOM is
+     not a reason to flip this. OPEN.
   2. DOES §08 SHIP? CONTENT.sample.publish is FALSE. "61 findings, 42
      CVEs, 11 known exploited" from a two-firewall sample is the most
      persuasive content on this page and the most exposed: the source
@@ -224,8 +256,9 @@
      keep it in the gated whitepaper and link to that from the page.
      One boolean ships it, disclaimer and all. OPEN.
   3. NO HERO ASSET EXISTS. No screenshot, no product animation, no OG
-     image. Moot for the page itself now that §01 has been removed. The
-     OG image is still missing and is still needed. OPEN for OG only.
+     image. Still moot for the page itself: the overview band at §01 is
+     typographic and uses no asset at all. The OG image is still missing
+     and is still needed. OPEN for OG only.
   4. IS CVE CORRELATION PAN-OS-ONLY? The whitepaper evidences PAN-OS
      only. §05's body currently generalises to both platforms. If
      FortiGate correlation is not live this is a false claim and the
@@ -255,6 +288,24 @@
      question becomes "Does HawkSight certify my organisation?" and the
      FAQPage block in HawkSight-schema.html must change in the same
      edit or the rich result breaks. One-line fix either way. OPEN.
+ 10. §01's COPY, three questions in one. (a) The tagline is SENTENCE
+     case per HAWKSIGHT-CONTENT.md §09; the client's brief title-cases
+     it. Shipped sentence case. (b) The client's line "Enterprise
+     Network Security Policy & Exposure Intelligence Platform" is a
+     SECOND category phrase, and two near-identical ones on one page
+     dilute both; it is nowhere in the build, and the doc's phrase —
+     "network security policy and exposure management" — carries the
+     lead. (c) The client's pillar ORDER makes the spine read
+     solid-dotted-solid-solid-dashed-solid. Grouping observed →
+     inferred → needs-a-person would make the column argue top to
+     bottom and is the stronger design, but it reorders a client list,
+     so it was not done. All three OPEN.
+ 11. §01's STATE WORDS vs §03's LEGEND. §01 prints "Observed /
+     Inferred / Requires confirmation"; §03's legend names the third
+     state "Confirmed by a person". Same state, two names, one page.
+     §01 follows the section brief; §03 follows the one written first.
+     Pick one wording and change the other — a one-string fix in
+     CONTENT either way, and nothing else moves. OPEN.
 
   Also check
   ----------
@@ -262,20 +313,23 @@
     over, and the JS cannot be brought under:
 
                shipped   comments stripped   gzipped   budget
-      CSS      48.0 KB         26.0 KB       13.8 KB    18 KB
-      JS       38.6 KB         28.2 KB       12.2 KB    18 KB
+      CSS      61.9 KB         30.8 KB       17.9 KB    18 KB
+      JS       46.0 KB         32.2 KB       14.1 KB    18 KB
 
-    (Measured after §01 was removed, which took 12.1 KB off the CSS and
-    6.4 KB off the JS. The "comments stripped" column drops block
-    comments only. Moving onto the house grounds had already cut CSS
-    code — every per-section colour override collapsed into one
-    context-token block — and spent it again on the comment explaining
-    the system.)
+    (Measured with the §01 overview band in. It added 13.9 KB to the CSS
+    and 7.4 KB to the JS, of which 9.4 KB and 4.6 KB are block comments
+    — the "comments stripped" column drops those only. For scale, the
+    hero this replaced had cost 12.1 KB of CSS and 6.4 KB of JS before
+    it was deleted, so the page is roughly back where it was before the
+    client removed it, with a section that does more. Moving onto the
+    house grounds had already cut CSS code — every per-section colour
+    override collapsed into one context-token block — and spent it again
+    on the comment explaining the system.)
 
     The decisive number is this one: CONTENT — the object holding every
     visible string on the page, and nothing else — is still most of the
     JS budget on its own. That is the budget spent before a single
-    builder, helper or observer is written. Nine sections of copy, four
+    builder, helper or observer is written. Ten sections of copy, four
     tables and six FAQ answers do not fit in 18 KB in a file whose house
     convention is that all copy lives in JS. The budget was set for a
     page with less to say.
@@ -287,6 +341,47 @@
     wp_localize_script payload so the copy is server-rendered and the
     snippet carries behaviour only. The second is a real option and it
     would also put the copy in the DOM for crawlers without JS.
+  · §01's LEFT COLUMN IS STUCK, at ≥1100px and when the viewport is at
+    least 660px tall. The product name, tagline, category sentence and
+    legend hold still while the six readings travel past them, and
+    release when the spine ends — the grid area is the stop, so there is
+    no JS and no measured scroll position. Below either threshold the
+    column stays in flow and the section reads as an ordinary stack; a
+    sticky block taller than the viewport would pin its own foot
+    off-screen and the legend could never be read.
+
+    IF IT LOOKS LIKE IT IS NOT WORKING, two things to check, in order:
+
+      1. THE WINDOW HEIGHT, not the screen height. A browser window is
+         much shorter than the display it sits on — a 1440×900 window
+         gives ~804px of viewport, a 1440×760 one gives 664px. The
+         min-height was briefly set to 760px during the build, which
+         switched the effect off on ordinary laptops; it is 660px now,
+         measured against a block that is 428–480px tall plus the 136px
+         offset. Verified live at 664, 672, 704, 804 and 984px of
+         viewport height.
+      2. AN ANCESTOR WITH overflow-x: hidden. That is the classic
+         WordPress-theme one-liner and it silently kills every sticky
+         element on the page, because the body becomes the scrollport
+         instead of the viewport. Nothing in this repo sets it; the
+         theme is not in this repo, so check it there. The fix is to
+         change that rule to overflow-x: clip in the THEME — §01 cannot
+         fix it from a page-scoped sheet, and must not try with a global
+         selector. §01's own overflow: clip is safe: clip creates no
+         scroll container.
+
+    ONE NUMBER TO CHECK ON THE LIVE SITE: --hsg-s01-stick is 136px, the
+    120px the sheet already allows for the sticky nav (see
+    scroll-margin-top) plus 16px of air. If the live nav is a different
+    height, change that one token and nothing else.
+  · STRUCTURED DATA. HawkSight-schema.html needs NO edit for §01. Its
+    SoftwareApplication `description` already carries the category
+    phrase and names both platforms, which is what §01's lead now says
+    in the DOM; its FAQPage mirrors CONTENT.faq, which §01 did not
+    touch; and its ItemList is §03's four pipeline steps, which §01 does
+    not add to. The one cosmetic mismatch is that the schema's `name` is
+    "HawkSight" while §01's H2 is "CybrHawk HawkSight" — correct either
+    way, since the publisher node is already CybrHawk. Left alone.
   · JS off: the containers are empty and stay empty, exactly as for
     every other section on this site family. Nothing SEO-relevant hides
     behind the IntersectionObserver — the whole page is built on
@@ -298,7 +393,9 @@
   · prefers-reduced-motion: reduce → every section at its final state,
     every rail drawn, nothing moving.
   · Click tracking: every button carries data-hsg-cta for GTM
-    (footer-primary — the only one left; the hero's two went with §01).
+    (footer-primary — the only one left; the hero's two went with the
+    hero, and §01 ships with no CTA, see consequence a). §01's six
+    pillar links are in-page anchors, not CTAs, and carry no attribute.
   · The framework table is text, not vendor logos: we hold no logo
     rights from Fortinet or Palo Alto, and a logo strip implies an
     endorsement none of those bodies has given.
@@ -347,7 +444,9 @@
     <p>Fake .vl_default_breadcrumb band — the page's only &lt;h1&gt;</p>
   </div>
 
-  <!-- The nine new containers. Empty on the live site, exactly like this. -->
+  <!-- The ten new containers. Empty on the live site, exactly like this.
+       hsg-s01 is FIRST: the overview band is where the page opens. -->
+  <div class="e-con e-con-full hsg-s01"></div>
   <div class="e-con e-con-full hsg-s02"></div>
   <div class="e-con e-con-full hsg-s03"></div>
   <div class="e-con e-con-full hsg-s04"></div>

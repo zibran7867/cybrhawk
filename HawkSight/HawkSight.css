@@ -1,14 +1,14 @@
 /* =====================================================================
-   CybrHawk — HawkSight product page, sections 02–10
+   CybrHawk — HawkSight product page, sections 01–10
    (markup injected by HawkSight.js)
    ---------------------------------------------------------------------
-   Every rule sits under .hsg-s02 … .hsg-s10, the classes typed into the
-   nine empty Elementor containers. Nothing leaks onto the rest of the
+   Every rule sits under .hsg-s01 … .hsg-s10, the classes typed into the
+   ten empty Elementor containers. Nothing leaks onto the rest of the
    page and no existing widget or global sheet is touched. `hsg-` is
    unused anywhere else in the repo.
 
    Order: tokens, context swap, container reset, grounds, shell, type,
-   the rail, motion, sections 02–10, responsive, reduced motion.
+   the rail, motion, sections 01–10, responsive, reduced motion.
 
    GROUNDS — the house system, not a new one. HawkSight is a product page,
    so it takes the SIEM family's grounds and neutrals exactly as
@@ -16,6 +16,9 @@
    declare them: white by default, #f6f8fc for tint bands, and the
    #070b18 / #0d1330 night reserved for a few anchor sections.
 
+       01 Overview      night — the platform index. The page opens on
+                        the ground it used to end a third of the way
+                        down, and the spine is born here
        02 Problem       white
        03 How it works  tint
        04 Policy        white
@@ -27,8 +30,10 @@
                         siblings' do
        10 FAQ           white
 
-   Dark at 05 and 09: two evenly spaced anchors, in the rhythm the
-   siem-xdr family uses. Component rules never name a ground.
+   Dark at 01, 05 and 09: three evenly spaced anchors, in the rhythm the
+   siem-xdr family uses — and the 48px tick ruler now runs on all three.
+   The page starts on night, not on §02's white. Component rules never
+   name a ground.
    They read the --hsg-c-* context tokens, which the dark sections
    redefine in ONE block — the same mechanism as .xd-section--dark. That
    is why there is no per-section colour override anywhere below.
@@ -36,12 +41,13 @@
    THE ONE DEVICE — the evidence chain. A 1px rail runs down the left of
    every assertion and its line style says where the evidence came from:
    SOLID accent = HawkSight observed it, DASHED accent = HawkSight
-   inferred it, DOTTED muted = a person has to confirm it. The legend is
-   rendered once, in §03, and every state also carries a text label,
-   because a 1px dash pattern is invisible to a screen reader and to
-   anyone who cannot resolve it. Strip the copy and the argument still
-   reads: §02 is entirely dashed, §05's chain stops dotted at topology,
-   §06's pills split three ways, §09 runs solid.
+   inferred it, DOTTED muted = a person has to confirm it. §01 states all
+   six readings at once, down one spine; §03's legend names them. Every
+   state also carries a text label, because a 1px dash pattern is
+   invisible to a screen reader and to anyone who cannot resolve it.
+   Strip the copy and the argument still reads: §01's spine changes
+   stroke twice in six rows, §02 is entirely dashed, §05's chain stops
+   dotted at topology, §06's pills split three ways, §09 runs solid.
 
    Blue means exactly one thing: evidence HawkSight collected itself.
    Never an attestation, never an unknown, never a problem statement in
@@ -54,7 +60,7 @@
    ===================================================================== */
 
 /* ---- Tokens (declared once) ------------------------------------------ */
-.hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
+.hsg-s01, .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
 .hsg-s06, .hsg-s07, .hsg-s08, .hsg-s09, .hsg-s10 {
   /* Brand */
   --hsg-accent: #0c68ff;            /* fills and buttons: 4.7:1 on white; white on it 4.7:1 */
@@ -126,7 +132,7 @@
    tokens and the ground, and every component below follows without a
    single per-section colour override. Cards on dark are translucent with
    a hairline and no drop shadow, as on the sibling pages. */
-.hsg-s05, .hsg-s09 {
+.hsg-s01, .hsg-s05, .hsg-s09 {
   --hsg-c-heading: var(--hsg-on-dark);
   --hsg-c-body: var(--hsg-on-dark-body);
   --hsg-c-eyebrow: var(--hsg-on-dark-muted);
@@ -146,7 +152,7 @@
 
 /* The site's Additional CSS gives every .e-con-inner side padding and no
    max-width; both are reset so .hsg-wrap alone sets the measure. */
-.hsg-s02.e-con > .e-con-inner,
+.hsg-s01.e-con > .e-con-inner, .hsg-s02.e-con > .e-con-inner,
 .hsg-s03.e-con > .e-con-inner, .hsg-s04.e-con > .e-con-inner,
 .hsg-s05.e-con > .e-con-inner, .hsg-s06.e-con > .e-con-inner,
 .hsg-s07.e-con > .e-con-inner, .hsg-s08.e-con > .e-con-inner,
@@ -167,7 +173,7 @@
 /* The ruler only runs on the dark grounds — on white it would read as a
    printing fault rather than an instrument. Behind the copy column only,
    which is what the 1200px cap above gives us. */
-.hsg-s05 .hsg-sec__bg, .hsg-s09 .hsg-sec__bg {
+.hsg-s01 .hsg-sec__bg, .hsg-s05 .hsg-sec__bg, .hsg-s09 .hsg-sec__bg {
   background-image:
     repeating-linear-gradient(90deg, var(--hsg-tick-major) 0 1px, transparent 1px 192px),
     repeating-linear-gradient(90deg, var(--hsg-tick) 0 1px, transparent 1px 48px);
@@ -277,6 +283,311 @@
 .hsg-sec.is-armed .hsg-rail::before, .hsg-sec.is-armed .hsg-step::before { transform: scaleY(0); }
 .hsg-sec.is-in .hsg-rail::before { transform: none; }
 .hsg-sec.is-in .hsg-step::before { transform: scaleY(1); }
+
+/* =====================================================================
+   01 — Platform overview, on night. THE INSTRUMENT.
+
+   The hero was removed at the client's request and has not returned.
+   This is the quieter thing that took its place — an overview band, not
+   a hero: no stage, no split, no screenshot, no second CTA, no <h1>. It
+   exists because the page could not otherwise name the product, own its
+   category phrase in the first 100 words, or index itself.
+
+   NOT six cards. Six equal rounded cards in a 3×2 grid would make six
+   unlike things look identical, which is the one claim §02–§06 spend the
+   page refusing to make. So the page's one device is scaled up until it
+   IS the structure: a single hairline runs the height of the pillar
+   column and each pillar hangs off it as a reading — index, stroke,
+   name, state, one line of what HawkSight actually does there.
+
+   The spine is not a separate element. Each row IS a .hsg-rail, flush
+   with the row above (the separation lives in the row's own padding, so
+   there is no gap to break the line), and the six segments stack into
+   one continuous stroke that CHANGES where the evidence changes. Read
+   the stroke down the column and the section has argued before a word
+   of it is read: four observed, one inferred, one that needs a person.
+   Every state also prints its word, because a 1px dash pattern is
+   invisible to a screen reader and to plenty of sighted people.
+
+   The indices are the only thing left of the spine — mono, tabular,
+   muted, hanging outside it. They are an instrument's scale marks, and
+   they are why the column reads as one object rather than six.
+
+   SIGNATURE — the last segment runs --hsg-s01-run past its own text and
+   fades into the ground, which is the exact exit §02 makes into §03, at
+   the same distance. §01 opening on that move and §02 closing with it
+   makes the two sections one sentence, and the night→white seam an
+   event rather than a join.
+
+   COMPOSITION — two asymmetric columns at ≥1100, and the left one is
+   STUCK: the product name, the tagline, the category sentence and the
+   legend hold still while the six readings travel past them, releasing
+   only when the spine ends. The six rows are then read against a
+   statement that never leaves, and the legend is in view for every row
+   whose stroke it explains rather than for the one row you happen to
+   be beside. That is the whole composition — not a template's
+   two-column intro band, and the reason the left column is the
+   NARROWER of the two: it is a fixed reference, not the subject.
+
+   The intro and the legend are one element for this, .hsg-s01__side,
+   because a grid item can only stick inside its own grid area — as two
+   items in two rows, neither has anywhere to travel. It is guarded by a
+   min-height, because a sticky block taller than the viewport pins its
+   own foot off-screen and nothing after it can ever be read.
+
+   GROUND — the brief said "dark blue"; the house night already is one,
+   so no new navy was introduced. Depth is three layers, all from tokens
+   that already existed: the ramp (night-2 → night, so the section
+   DARKENS as it descends and the page falls into §02's white rather
+   than stepping into it), one accent bloom behind the heading, and the
+   48px tick ruler — obtained by adding this section to the existing
+   ruler selector, not by writing a second rule. There is not one
+   per-component colour override below: the ground is the token swap in
+   the dark block and nothing else.
+   ===================================================================== */
+.hsg-s01 {
+  --hsg-s01-ix: clamp(50px, 5vw, 70px);     /* the index track at ≥760 */
+  --hsg-s01-ins: 22px;                      /* = .hsg-rail's own inset; see ≤420 */
+  --hsg-s01-gap: clamp(28px, 2.6vw, 40px);  /* one reading to the next */
+  --hsg-s01-run: 56px;                      /* = §02's run-on, deliberately */
+  --hsg-s01-stick: 136px;                   /* the sticky nav's 120px + air */
+
+  /* Atmosphere, not a surface: one accent bloom at 11%, anchored behind
+     the heading, and the only blue FILL in the section. Measured where
+     the wash is deepest (11% accent over night-2 = #0d1c47): white
+     16.5:1, --hsg-on-dark-body 10.0:1, --hsg-on-dark-muted 6.5:1, the
+     accent rail 3.5:1, --hsg-dim-on-dark 4.0:1. Every ink still clears
+     its threshold at the section's brightest point — 4.5:1 for text,
+     3:1 for the rails.
+     background-color FIRST and in this same rule: Elementor's lazy-load
+     blanks background-image below the fold, so a gradient-only section
+     renders transparent. background-image, never the shorthand. */
+  background-color: var(--hsg-night);
+  background-image:
+    radial-gradient(120% 90% at 18% 0%,
+      color-mix(in srgb, var(--hsg-accent) 11%, transparent) 0%, transparent 62%),
+    linear-gradient(180deg, var(--hsg-night-2) 0%, var(--hsg-night) 58%);
+}
+
+/* One column by default; the two-column composition arrives at 1100.
+   DOM order is side (intro, legend) → spine, which is also the stacked
+   order at every width, so nothing is placed out of order and keyboard
+   order stays left column, then 01…06. */
+.hsg-s01__grid { display: grid; row-gap: clamp(40px, 5vw, 60px); }
+.hsg-s01__legend { margin-top: clamp(36px, 4.4vw, 64px); }
+
+/* The tagline is a display line, NOT a heading. §09's CTA band already
+   owns this sentence as an H2 and is gated off (pilot.showCta), so as a
+   non-heading here the page keeps exactly one H2 carrying it whatever
+   that gate does. Set between the H2 and the lead — larger than the
+   lead, smaller than the H2 — and the only line in the section allowed
+   to sit alone with air above and below it. */
+.hsg-s01__tag {
+  margin: clamp(6px, .8vw, 12px) 0 clamp(24px, 2.6vw, 34px);
+  font-size: clamp(20px, 2.1vw, 28px); font-weight: 500;
+  line-height: 1.25; letter-spacing: -.01em;
+  color: var(--hsg-c-heading); text-wrap: balance;
+}
+.hsg-s01__lead { margin-bottom: 0; }
+
+/* The legend: the same three words the rows print, each on its own
+   stroke. The caption is a <p>, not a heading — §01 already spends one
+   H2 and six H3s — and the list is associated with it by id, so the
+   three words are never a bare list whose meaning hangs off the stroke
+   beside them. */
+.hsg-s01__lt {
+  margin: 0 0 14px;
+  font-family: var(--hsg-mono); font-size: 11.5px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--hsg-c-muted);
+}
+.hsg-s01__ll { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+/* The stroke needs HEIGHT to be a key: the dashed pitch is 11px and the
+   dotted one 6px, so a stub the height of a single 12px line shows one
+   mark and all three states read alike. 30px shows three dashes or five
+   dots, which is the pattern the spine prints. .hsg-rail brings the
+   stroke and the inset; only the run is set here. */
+.hsg-s01__l {
+  display: flex; align-items: center; min-height: 30px;
+  font-family: var(--hsg-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: .04em; color: var(--hsg-c-muted);
+}
+.hsg-s01__l::before { top: 0; bottom: 0; }
+
+/* ---- The spine ---- */
+.hsg-s01__ps { list-style: none; margin: 0; padding: 0; }
+
+/* No row gap at any width: the padding is INSIDE the row, so the six
+   rail segments meet and read as one line. --on is the readout's single
+   switch, flipped by :hover and :focus-within below. */
+.hsg-s01__p {
+  --on: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 0 0 var(--hsg-s01-gap) var(--hsg-s01-ins);
+}
+/* Below 760 the index shares the name's line and the state and body run
+   full width beneath, at the rail's own inset. Explicit areas, not
+   auto-placement and not a float: the name's link is an inline-block,
+   which will not sit beside a float, and areas keep visual order and
+   DOM order identical at both breakpoints. */
+.hsg-s01__n { grid-area: 1 / 1; align-self: start; padding-top: 3px; }
+.hsg-s01__h { grid-area: 1 / 2; }
+.hsg-s01__s { grid-area: 2 / 1 / span 1 / span 2; }
+.hsg-s01__b { grid-area: 3 / 1 / span 1 / span 2; }
+.hsg-s01__p::before { top: 0; bottom: 0; }
+/* The run-on: the last segment carries past its own text and is masked
+   to nothing over --run, the same distance §02's last rail travels. */
+.hsg-s01__p:last-child::before {
+  bottom: calc(0px - var(--hsg-s01-run));
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--hsg-s01-run)), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - var(--hsg-s01-run)), transparent);
+}
+/* The stroke's entrance draw, restated with the readout's colour change
+   beside it — a second `transition` declaration would replace the first,
+   not add to it. The solid stroke is a background-color and eases; the
+   dashed and dotted ones are gradients, which do not interpolate, so
+   they switch. At 1px over 180ms that is not a visible difference. */
+.hsg-sec .hsg-s01__p::before {
+  transition: transform .6s var(--hsg-ease) .2s, background-color .18s var(--hsg-ease);
+}
+
+/* The scale marks. Never narrower than its own glyphs, and tabular so
+   the six never shuffle against each other. */
+.hsg-s01__n {
+  min-width: 2.25ch;
+  font-family: var(--hsg-mono); font-size: 12.5px; font-weight: 600;
+  letter-spacing: .08em; font-variant-numeric: tabular-nums;
+  color: var(--hsg-c-muted);
+}
+
+/* Figtree, not mono: the mono register on this page is the eyebrow, the
+   indices, the state words and the legend, and it means something only
+   because it is never spent on a name, a body line or the tagline.
+   Uppercase is permitted here and nowhere else in §01 — it is what makes
+   six two-line names scan as labels on an instrument rather than as six
+   headlines — and all six take it. */
+.hsg-s01__h {
+  margin: 0 0 9px;
+  font-size: clamp(16px, 1.35vw, 18px); font-weight: 600;
+  line-height: 1.3; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--hsg-c-heading);
+}
+/* The link is the NAME alone. inherit out-specifies `.hsg-sec a`, which
+   would otherwise paint it blue and spend the accent on six labels. */
+.hsg-s01 .hsg-s01__a {
+  display: inline-block; color: inherit; text-decoration: none;
+  transition: transform .18s var(--hsg-ease);
+}
+.hsg-s01__s {
+  margin: 0 0 10px;
+  font-family: var(--hsg-mono); font-size: 11.5px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--hsg-c-muted);
+}
+.hsg-s01__b {
+  margin: 0; max-width: 46ch;
+  font-size: 15.5px; line-height: 1.6; color: var(--hsg-c-body);
+  text-wrap: pretty;
+}
+
+/* ---- The readout -----------------------------------------------------
+   The one interaction on this section, and the only thing on the page
+   that moves after entry besides §08's hover. Three parts: the row's own
+   stroke brightens, a hairline is drawn across the empty right of the
+   row, and the name steps 2px. Nothing scales, nothing glows, no shadow
+   appears — cards on dark carry none and neither does this. The focus
+   outline is never removed; .hsg-sec a:focus-visible already supplies it.
+
+   DEVIATION from the brief, which asked the stub to go to full
+   --hsg-accent: it does not. Blue on this page means exactly one thing
+   — evidence HawkSight collected itself — so turning the dotted topology
+   stroke blue on hover would say "observed" about the one reading that
+   is not. Each stroke brightens WITHIN its own meaning instead: the
+   accent rails to --hsg-accent-on-dark (#6ea8ff, 7.6:1 on night-2) and
+   the dotted one to --hsg-on-dark-muted (#9aa3bd, 7.2:1). Both are
+   existing tokens and both clear 3:1 as a line. */
+.hsg-s01__p::after {
+  content: ""; position: absolute;
+  left: var(--hsg-s01-ins); right: 0;
+  bottom: calc(var(--hsg-s01-gap) * .5);
+  height: 1px; background-color: var(--hsg-c-border);
+  transform: scaleX(var(--on)); transform-origin: left;
+  transition: transform .24s var(--hsg-ease);
+}
+@media (hover: hover) {
+  .hsg-s01__p:hover {
+    --on: 1;
+    --hsg-c-rail: var(--hsg-accent-on-dark);
+    --hsg-c-dim: var(--hsg-on-dark-muted);
+  }
+  .hsg-s01__p:hover .hsg-s01__a { transform: translateX(2px); }
+}
+.hsg-s01__p:focus-within {
+  --on: 1;
+  --hsg-c-rail: var(--hsg-accent-on-dark);
+  --hsg-c-dim: var(--hsg-on-dark-muted);
+}
+.hsg-s01__p:focus-within .hsg-s01__a { transform: translateX(2px); }
+
+/* ≥760: the index leaves the name's line and becomes a track of its own,
+   and the spine moves out to that track's end — which is what leaves the
+   indices hanging OUTSIDE the stroke. The column gap re-spends the
+   rail's own 22px inset, so the stroke-to-text distance is identical to
+   every other rail on the page. */
+@media (min-width: 760px) {
+  .hsg-s01__p {
+    --hsg-rail-x: var(--hsg-s01-ix);
+    grid-template-columns: var(--hsg-s01-ix) minmax(0, 1fr);
+    column-gap: var(--hsg-s01-ins);
+    padding-left: 0;
+  }
+  /* The index leaves the name's line and becomes a track of its own,
+     spanning the row; the other three stay in DOM order down the second
+     track. 4px drops the mono x-height onto the name's cap. */
+  .hsg-s01__n { grid-area: 1 / 1 / span 3 / span 1; align-self: start; padding-top: 4px; }
+  .hsg-s01__s { grid-area: 2 / 2; }
+  .hsg-s01__b { grid-area: 3 / 2; }
+  .hsg-s01__p::after { left: calc(var(--hsg-s01-ix) + var(--hsg-s01-ins)); }
+}
+
+/* ≥1100: the two columns, asymmetric. The left one is the narrower of
+   the two on purpose — it is the fixed reference, not the subject.
+   align-items: start is what gives the sticky block room: stretched to
+   the row's full height it would have no travel at all. */
+@media (min-width: 1100px) {
+  .hsg-s01__grid {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+    column-gap: clamp(48px, 6vw, 96px);
+    align-items: start;
+  }
+}
+
+/* The left column holds still while the readings travel past it, and
+   releases when the spine ends — the grid area IS the stop, so nothing
+   has to be measured in JS and the release lands exactly on the last
+   row rather than near it.
+
+   The min-height guard is not decoration: a sticky block taller than
+   the viewport pins its own foot off-screen and the legend can never be
+   read. But the threshold has to be the MEASURED one, not a cautious
+   round number — a browser window is far shorter than the screen it
+   sits on (a 1440×900 window gives ~804px of viewport, a 1440×760 one
+   gives 664px), so a guard set too high switches the feature off on
+   ordinary laptops. Measured at ≥1100px the block is 428–480px tall;
+   480 + the 136px offset = 616px, so 660px is the real floor with ~44px
+   of clearance. Below it the column stays in flow and the section reads
+   as an ordinary stack — a correct layout, just not a stuck one.
+
+   §01's own `overflow: clip` does not break this: clip creates no
+   scroll container, so the stickiness is still the viewport's. An
+   ancestor with `overflow-x: hidden` WOULD break it — nothing in this
+   repo sets that, but a theme that does is the first thing to check if
+   this stops working on the live site. */
+@media (min-width: 1100px) and (min-height: 660px) {
+  .hsg-s01__side { position: sticky; top: var(--hsg-s01-stick); }
+}
 
 /* =====================================================================
    02 — The problem, on white. THE CONSTANT COLUMN.
@@ -909,7 +1220,7 @@
      readout starts compressing its interpretation measure. */
   .hsg-t--ev { min-width: 700px; }
 }
-@media (max-width: 980px) { .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
+@media (max-width: 980px) { .hsg-s01, .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
   .hsg-s06, .hsg-s07, .hsg-s08, .hsg-s09, .hsg-s10 { --hsg-gutter: 22px; } }
 
 /* ≤767: everything stacks, and the tables become blocks that repeat
@@ -947,7 +1258,7 @@
   .hsg-t--ev tbody tr[data-hsg-ev="dotted"] .hsg-ev__h.hsg-rail::before { top: 0; }
   .hsg-btn { width: 100%; justify-content: center; }
 }
-@media (max-width: 520px) { .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
+@media (max-width: 520px) { .hsg-s01, .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
   .hsg-s06, .hsg-s07, .hsg-s08, .hsg-s09, .hsg-s10 { --hsg-gutter: 18px; } }
 @media (max-width: 520px) {
   /* The fourth trace runs out earlier still at phone width, where 38% of
@@ -957,9 +1268,13 @@
   .hsg-proc__i { padding-left: 36px; }
 }
 @media (max-width: 420px) {
-  .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
+  .hsg-s01, .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
   .hsg-s06, .hsg-s07, .hsg-s08, .hsg-s09, .hsg-s10 { --hsg-gutter: 16px; }
   .hsg-rail { padding-left: 18px; }
+  /* §01's rows restate the rail's inset as a token, because at ≥760 it
+     is spent as the grid's column gap instead of as padding. Declared
+     here so the value stays adjacent to the one it tracks. */
+  .hsg-s01 { --hsg-s01-ins: 18px; }
   /* §02’s key line hangs by exactly the rail’s padding, or it comes
      off the axis. Declared here so the value stays adjacent to the one
      it tracks. */
@@ -982,4 +1297,9 @@
   .hsg-sec .hsg-step__n { opacity: .5 !important; transition: none !important; }
   .hsg-check::after { transition: none; }
   .hsg-faq__i { transition: none; }
+  /* §01's two extra parts. The readout hairline rests ABSENT rather than
+     already-extended: nothing has been measured, so nothing is drawn.
+     scaleX(0), not `none` — `none` would render it at full width. */
+  .hsg-s01__p::after { transform: scaleX(0) !important; transition: none !important; }
+  .hsg-s01 .hsg-s01__a { transform: none !important; transition: none !important; }
 }

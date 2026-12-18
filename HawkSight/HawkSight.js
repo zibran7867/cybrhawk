@@ -1,8 +1,8 @@
 /* =====================================================================
-   CybrHawk — HawkSight product page: nine sections, one evidence chain
+   CybrHawk — HawkSight product page: ten sections, one evidence chain
    ---------------------------------------------------------------------
-   Builds sections 02–10 into nine empty Elementor containers classed
-   hsg-s02 … hsg-s10. Pairs with HawkSight.css. Nothing else on the page
+   Builds sections 01–10 into ten empty Elementor containers classed
+   hsg-s01 … hsg-s10. Pairs with HawkSight.css. Nothing else on the page
    is touched, and `hsg-` is unused anywhere else in the repo (hs- is
    HawkStrike, hk- is HawkINT, ax- is ARTEX).
 
@@ -13,15 +13,17 @@
        dashed accent   HawkSight inferred it
        dotted muted    a person has to confirm it
 
-   The legend is rendered once, in §03, with text labels — line style is
-   invisible to a screen reader, so it is never the only carrier of
-   meaning. Strip the copy and the page still argues: automated evidence
-   is bounded, attestation needs an owner.
+   §01 states all six readings at once, down one spine; §03's legend
+   names them. Both carry text labels — line style is invisible to a
+   screen reader, so it is never the only carrier of meaning. Strip the
+   copy and the page still argues: automated evidence is bounded,
+   attestation needs an owner.
 
    Headings: the theme prints the page <h1> inside .vl_default_breadcrumb,
-   so every section heading here is an <h2>. If the page ships full-width
-   instead, CONTENT.headingTag becomes "h1" and nothing else changes.
-   OPEN — see HawkSight.html, decision 1.
+   so every section heading here is an <h2>, §01 included — being first
+   in the DOM is not a reason to flip the decision. If the page ships
+   full-width instead, CONTENT.headingTag becomes "h1" and nothing else
+   changes. OPEN — see HawkSight.html, decision 1.
 
    Copy source: HAWKSIGHT-CONTENT.md, written from the two PDFs. Strings
    marked DRAFT are web-only connective copy and are not the client's. No
@@ -45,6 +47,78 @@
        OPEN (decision 1): flip to "h1" only if HawkSight ships on the
        full-width template with no breadcrumb band. */
     headingTag: "h2",
+
+    /* §01 — the platform overview. The hero was removed at the client's
+       request and has not returned; this is the quieter thing that took
+       its place, and it does three jobs the page could not otherwise do:
+       name the product and its category, index the six pillars, and
+       state how far HawkSight's own evidence reaches in each of them.
+
+       `lead` carries the category phrase VERBATIM. §0.3 requires
+       "network security policy and exposure management" in the heading
+       area and the first 100 words; before this section existed the
+       phrase appeared once on the whole page, inside FAQ answer 1.
+
+       `tagline` is NOT a heading. §09's CTA band already carries "See
+       beyond the firewall." as its H2 and is gated off (pilot.showCta),
+       so rendering it as a heading here would collide the day that gate
+       flips. As a display line the page keeps exactly one H2 carrying
+       the sentence, whatever the gate does. Sentence case, per the
+       content doc; the client's brief title-cases it — decision 10.
+
+       The rail state per pillar is the argument, not decoration. 02 is
+       DOTTED because topology and NAT are an input a person supplies,
+       not something HawkSight derives; 05 is DASHED because SELECTED
+       controls consume evidence — mapped, never certified. Per §0.3
+       rule 1 the word "compliant" does not appear here, and per rule 3
+       nothing below implies exploitation or confirmed reachability.
+
+       DRAFT — client approval: `title`, `eyebrow`, `tagline`'s placement,
+       `legendTitle`, the three legend words, and all six pillar NAMES,
+       which are the client's marketing names and are in neither PDF.
+       Every pillar BODY is lifted from HAWKSIGHT-CONTENT.md §03–§06 and
+       trimmed to one sentence — the hedges are the source's and are not
+       smoothed away. Pillar 02's second clause is the one piece of
+       connective wording here, and it only restates §05's own table row.
+       No figure, customer, percentage or competitor is invented. */
+    overview: {
+      eyebrow: "Platform",
+      title: "CybrHawk HawkSight",
+      tagline: "See beyond the firewall.",
+      lead: "Network security policy and exposure management for Fortinet FortiGate and Palo Alto estates — policy risk, software exposure and mapped control evidence, read from the configuration itself.",
+      legendTitle: "Reading the spine",
+      legend: [
+        { k: "solid", w: "Observed" },
+        { k: "dashed", w: "Inferred" },
+        { k: "dotted", w: "Requires confirmation" }
+      ],
+      /* Six, in the CLIENT'S order — which makes the spine read
+         solid-dotted-solid-solid-dashed-solid. Grouping the states would
+         make the column argue top to bottom and is the stronger design,
+         but it reorders a client list, so it is their call: decision 10.
+         Two pillars sharing a destination is correct; this is an index
+         into a nine-section page, not a 1:1 map. */
+      pillars: [
+        { n: "01", name: "Multi-Vendor Firewall Intelligence", k: "solid", w: "Observed",
+          b: "Configurations collected from FortiGate and Palo Alto are normalised into a common representation.",
+          href: "#hsg-s03" },
+        { n: "02", name: "Network Topology & Exposure Intelligence", k: "dotted", w: "Requires confirmation",
+          b: "Topology and NAT are required to establish actual network paths; HawkSight does not derive them, so a person supplies them.",
+          href: "#hsg-s05" },
+        { n: "03", name: "Vulnerability & Risk Intelligence", k: "solid", w: "Observed",
+          b: "Firewall software versions are associated with known CVEs, known exploited vulnerability entries and ransomware-related indicators.",
+          href: "#hsg-s05" },
+        { n: "04", name: "Security Policy Optimization", k: "solid", w: "Observed",
+          b: "Policy checks produce findings with severity and affected entities.",
+          href: "#hsg-s04" },
+        { n: "05", name: "Continuous Compliance Governance", k: "dashed", w: "Inferred",
+          b: "Selected controls consume assessment results and attestation evidence, supporting review and change decisions.",
+          href: "#hsg-s06" },
+        { n: "06", name: "Configuration Change & Lifecycle Management", k: "solid", w: "Observed",
+          b: "Configuration snapshots, change requests and approval evidence are reviewed, and differences tracked across rules, NAT, objects, routes and interfaces.",
+          href: "#hsg-s06" }
+      ]
+    },
 
     problem: {
       eyebrow: "The policy layer",
@@ -402,6 +476,68 @@
 
   /* ---- Builders --------------------------------------------------------- */
 
+  /* §01 — THE INSTRUMENT. Not six cards: one spine with six readings
+     taken off it. Each <li> IS a .hsg-rail, flush with the row above, so
+     the six segments stack into one continuous line whose STROKE changes
+     where the evidence changes. The entrance class sits on the row's
+     CHILDREN, never on the <li>, so the spine is drawn and standing
+     while the readings are still arriving — the instrument is built,
+     then the readings land on it.
+
+     head() is not reused: the tagline sits between the H2 and the lead,
+     and head() is shared by nine other sections, so it does not grow a
+     §01-only argument. The three lines are written out instead, and the
+     H2's id still matches what mount() puts on aria-labelledby.
+
+     The index is aria-hidden — the <ol> already conveys ordinality and a
+     screen reader should not hear "zero one" before every name. The
+     state word is real text, not a title attribute and not pseudo-element
+     content, because a 1px dash pattern says nothing to a screen reader.
+     The <a> wraps the NAME alone, so the link text is the pillar. */
+  function s01() {
+    var c = CONTENT.overview, li = "", lg = "", i, p, ri, st;
+
+    for (i = 0; i < c.pillars.length; i++) {
+      p = c.pillars[i];
+      ri = " hsg-rise hsg-rise--n";
+      st = ' style="--i:' + (i + 1) + '"';
+      li += '<li class="hsg-s01__p hsg-rail hsg-rail--' + esc(p.k) + '">' +
+        '<span class="hsg-s01__n' + ri + '"' + st + ' aria-hidden="true">' + esc(p.n) + "</span>" +
+        '<h3 class="hsg-s01__h' + ri + '"' + st + '>' +
+          '<a class="hsg-s01__a" href="' + esc(p.href) + '">' + esc(p.name) + "</a></h3>" +
+        '<p class="hsg-s01__s' + ri + '"' + st + '>' + esc(p.w) + "</p>" +
+        '<p class="hsg-s01__b' + ri + '"' + st + '>' + esc(p.b) + "</p></li>";
+    }
+    for (i = 0; i < c.legend.length; i++) {
+      lg += '<li class="hsg-s01__l hsg-rail hsg-rail--' + esc(c.legend[i].k) + '">' +
+        esc(c.legend[i].w) + "</li>";
+    }
+
+    /* The intro and the legend are ONE element, .hsg-s01__side, because a
+       grid item can only stick inside its own grid area: as two items in
+       two rows neither has anywhere to travel. Together they are one
+       short item in a tall row, which is the whole sticky mechanism. It
+       also puts the legend in front of the readings it explains at every
+       width, so nothing is placed out of DOM order. */
+    return '<div class="hsg-s01__grid">' +
+      '<div class="hsg-s01__side">' +
+        '<div class="hsg-s01__intro">' +
+          '<p class="hsg-eyebrow hsg-rise hsg-rise--1">' +
+            '<span class="hsg-eyebrow__dot" aria-hidden="true"></span>' + esc(c.eyebrow) + "</p>" +
+          "<" + H + ' class="hsg-h2 hsg-rise hsg-rise--2" id="hsg-s01-title">' +
+            esc(c.title) + "</" + H + ">" +
+          '<p class="hsg-s01__tag hsg-rise hsg-rise--3">' + esc(c.tagline) + "</p>" +
+          '<p class="hsg-lead hsg-s01__lead hsg-rise hsg-rise--n" style="--i:7">' +
+            esc(c.lead) + "</p>" +
+        "</div>" +
+        '<div class="hsg-s01__legend hsg-rise hsg-rise--n" style="--i:8">' +
+          '<p class="hsg-s01__lt" id="hsg-s01-legend">' + esc(c.legendTitle) + "</p>" +
+          '<ul class="hsg-s01__ll" aria-labelledby="hsg-s01-legend">' + lg + "</ul>" +
+        "</div>" +
+      "</div>" +
+      '<ol class="hsg-s01__ps">' + li + "</ol></div>";
+  }
+
   /* §02 — THE CONSTANT COLUMN. No index is generated: the left track
      carries the evidence state and nothing else, so four unlike
      conditions print one unchanging reading. CONTENT.body restates
@@ -658,6 +794,7 @@
      shared class and the per-section one the contract names.
      ---------------------------------------------------------------------- */
   var SECTIONS = [
+    { k: "hsg-s01", b: s01 },
     { k: "hsg-s02", b: s02 }, { k: "hsg-s03", b: s03 },
     { k: "hsg-s04", b: s04 }, { k: "hsg-s05", b: s05 }, { k: "hsg-s06", b: s06 },
     { k: "hsg-s07", b: s07 }, { k: "hsg-s08", b: s08 }, { k: "hsg-s09", b: s09 },
