@@ -450,10 +450,6 @@
    falls to about 2:1 as 12px text on this one. */
 .ax-mx thead .ax-mx__ax { color: var(--ax-accent-ink); }
 .ax-mx tbody tr:last-child .ax-mx__ax { padding-bottom: 22px; }
-.ax-s06__note {
-  margin: 20px 0 0; max-width: 60ch;
-  font-size: 13.5px; line-height: 1.6; color: var(--ax-ink-soft);
-}
 
 /* =====================================================================
    Responsive — 320px to 1440px+

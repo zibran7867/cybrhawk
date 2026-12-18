@@ -1,8 +1,8 @@
 /* =====================================================================
-   CybrHawk — HawkSight product page: ten sections, one evidence chain
+   CybrHawk — HawkSight product page: nine sections, one evidence chain
    ---------------------------------------------------------------------
-   Builds sections 01–10 into ten empty Elementor containers classed
-   hsg-s01 … hsg-s10. Pairs with HawkSight.css. Nothing else on the page
+   Builds sections 02–10 into nine empty Elementor containers classed
+   hsg-s02 … hsg-s10. Pairs with HawkSight.css. Nothing else on the page
    is touched, and `hsg-` is unused anywhere else in the repo (hs- is
    HawkStrike, hk- is HawkINT, ax- is ARTEX).
 
@@ -45,58 +45,6 @@
        OPEN (decision 1): flip to "h1" only if HawkSight ships on the
        full-width template with no breadcrumb band. */
     headingTag: "h2",
-
-    hero: {
-      /* All three off at the client's request: the hero is copy only —
-         no product stage, no buttons, no trust strip. NOTHING was
-         deleted. The strings below, the stage builder and every rule in
-         HawkSight.css are still here, so putting any of them back is one
-         boolean. With showStage false the hero drops its 5/7 split and
-         runs as a single full-width copy column.
-
-         Note the consequence: the page's ONLY call to action is now the
-         band at the end of §09, and the "See how it works" jump to
-         #hsg-s03 is gone. The id stays, so the anchor still works for
-         anything linking in from outside. */
-      showStage: false,
-      showCtas: false,
-      showTrust: false,
-
-      eyebrow: "Network security policy & exposure management",
-      title: "See beyond the firewall.",
-      sub: "Turn fragmented firewall configurations into actionable security intelligence.", // DRAFT — client approval
-      body: "HawkSight helps security and network teams understand policy risk, prioritise remediation and establish defensible control evidence across heterogeneous firewall estates.",
-      ctaA: { label: "Request a HawkSight Demo", href: "https://cybrhawk.com/request-for-demo/", id: "hero-primary" },
-      ctaB: { label: "See how it works", href: "#hsg-s03", id: "hero-secondary" },
-      trust: "Fortinet FortiGate · Palo Alto PAN-OS / Panorama · 10 mapped frameworks",
-      /* The terminus station of §01's rail. §01 is SOLID — everything the
-         hero asserts is evidence HawkSight collected itself — and a 1px
-         stroke says nothing to a screen reader, so the state is ALSO
-         printed as a word, exactly as §02 prints "Inferred" on every bed.
-         "Observed" is §03's legend word, used here before the legend is
-         rendered; the note describes where the line goes, which is a fact
-         about this page and not a claim about the product. The sr-only
-         label names what the word is, for anyone who meets it out of
-         order. note and label are DRAFT — web-only connective copy. */
-      chain: {
-        label: "Evidence state",
-        state: "Observed",
-        note: "The evidence rail starts here and runs the length of the page."
-      },
-
-      /* OPEN (decision 3) — no screenshot, no product animation, no OG
-         image exists. With poster blank the stage renders as an empty
-         instrument frame: quiet, correct, and zero CLS either way because
-         the aspect ratio is declared in CSS, not by the image. Drop a URL
-         in and it fills. Trust strip is mono text, never vendor logos —
-         we hold no logo rights from Fortinet or Palo Alto. */
-      stage: {
-        bar: "hawksight / policy",
-        poster: "",
-        alt: "HawkSight dashboard showing firewall policy findings by severity",
-        sources: []   // reserved: /wp-content/uploads/…/HawkSight-stage.webp
-      }
-    },
 
     problem: {
       eyebrow: "The policy layer",
@@ -211,10 +159,10 @@
       caption: "Framework groups and the selected coverage mapped to each",
       cols: ["Framework group", "Selected coverage"],
       /* The count and the list live in one array so they cannot drift
-         apart. frameworks.length is what the hero trust strip and FAQ 6
-         both mean by "ten". Rendered as text in a real table, never a
-         logo strip — a logo strip earns nothing and implies an
-         endorsement none of these bodies has given. */
+         apart. frameworks.length is what FAQ 6 means by "ten". Rendered
+         as text in a real table, never a logo strip — a logo strip earns
+         nothing and implies an endorsement none of these bodies has
+         given. */
       frameworks: ["PCI DSS", "ISO/IEC 27001", "SOC 2", "HIPAA", "GDPR", "DORA", "NIS2", "NERC CIP", "NIST SP 800-53", "SOX ITGC"],
       rows: [
         ["PCI DSS / ISO 27001 / SOC 2", "Network access, logging and change evidence."],
@@ -300,17 +248,13 @@
     pilot: {
       /* Off at the client's request, and NOTHING was deleted: cta below,
          the builder's branch in s09() and every .hsg-cta rule in
-         HawkSight.css are still here, so it comes back with one boolean —
-         the same contract the hero's three toggles keep.
+         HawkSight.css are still here, so it comes back with one boolean.
 
-         Note the consequence, which is now the whole page's: with the
-         hero's showCtas also false, HawkSight asks the visitor to do
-         nothing anywhere. That is only correct if a global Elementor CTA
-         sits above or below this page. See HawkSight.html, consequence a.
-
-         One thing improves: the band printed a second <h2> carrying the
-         hero's headline verbatim, so the page no longer repeats its own
-         H2 at the foot. */
+         Note the consequence, which is now the whole page's: §01 having
+         been removed, this band was the last place a visitor could act,
+         so HawkSight now asks the visitor to do nothing anywhere. That
+         is only correct if a global Elementor CTA sits above or below
+         this page. See HawkSight.html, consequence a. */
       showCta: false,
 
       eyebrow: "Enterprise adoption",
@@ -457,68 +401,6 @@
   }
 
   /* ---- Builders --------------------------------------------------------- */
-
-  /* §01 — THE RAIL IS BORN HERE.
-
-     The hero has no stage, no buttons and no logo strip, so it cannot be
-     composed around an image; it is composed around the page's own
-     device. One 1px axis runs the full height of the band, in at the top
-     edge and out at the bottom. The span of it that lies beside the copy
-     is the real rail — full accent, SOLID, because everything the hero
-     asserts is evidence HawkSight collected itself. Above and below that
-     span the same line continues at a fraction of the alpha: the chain,
-     on its way somewhere. Two stations hang on the axis and mark the
-     extent of the solid span — the eyebrow opens it, the chain line
-     closes it and says "Observed" in words, because the stroke cannot.
-
-     Everything else is unchanged on purpose: the stage, both CTAs and the
-     trust strip still build from their booleans, still carry their rise
-     steps, and the 5/7 .hsg-hero--split still keys off the stage. The
-     chain station renders either way — it belongs to the device, not to
-     the layout. */
-  function s01() {
-    var c = CONTENT.hero, s = c.stage, ch = c.chain, img = "", stage = "", ctas = "", trust = "";
-
-    if (c.showStage) {
-      if (s.poster) {
-        img = '<img class="hsg-stage__img" src="' + esc(s.poster) + '" alt="' + esc(s.alt) +
-          '" width="1600" height="900" fetchpriority="high" decoding="async">';
-      }
-      stage = '<div class="hsg-stage hsg-rise hsg-rise--2">' +
-          '<div class="hsg-stage__bar" aria-hidden="true">' + esc(s.bar) + "</div>" +
-          '<div class="hsg-stage__frame">' + img + "</div>" +
-        "</div>";
-    }
-    /* The stagger continues past the body rather than restarting at it,
-       so turning the CTAs and the trust strip back on extends the one
-       entrance instead of firing a second burst on top of it. */
-    if (c.showCtas) {
-      ctas = '<div class="hsg-hero__ctas hsg-rise hsg-rise--n" style="--i:1">' +
-        cta(c.ctaA, "a") + cta(c.ctaB, "b") + "</div>";
-    }
-    if (c.showTrust) {
-      trust = '<p class="hsg-hero__trust hsg-rise hsg-rise--n" style="--i:2">' + esc(c.trust) + "</p>";
-    }
-
-    // The 5/7 split belongs to the stage. Without it the copy column
-    // would otherwise be pinned into the narrow 5fr track.
-    return '<div class="hsg-hero' + (stage ? " hsg-hero--split" : "") + '">' +
-        '<div class="hsg-hero__copy hsg-rail hsg-rail--solid">' +
-          '<p class="hsg-eyebrow hsg-hero__stn hsg-rise">' +
-            '<span class="hsg-hero__st" aria-hidden="true"></span>' + esc(c.eyebrow) + "</p>" +
-          "<" + H + ' class="hsg-hero__h hsg-rise hsg-rise--1" id="hsg-s01-title">' + esc(c.title) + "</" + H + ">" +
-          '<p class="hsg-hero__sub hsg-rise hsg-rise--2">' + esc(c.sub) + "</p>" +
-          '<p class="hsg-hero__body hsg-rise hsg-rise--3">' + esc(c.body) + "</p>" +
-          ctas + trust +
-          '<p class="hsg-hero__chain hsg-hero__stn hsg-rise hsg-rise--n" style="--i:3">' +
-            '<span class="hsg-hero__st" aria-hidden="true"></span>' +
-            '<span class="hsg-vh">' + esc(ch.label) + ': </span>' +
-            '<span class="hsg-hero__chain-s">' + esc(ch.state) + "</span>" +
-            '<span class="hsg-hero__chain-b">' + esc(ch.note) + "</span>" +
-          "</p>" +
-        "</div>" + stage +
-      "</div>";
-  }
 
   /* §02 — THE CONSTANT COLUMN. No index is generated: the left track
      carries the evidence state and nothing else, so four unlike
@@ -776,7 +658,7 @@
      shared class and the per-section one the contract names.
      ---------------------------------------------------------------------- */
   var SECTIONS = [
-    { k: "hsg-s01", b: s01 }, { k: "hsg-s02", b: s02 }, { k: "hsg-s03", b: s03 },
+    { k: "hsg-s02", b: s02 }, { k: "hsg-s03", b: s03 },
     { k: "hsg-s04", b: s04 }, { k: "hsg-s05", b: s05 }, { k: "hsg-s06", b: s06 },
     { k: "hsg-s07", b: s07 }, { k: "hsg-s08", b: s08 }, { k: "hsg-s09", b: s09 },
     { k: "hsg-s10", b: s10 }

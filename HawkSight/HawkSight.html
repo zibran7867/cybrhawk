@@ -7,7 +7,7 @@
   NOT deployed; on the live site Elementor supplies the containers. Same
   role HawkStrike/HawkStrike.html and Artex/artex.html play.
 
-  Scope: TEN sections on a new page,
+  Scope: NINE sections on a new page,
   /hawksight-network-security-policy-exposure-management/.
   No existing section, widget or global stylesheet is touched, and
   `hsg-` is unused anywhere else in the repo (hs- is HawkStrike, hk- is
@@ -15,12 +15,12 @@
 
   Elementor setup
   ---------------
-  1. Add TEN containers to the page, in order. Each one:
+  1. Add NINE containers to the page, in order. Each one:
 
        Content Width : Full Width
        Padding       : 0
        Background    : none
-       CSS Classes   : hsg-s01 … hsg-s10   (Advanced → CSS Classes)
+       CSS Classes   : hsg-s02 … hsg-s10   (Advanced → CSS Classes)
 
      Leave every one of them EMPTY. HawkSight.js builds each section
      inside its container, adds the id and aria-labelledby, and resets
@@ -64,16 +64,7 @@
      are no reviews and no public price, and fabricating either is a
      manual-action risk.
 
-  5. Once a hero poster exists, preload it in wp_head following the
-     pattern already in home-page/preload-css-js.php:
-
-       <link rel="preload" as="image" fetchpriority="high"
-             href="…/2026/12/HawkSight-stage.webp">
-
-     The stage declares aspect-ratio: 16/9 in CSS, so it contributes
-     zero CLS whether the poster arrives, 404s or never ships.
-
-  6. The page <h1> stays in the theme breadcrumb band
+  5. The page <h1> stays in the theme breadcrumb band
      (.vl_default_breadcrumb). Every section heading here is an <h2> and
      every sub-block an <h3> — see decision 1.
 
@@ -88,7 +79,6 @@
 
   Where each one runs, and why:
 
-    01  solid   the hero copy — the product's own claim about itself
     02  dashed  all four problems. HawkSight has observed none of this
                 yet; it is the condition, not a finding
     03  solid   the pipeline, plus THE LEGEND — the only place the three
@@ -131,7 +121,6 @@
   this is now the fifth page on it. White by default, #f6f8fc for tint
   bands, #070b18 / #0d1330 night for a few anchor sections:
 
-      01 Hero          night, gradient — every sibling hero is dark
       02 Problem       white
       03 How it works  tint
       04 Policy        white
@@ -143,8 +132,8 @@
                        siblings' do
       10 FAQ           white
 
-  Dark at 01, 05 and 09: three evenly spaced anchors, the same rhythm
-  siem-xdr uses at 01, 03, 05, 08.
+  Dark at 05 and 09: two evenly spaced anchors, in the rhythm the
+  siem-xdr family uses.
 
   Adopted verbatim from the SIEM sheets, with their measured contrast
   ratios: #0d1330 headings, #5b6478 body, #ffffff / #c3cadb / #9aa3bd on
@@ -155,7 +144,7 @@
   product-page family this page belongs to. Corrected.
 
   No component rule names a ground. They read --hsg-c-* context tokens,
-  which the three dark sections redefine in ONE block — the same
+  which the two dark sections redefine in ONE block — the same
   mechanism as .xd-section--dark. That is why the sheet contains no
   per-section colour override at all, and why moving a section between
   grounds is a one-line change.
@@ -165,47 +154,45 @@
   white above and below it. The 48px tick ruler runs on the dark grounds
   only — on white it reads as a printing fault rather than an instrument.
 
-  Hero, as built — three things removed at the client's request
-  -------------------------------------------------------------
-  The hero is COPY ONLY: eyebrow, headline, sub-headline, paragraph, on
-  the solid rail. Removed, by request:
+  §01, the hero — REMOVED at the client's request
+  ------------------------------------------------
+  The hero band is gone from all three files, not gated off. Deleted:
+  CONTENT.hero and its stage, CTA and trust strings; the s01() builder
+  and its registry entry; the whole "01 — Hero" block in HawkSight.css
+  along with the §01 ground, gradient, wash, padding tokens and every
+  .hsg-hero__*, .hsg-stage__* and .hsg-hero--split rule; and the
+  hsg-s01 container here. The page now opens on §02.
 
-    · the product stage (the empty "hawksight / policy" frame)
-    · the two hero buttons
-    · the mono trust strip
+  Earlier in the build the stage, the two hero buttons and the mono
+  trust strip had already been switched off by three booleans; the
+  section they belonged to has now gone with them. Git history is the
+  only route back.
 
-  Nothing was deleted. Three booleans at the top of CONTENT.hero —
-  showStage, showCtas, showTrust — are false; the strings, the stage
-  builder and every rule in HawkSight.css are still in place, so each
-  comes back with one edit. The hero drops its 5/7 split automatically
-  when the stage is off (the two-column rule is keyed to
-  .hsg-hero--split, which JS only adds when the stage renders), and the
-  blue radial moved from 70% 14% — behind the stage's corner — to 26% 16%
-  so it lifts the copy instead of glowing over empty band.
+  THREE CONSEQUENCES WORTH A DECISION:
 
-  TWO CONSEQUENCES WORTH A DECISION:
-
-    a) The page's ONLY call to action is now the band at the end of §09.
-       A visitor who does not scroll the full page is never asked to do
-       anything. That may be exactly what is wanted if a global
-       Elementor CTA sits above or below this page — but if not, it is
-       worth knowing before launch.
+    a) The page's ONLY call to action was already the band at the end of
+       §09, and that band is itself gated off (HawkSight.js, pilot
+       .showCta). As it stands the page asks the visitor to do nothing,
+       anywhere. That is only correct if a global Elementor CTA sits
+       above or below this page.
     b) The trust strip carried the only above-the-fold statement of what
        HawkSight supports — "Fortinet FortiGate · Palo Alto PAN-OS /
        Panorama · 10 mapped frameworks". That information is NOT lost:
        it is still in §07's coverage line and in FAQ answers 2 and 6.
-       It is simply no longer in the first screen.
+    c) The evidence chain no longer has an origin. §01 was where the
+       rail was born SOLID before turning dashed in §02; the device now
+       starts mid-argument, on §02's dashed state. Nothing is broken —
+       §03 still renders the legend, and every state still carries its
+       text label — but the opening beat of the device is gone.
 
-  No copy was deleted from the page as a whole, and the grid ruler and
-  the final CTA band were explicitly kept.
+  No copy was deleted from the rest of the page, and the grid ruler and
+  the final CTA band are untouched.
 
   Drafts — approve or replace before launch
   -----------------------------------------
   All of these are web-only connective copy. None is in the two PDFs.
   Every one is marked `// DRAFT — client approval` in the CONTENT block.
 
-    · the hero sub-headline, "Turn fragmented firewall configurations
-      into actionable security intelligence."
     · all four §02 point headings. The fourth row's BODY is a draft too:
       "Audit evidence is reconstructed at audit time rather than
       collected continuously" is only implied by the source's "Audit
@@ -224,11 +211,12 @@
 
   Decisions for the client — raised, not resolved
   -----------------------------------------------
-  1. HERO HEADING LEVEL. Built for the breadcrumb template: the theme
-     prints the page title as <h1> in .vl_default_breadcrumb, so the
-     hero is an <h2>. If the page ships standalone full-width instead,
-     set CONTENT.headingTag = "h1" — one string, nothing else changes.
-     OPEN.
+  1. SECTION HEADING LEVEL. Built for the breadcrumb template: the theme
+     prints the page title as <h1> in .vl_default_breadcrumb, so every
+     section heading is an <h2>. If the page ships standalone full-width
+     instead, set CONTENT.headingTag = "h1" — one string, nothing else
+     changes. Note that §01 is gone, so the first heading on the page is
+     now §02's. OPEN.
   2. DOES §08 SHIP? CONTENT.sample.publish is FALSE. "61 findings, 42
      CVEs, 11 known exploited" from a two-firewall sample is the most
      persuasive content on this page and the most exposed: the source
@@ -236,9 +224,8 @@
      keep it in the gated whitepaper and link to that from the page.
      One boolean ships it, disclaimer and all. OPEN.
   3. NO HERO ASSET EXISTS. No screenshot, no product animation, no OG
-     image. RESOLVED for now by removing the stage — see "Hero, as
-     built" below. The OG image is still missing and is still needed.
-     OPEN for OG only.
+     image. Moot for the page itself now that §01 has been removed. The
+     OG image is still missing and is still needed. OPEN for OG only.
   4. IS CVE CORRELATION PAN-OS-ONLY? The whitepaper evidences PAN-OS
      only. §05's body currently generalises to both platforms. If
      FortiGate correlation is not live this is a false claim and the
@@ -275,22 +262,23 @@
     over, and the JS cannot be brought under:
 
                shipped   comments stripped   gzipped   budget
-      CSS      35.1 KB         21.5 KB        9.7 KB    18 KB
-      JS       37.1 KB         28.0 KB       11.7 KB    18 KB
+      CSS      48.0 KB         26.0 KB       13.8 KB    18 KB
+      JS       38.6 KB         28.2 KB       12.2 KB    18 KB
 
-    (Moving onto the house grounds cut CSS code slightly — every
-    per-section colour override collapsed into one context-token block —
-    and spent it again on the comment explaining the system. Removing
-    the stage and hero CTAs did NOT shrink either file: their rules and
-    strings are kept so the three booleans can bring them back.)
+    (Measured after §01 was removed, which took 12.1 KB off the CSS and
+    6.4 KB off the JS. The "comments stripped" column drops block
+    comments only. Moving onto the house grounds had already cut CSS
+    code — every per-section colour override collapsed into one
+    context-token block — and spent it again on the comment explaining
+    the system.)
 
     The decisive number is this one: CONTENT — the object holding every
-    visible string on the page, and nothing else — is 18.6 KB on its
-    own. That is the whole JS budget spent before a single builder,
-    helper or observer is written. Ten sections of copy, four tables and
-    six FAQ answers do not fit in 18 KB in a file whose house convention
-    is that all copy lives in JS. The budget was set for a page with
-    less to say.
+    visible string on the page, and nothing else — is still most of the
+    JS budget on its own. That is the budget spent before a single
+    builder, helper or observer is written. Nine sections of copy, four
+    tables and six FAQ answers do not fit in 18 KB in a file whose house
+    convention is that all copy lives in JS. The budget was set for a
+    page with less to say.
     No library is used, nothing is minified, and the overage was NOT
     bought back by deleting handover comments or dropping a named
     section — both of those were the client's to decide, not mine.
@@ -310,11 +298,10 @@
   · prefers-reduced-motion: reduce → every section at its final state,
     every rail drawn, nothing moving.
   · Click tracking: every button carries data-hsg-cta for GTM
-    (hero-primary, hero-secondary, footer-primary).
-  · The trust strip is mono text, not vendor logos: we hold no logo
-    rights from Fortinet or Palo Alto, and the framework table is text
-    for the same reason — a logo strip implies an endorsement none of
-    those bodies has given.
+    (footer-primary — the only one left; the hero's two went with §01).
+  · The framework table is text, not vendor logos: we hold no logo
+    rights from Fortinet or Palo Alto, and a logo strip implies an
+    endorsement none of those bodies has given.
   · §12.7 of the content file: the ten framework names live in ONE
     array (CONTENT.gov.frameworks) so the count and the list cannot
     drift apart.
@@ -360,8 +347,7 @@
     <p>Fake .vl_default_breadcrumb band — the page's only &lt;h1&gt;</p>
   </div>
 
-  <!-- The ten new containers. Empty on the live site, exactly like this. -->
-  <div class="e-con e-con-full hsg-s01"></div>
+  <!-- The nine new containers. Empty on the live site, exactly like this. -->
   <div class="e-con e-con-full hsg-s02"></div>
   <div class="e-con e-con-full hsg-s03"></div>
   <div class="e-con e-con-full hsg-s04"></div>

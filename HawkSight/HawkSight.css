@@ -1,14 +1,14 @@
 /* =====================================================================
-   CybrHawk — HawkSight product page, sections 01–10
+   CybrHawk — HawkSight product page, sections 02–10
    (markup injected by HawkSight.js)
    ---------------------------------------------------------------------
-   Every rule sits under .hsg-s01 … .hsg-s10, the classes typed into the
-   ten empty Elementor containers. Nothing leaks onto the rest of the page
-   and no existing widget or global sheet is touched. `hsg-` is unused
-   anywhere else in the repo.
+   Every rule sits under .hsg-s02 … .hsg-s10, the classes typed into the
+   nine empty Elementor containers. Nothing leaks onto the rest of the
+   page and no existing widget or global sheet is touched. `hsg-` is
+   unused anywhere else in the repo.
 
    Order: tokens, context swap, container reset, grounds, shell, type,
-   the rail, motion, sections 01–10, responsive, reduced motion.
+   the rail, motion, sections 02–10, responsive, reduced motion.
 
    GROUNDS — the house system, not a new one. HawkSight is a product page,
    so it takes the SIEM family's grounds and neutrals exactly as
@@ -16,7 +16,6 @@
    declare them: white by default, #f6f8fc for tint bands, and the
    #070b18 / #0d1330 night reserved for a few anchor sections.
 
-       01 Hero          night, gradient — every sibling hero is dark
        02 Problem       white
        03 How it works  tint
        04 Policy        white
@@ -28,8 +27,8 @@
                         siblings' do
        10 FAQ           white
 
-   Dark at 01, 05 and 09: three evenly spaced anchors, the same rhythm
-   siem-xdr uses at 01, 03, 05, 08. Component rules never name a ground.
+   Dark at 05 and 09: two evenly spaced anchors, in the rhythm the
+   siem-xdr family uses. Component rules never name a ground.
    They read the --hsg-c-* context tokens, which the dark sections
    redefine in ONE block — the same mechanism as .xd-section--dark. That
    is why there is no per-section colour override anywhere below.
@@ -55,7 +54,7 @@
    ===================================================================== */
 
 /* ---- Tokens (declared once) ------------------------------------------ */
-.hsg-s01, .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
+.hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
 .hsg-s06, .hsg-s07, .hsg-s08, .hsg-s09, .hsg-s10 {
   /* Brand */
   --hsg-accent: #0c68ff;            /* fills and buttons: 4.7:1 on white; white on it 4.7:1 */
@@ -127,7 +126,7 @@
    tokens and the ground, and every component below follows without a
    single per-section colour override. Cards on dark are translucent with
    a hairline and no drop shadow, as on the sibling pages. */
-.hsg-s01, .hsg-s05, .hsg-s09 {
+.hsg-s05, .hsg-s09 {
   --hsg-c-heading: var(--hsg-on-dark);
   --hsg-c-body: var(--hsg-on-dark-body);
   --hsg-c-eyebrow: var(--hsg-on-dark-muted);
@@ -141,17 +140,13 @@
   --hsg-c-focus: rgba(110, 168, 255, .7);
   background-color: var(--hsg-night);
 }
-/* The hero paints the gradient; 05 and 09 stay flat night, exactly as
-   siem-xdr does. A gradient section always declares the solid colour
-   first, because Elementor blanks lazy backgrounds. */
-.hsg-s01 { background-image: linear-gradient(180deg, var(--hsg-night) 0%, var(--hsg-night-2) 100%); }
 
 /* ---- The tint bands --------------------------------------------------- */
 .hsg-s03, .hsg-s07 { background-color: var(--hsg-bg-tint); }
 
 /* The site's Additional CSS gives every .e-con-inner side padding and no
    max-width; both are reset so .hsg-wrap alone sets the measure. */
-.hsg-s01.e-con > .e-con-inner, .hsg-s02.e-con > .e-con-inner,
+.hsg-s02.e-con > .e-con-inner,
 .hsg-s03.e-con > .e-con-inner, .hsg-s04.e-con > .e-con-inner,
 .hsg-s05.e-con > .e-con-inner, .hsg-s06.e-con > .e-con-inner,
 .hsg-s07.e-con > .e-con-inner, .hsg-s08.e-con > .e-con-inner,
@@ -177,26 +172,6 @@
     repeating-linear-gradient(90deg, var(--hsg-tick-major) 0 1px, transparent 1px 192px),
     repeating-linear-gradient(90deg, var(--hsg-tick) 0 1px, transparent 1px 48px);
 }
-/* The hero's ground is a measured field that resolves at the axis and
-   dissolves away from it. The radial sat at 70% 14% behind the stage's
-   top-left corner, then at 26% 16% once the stage came off; it is now a
-   narrow column of light standing ON the axis rather than a lens flare
-   floating beside the copy — taller than it is wide, and a quarter
-   weaker, because §01's subject is a line and not a glow. The mask is
-   the one new idea in this ground: the ruler is at full strength where
-   the instrument reads and fades to nothing across the empty right of
-   the band, so the unresolved field looks unresolved. Both the wash and
-   the ruler stay inside .hsg-sec__bg's 1200px cap, which is what keeps
-   them behind the copy column. Move the wash back to 70% 14% if the
-   stage returns. */
-.hsg-s01 .hsg-sec__bg {
-  background-image:
-    radial-gradient(360px 620px at 14% 50%, rgba(12, 104, 255, .15), transparent 68%),
-    repeating-linear-gradient(90deg, var(--hsg-tick-major) 0 1px, transparent 1px 192px),
-    repeating-linear-gradient(90deg, var(--hsg-tick) 0 1px, transparent 1px 48px);
-  -webkit-mask-image: linear-gradient(90deg, #000 0 34%, transparent 82%);
-  mask-image: linear-gradient(90deg, #000 0 34%, transparent 82%);
-}
 /* The tint bands take one very faint blue wash so they read as a band
    rather than as a gap, masked to transparent at both ends so each one
    ends clean where it meets the white above and below it. */
@@ -211,10 +186,6 @@
   max-width: 1200px; margin: 0 auto;
   padding: clamp(72px, 7.5vw, 116px) var(--hsg-gutter);
 }
-/* Both values are tokens on .hsg-s01, because .hsg-hero::before has to
-   cancel them to reach the band's top and bottom edges. */
-.hsg-s01 .hsg-wrap { padding-top: var(--hsg-s01-pad-t); padding-bottom: var(--hsg-s01-pad-b); }
-
 .hsg-vh {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
@@ -251,7 +222,7 @@
    descendant element selector would out-specify every paragraph's own
    max-width below, and the caveats in §04, the footnote in §05 and the
    limitations in §08 all have to hold their own size by the brief. */
-.hsg-lead, .hsg-body, .hsg-hero__body, .hsg-cond__b,
+.hsg-lead, .hsg-body, .hsg-cond__b,
 .hsg-caveat, .hsg-foot, .hsg-audit, .hsg-limits {
   font-size: var(--hsg-body-size); line-height: 1.65; text-wrap: pretty;
 }
@@ -306,206 +277,6 @@
 .hsg-sec.is-armed .hsg-rail::before, .hsg-sec.is-armed .hsg-step::before { transform: scaleY(0); }
 .hsg-sec.is-in .hsg-rail::before { transform: none; }
 .hsg-sec.is-in .hsg-step::before { transform: scaleY(1); }
-
-/* =====================================================================
-   01 — Hero, on night. THE RAIL IS BORN HERE.
-
-   §01 has no stage, no buttons and no trust strip, so it cannot be
-   composed around an image. It is composed around the page's own device:
-   ONE 1px vertical axis, entering at the band's top edge and leaving at
-   its bottom, with the copy hung off it.
-
-   The axis is drawn twice, by two different elements, and the difference
-   between them is the whole idea:
-
-     .hsg-hero::before        the chain. Full band height, --hsg-s01-axis,
-                              bleeding past both edges of the wrap and cut
-                              by the section's own overflow:clip. It is
-                              going somewhere — §02, where it turns
-                              dashed.
-     .hsg-hero__copy::before  the rail, inherited unchanged from
-                              .hsg-rail--solid. Full accent, and exactly
-                              as long as the copy column. Its extent IS
-                              the extent of what HawkSight observed.
-
-   Two stations hang on the axis at the ends of that solid span: a node
-   and a short leader at the eyebrow, and the same pair at the chain
-   line, which prints "Observed" and says in words where the line goes.
-   Stroke never carries the state alone here — see HawkSight.js,
-   hero.chain.
-
-   The copy is one flush-left measure against the axis, and the three
-   blocks widen as they descend — 15ch headline, 34ch sub, 52ch body — so
-   the rag opens outward from the line instead of sitting in a rectangle.
-   The same craft §02's lead uses: a measure in ch, so the rag is a shape
-   rather than an accident.
-
-   The 5/7 .hsg-hero--split, the stage frame, both buttons and the trust
-   strip are untouched below. The stage still declares its aspect ratio in
-   CSS, so it contributes zero CLS whether a poster arrives, 404s or was
-   never set, and the axis lands on grid column 1's left edge either way.
-   ===================================================================== */
-.hsg-s01 {
-  /* The chain, above and below the observed span. #0c68ff at .38 over
-     #070b18 measures 1.53:1 — far under 3:1, and deliberately so:
-     raising it would make it compete with the rail it exists to defer
-     to. It is allowed to sit there because it carries NO information on
-     its own. Every bit of meaning on this axis is in the solid rail
-     (#0c68ff on #070b18 = 4.15:1, clear of the 3:1 graphics floor) and
-     in the two words printed at the stations. */
-  --hsg-s01-axis: rgba(12, 104, 255, .38);
-
-  /* How far a station hangs left of the copy measure. It has to equal
-     .hsg-rail's own padding-left or the nodes drift off the axis, which
-     is why the ≤420px block at the foot of this sheet re-declares it
-     beside the rule that changes that padding. A station cancels the
-     hang with an equal negative margin, so its TEXT stays flush with its
-     siblings even if the two ever disagree — only the node moves. */
-  --hsg-s01-hang: 22px;
-
-  /* Repeated from .hsg-wrap only because the axis has to cancel them to
-     reach the band's edges. Change them here and in .hsg-wrap together. */
-  --hsg-s01-pad-t: clamp(56px, 5.5vw, 88px);
-  --hsg-s01-pad-b: clamp(72px, 7.5vw, 116px);
-}
-
-.hsg-hero {
-  position: relative;                 /* the axis hangs off this */
-  display: grid; gap: clamp(32px, 4vw, 56px); align-items: center;
-}
-/* The chain. transform-origin at the top because it is DRAWN from the
-   top of the band downward — origin first, then direction. Out of flow,
-   so it is not a grid item and the 5/7 split is unaffected by it. */
-.hsg-hero::before {
-  content: ""; position: absolute;
-  left: var(--hsg-rail-x);
-  top: calc(-1 * var(--hsg-s01-pad-t));
-  bottom: calc(-1 * var(--hsg-s01-pad-b));
-  width: 1px; background: var(--hsg-s01-axis);
-  transform-origin: 50% 0;
-}
-.hsg-hero__copy { position: relative; }
-
-/* A station: text flush with the measure, node and leader hanging left
-   onto the axis. The negative margin and the padding are equal, so the
-   text never moves; --st-y is the first line's optical centre, which
-   differs between the two stations because their type sizes do. */
-.hsg-hero__stn {
-  position: relative;
-  margin-left: calc(-1 * var(--hsg-s01-hang));
-  padding-left: var(--hsg-s01-hang);
-  --st-y: 7px;
-}
-/* The node is §03's mark — a 9px square on its corner, centred on the
-   1px line (left 0, less half its width). aria-hidden in the markup; it
-   says nothing its station's text does not already say. */
-.hsg-hero__st {
-  position: absolute; left: 0; top: var(--st-y);
-  width: 9px; height: 9px; margin-left: -4px;
-  background: var(--hsg-c-rail);
-  transform: translateY(-50%) rotate(45deg);
-}
-/* The leader, from the node's corner across to the text. Drawn on the
-   station rather than on the node, because the node is rotated and would
-   take its own children round with it. */
-.hsg-hero__stn::before {
-  content: ""; position: absolute; left: 8px; top: var(--st-y);
-  width: calc(var(--hsg-s01-hang) - 12px); height: 1px;
-  background: var(--hsg-s01-axis);
-}
-
-/* Tight at display size, and short enough in ch to break as a shape.
-   -.035em is §02's lead tracking — the same optical correction at the
-   same order of size. The ceiling stays at 58px: §02's lead is the
-   page's typographic set-piece at 62px and has to stay the largest thing
-   on the page. */
-.hsg-hero__h {
-  margin: 0 0 18px;
-  font-size: clamp(34px, 4.4vw, 58px); font-weight: 700;
-  line-height: 1.02; letter-spacing: -.035em;
-  color: var(--hsg-c-heading); max-width: 15ch; text-wrap: balance;
-}
-/* The second voice: still the inherited humanist sans, dropped a weight
-   step and held in the accent — 8.1:1 on night, 7.6:1 on night-2. */
-.hsg-hero__sub {
-  margin: 0 0 16px;
-  font-size: clamp(18px, 1.6vw, 23px); line-height: 1.35;
-  font-weight: 500; letter-spacing: -.012em;
-  color: var(--hsg-c-blue); max-width: 34ch;
-}
-.hsg-hero__body {
-  margin: 0 0 clamp(30px, 3.4vw, 46px);
-  max-width: 52ch; color: var(--hsg-c-body);
-}
-/* Whichever block ends the copy column drops its trailing margin, so the
-   band's own padding sets the gap. The chain station is always last now,
-   with or without the CTAs and the trust strip above it. */
-.hsg-hero__copy > :last-child { margin-bottom: 0; }
-.hsg-hero__ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
-.hsg-hero__trust {
-  margin: 0 0 22px; font-family: var(--hsg-mono); font-size: 12.5px; line-height: 1.6;
-  letter-spacing: .04em; color: var(--hsg-c-muted); max-width: 48ch;
-}
-
-/* The terminus. Mono, and the note is sentence case and untracked, so
-   the station reads as an instrument's label rather than as a second
-   eyebrow — the uppercase tracked mono at the top of the column stays
-   the only one of those in the band. The state word takes the accent,
-   the note the muted ink (7.8:1 on night, 7.2:1 on night-2); neither
-   sits below body contrast, because both are real reading. */
-.hsg-hero__chain {
-  --st-y: 10px;
-  /* Never the margin shorthand: .hsg-hero__stn's negative margin-left is
-     the hang, and this rule is the later of the two. */
-  margin-top: 0; margin-bottom: 0;
-  display: flex; flex-wrap: wrap; gap: 2px 10px;
-  font-family: var(--hsg-mono); font-size: 12px; line-height: 1.6;
-  letter-spacing: .01em; max-width: 56ch;
-}
-.hsg-hero__chain-s {
-  color: var(--hsg-c-blue); font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase;
-}
-.hsg-hero__chain-b { color: var(--hsg-c-muted); }
-
-/* The entrance. One moment: the chain arrives first and alone, the solid
-   rail lights along it, and the copy rises onto it in the page's own
-   stagger. Nothing moves afterwards. Transform only — no layout. */
-.hsg-sec .hsg-hero::before { transition: transform .9s var(--hsg-ease); }
-.hsg-sec.is-armed .hsg-hero::before { transform: scaleY(0); }
-.hsg-sec.is-in .hsg-hero::before { transform: none; }
-/* The rail's own draw is held back from the sheet's shared .2s until the
-   chain is most of the way down, so the two read as one line being lit
-   rather than as two lines thickening together. */
-.hsg-s01 .hsg-hero__copy.hsg-rail::before { transition-delay: .42s; }
-
-.hsg-stage {
-  border: 1px solid var(--hsg-c-border); border-radius: var(--hsg-radius); overflow: hidden;
-  background: rgba(13, 19, 48, .6);
-  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .9);
-}
-.hsg-stage__bar {
-  display: flex; align-items: center; height: 34px; padding: 0 14px;
-  font-family: var(--hsg-mono); font-size: 11.5px; letter-spacing: .08em;
-  color: var(--hsg-c-muted);
-  border-bottom: 1px solid var(--hsg-c-border);
-  background: rgba(7, 11, 24, .55);
-}
-.hsg-stage__frame {
-  aspect-ratio: 16 / 9; display: block; position: relative;
-  background-image:
-    repeating-linear-gradient(90deg, var(--hsg-tick) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 48px);
-}
-.hsg-stage__img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-/* §01 responsive — the house breakpoints, extended in place. Below 520px
-   the tracking comes back out, exactly as §02's lead does: -.035em is an
-   optical correction for display size and becomes a defect at 34px. */
-@media (max-width: 520px) {
-  .hsg-hero__h { letter-spacing: -.025em; }
-  .hsg-hero__chain { gap: 2px 8px; max-width: none; }
-}
 
 /* =====================================================================
    02 — The problem, on white. THE CONSTANT COLUMN.
@@ -1059,7 +830,7 @@
 .hsg-eco__s { color: var(--hsg-c-muted); padding: 0 8px; }
 .hsg-eco__l a { min-height: 44px; display: inline-flex; align-items: center; }
 /* Whichever block ends the band drops its trailing margin, so the wrap's
-   own padding sets the gap — the same rule .hsg-hero__copy keeps. It
+   own padding sets the gap. It
    matters now that the CTA band is gated off (HawkSight.js, pilot
    .showCta) and the ecosystem block is last; with the band back on, the
    band is last and carries no bottom margin anyway. */
@@ -1108,10 +879,6 @@
    1023px — below that the tables restack instead.
    ===================================================================== */
 @media (min-width: 1100px) {
-  /* --split only: the two-column hero belongs to the stage, and the
-     stage is off (see HawkSight.js). Without the modifier the hero stays
-     one full-width copy column at every size. */
-  .hsg-hero--split { grid-template-columns: 5fr 7fr; }
   .hsg-legend__l { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* The pipeline turns horizontal: the rail runs left to right between
      the nodes and draws itself along its own axis. */
@@ -1125,15 +892,8 @@
   .hsg-sec.is-armed .hsg-step::before { transform: scaleX(0); }
   .hsg-sec.is-in .hsg-step::before { transform: scaleX(1); }
 }
-@media (min-width: 1024px) and (max-width: 1099px) {
-  .hsg-hero--split { grid-template-columns: 6fr 6fr; }
-}
-/* 768–1023: the hero stacks with the stage first — the one piece of
-   product imagery earns the top of a tablet viewport — the pipeline goes
-   vertical and the checks go to one column. */
+/* 768–1023: the pipeline goes vertical and the checks go to one column. */
 @media (max-width: 1023px) {
-  .hsg-hero--split .hsg-hero__copy { order: 2; }
-  .hsg-hero--split .hsg-stage { order: 1; }
   .hsg-checks { grid-template-columns: minmax(0, 1fr); }
   .hsg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1149,7 +909,7 @@
      readout starts compressing its interpretation measure. */
   .hsg-t--ev { min-width: 700px; }
 }
-@media (max-width: 980px) { .hsg-s01, .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
+@media (max-width: 980px) { .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
   .hsg-s06, .hsg-s07, .hsg-s08, .hsg-s09, .hsg-s10 { --hsg-gutter: 22px; } }
 
 /* ≤767: everything stacks, and the tables become blocks that repeat
@@ -1187,7 +947,7 @@
   .hsg-t--ev tbody tr[data-hsg-ev="dotted"] .hsg-ev__h.hsg-rail::before { top: 0; }
   .hsg-btn { width: 100%; justify-content: center; }
 }
-@media (max-width: 520px) { .hsg-s01, .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
+@media (max-width: 520px) { .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
   .hsg-s06, .hsg-s07, .hsg-s08, .hsg-s09, .hsg-s10 { --hsg-gutter: 18px; } }
 @media (max-width: 520px) {
   /* The fourth trace runs out earlier still at phone width, where 38% of
@@ -1197,13 +957,12 @@
   .hsg-proc__i { padding-left: 36px; }
 }
 @media (max-width: 420px) {
-  .hsg-s01, .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
+  .hsg-s02, .hsg-s03, .hsg-s04, .hsg-s05,
   .hsg-s06, .hsg-s07, .hsg-s08, .hsg-s09, .hsg-s10 { --hsg-gutter: 16px; }
   .hsg-rail { padding-left: 18px; }
-  /* §01's stations and §02's key line hang by exactly the rail's
-     padding, or they come off the axis. Declared here so the values stay
-     adjacent to the one they track. */
-  .hsg-s01 { --hsg-s01-hang: 18px; }
+  /* §02’s key line hangs by exactly the rail’s padding, or it comes
+     off the axis. Declared here so the value stays adjacent to the one
+     it tracks. */
   .hsg-s02 { --hsg-s02-hang: 18px; }
   .hsg-t--ev .hsg-ev__h.hsg-rail { padding-left: 18px; }
   .hsg-ph { padding-left: 44px; }
@@ -1220,11 +979,6 @@
     opacity: 1 !important; transform: none !important; transition: none !important;
   }
   .hsg-sec .hsg-step::before { transform: none !important; transition: none !important; }
-  /* §01's chain is drawn by the hero itself, not by .hsg-rail, so it is
-     landed separately. Resting state: the full axis present top to
-     bottom, the solid rail lit beside the copy, both stations in place
-     — the entrance's final frame, arrived at without a frame of motion. */
-  .hsg-sec .hsg-hero::before { transform: none !important; transition: none !important; }
   .hsg-sec .hsg-step__n { opacity: .5 !important; transition: none !important; }
   .hsg-check::after { transition: none; }
   .hsg-faq__i { transition: none; }

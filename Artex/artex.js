@@ -113,9 +113,7 @@
     },
 
     /* Client note: "We should clearly explain where ARTEX fits in the
-       market." The table is the client's own, reproduced exactly. The
-       client's own words call it unverified, so the disclaimer renders
-       visibly in the section, directly under the table. Flag 7. */
+       market." The table is the client's own, reproduced exactly. */
     matrix: {
       eyebrow: "",                                 // was "COMPETITIVE DIFFERENTIATION"
       title: "Competitive differentiation",   // the brief's own section title
@@ -128,8 +126,7 @@
         ["Testing frequency",        "Recurring",         "Typically periodic",      "On-demand or continuous"],
         ["Attack-path intelligence", "Varies",            "Manual or tool-assisted", "AI-assisted"],
         ["Remediation validation",   "Varies",            "Separate retesting",      "Integrated workflow"]
-      ],
-      note: "This is a proposed positioning matrix, not yet a verified product comparison."
+      ]
     }
   };
 
@@ -283,8 +280,7 @@
       '<div class="ax-mx__scroll ax-rise ax-rise--2">' +
         '<table class="ax-mx" role="table"><caption>' + esc(c.caption) + "</caption>" +
         '<thead role="rowgroup"><tr role="row">' + th + "</tr></thead>" +
-        '<tbody role="rowgroup">' + tb + "</tbody></table></div>" +
-      '<p class="ax-s06__note ax-rise ax-rise--3">' + esc(c.note) + "</p>";
+        '<tbody role="rowgroup">' + tb + "</tbody></table></div>";
   }
 
   /* ---- Motion ----------------------------------------------------------
