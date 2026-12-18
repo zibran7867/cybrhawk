@@ -1,17 +1,22 @@
 /* =====================================================================
-   CybrHawk — ARTEX product page, sections 02–06
+   CybrHawk — ARTEX product page, sections 01–06
    (markup injected by artex.js)
    ---------------------------------------------------------------------
-   Every rule sits under .ax-s02 … .ax-s06, the classes typed into the five
+   Every rule sits under .ax-s01 … .ax-s06, the classes typed into the six
    empty Elementor containers. Nothing leaks onto the rest of the page and
    no existing widget or global sheet is touched. `ax-` is unused anywhere
    else in the repo.
 
    Order: tokens, container reset, grounds, shared parts, motion,
-   sections 02–06, responsive, reduced motion.
+   sections 01–06, responsive, reduced motion.
 
-   The hero (01) was removed at the client’s request. The remaining five
-   keep their numbering — it is the brief’s — so the page starts at 02.
+   The hero (01) was removed once at the client’s request and has been
+   restored: the client supplied the three things it was missing — the
+   headline, the second CTA’s destination and a background render. The
+   page opens on it again. Section 02 no longer has to open the page, but
+   it keeps the whole #070b18 → #0d1330 ramp it was given when the hero
+   went, which is why the hero’s own ramp ends on #070b18 and is pinned
+   there by a scrim — see THE PLATE below. The numbering never moved.
 
    THE ONE DEVICE — the attack path. A 1px line carries the argument. It
    is MUTED and BROKEN through section 02, where the page describes the
@@ -22,11 +27,44 @@
    centre of every node sitting on it.
    The crossings BETWEEN bands (.ax-seam) are off: SEAMS is false in
    artex.js at the client’s request, so the line lives inside 02 and 04
-   only, and the two light bands carry none of it.
+   only, and the two light bands carry none of it. The hero carries none
+   of it either: ARTEX-PAGE-PROMPT.md §5 has the path "entering at the
+   bottom of the hero", and the client’s seam decision supersedes that.
+   The hero emits no seam and starts no path, and since the client turned
+   .ax-hero__rule off it carries no blue line of its own at all — the only
+   accent left in the band is the primary CTA's fill and the eyebrow dot.
+
+   THE PLATE — the hero’s background. Four layers, listed top to bottom
+   as CSS paints them. All of it lives in the aria-hidden .ax-sec__bg,
+   which the hero alone lets bleed past the shared 1200px cap.
+     1 SEAM SCRIM   transparent 55% → --ax-bg 92%, on ::after.
+                    It is the TOP layer, not the second as briefed: under
+                    the copy scrim the bottom-left corner resolved to
+                    #050810, and section 02 opens on #070b18, so a 7-unit
+                    step would have banded across the join. On top it
+                    pins the whole bottom edge to #070b18 exactly —
+                    measured across both 1440x680 and 1024x720, zero
+                    samples off.
+     2 COPY SCRIM   100deg, OPAQUE --ax-bg-0 to 50%, then 72/26/0% alpha
+                    out to 86%. This is what buys the text its contrast.
+     3 BLUE RADIAL  620x440 at 52% 38%. Moved from the briefed 58% 16%:
+                    the render’s own light shafts and the cube’s top are
+                    already there and the two stacked. At 52% it sits in
+                    the copy scrim’s falloff instead and softens the one
+                    edge the scrim can otherwise show.
+     4 THE RENDER   Crystalline-AI-Cybersecurity-Core.webp, cover, on
+                    ::before so --ax-plate-filter can address it alone —
+                    `filter` cannot be applied to one layer of a list.
+   The plate is decoration: a CSS background, never an <img>, no alt.
 
    No second accent. Blue means ARTEX, or something ARTEX validated —
    never the "others" columns in 06, never the problems in 02. "Yes" is
-   not green and "Varies" is not amber.
+   not green and "Varies" is not amber. The hero does not change that
+   rule, but it is the one place that strains it: the render carries red
+   that is nobody’s decision but the client’s. --ax-plate-filter contains
+   it and the token block says by how much. Whatever ships, the red means
+   NOTHING here — no copy, CTA, class or rule refers to it, and no other
+   element on the page picks it up.
 
    Contrast (WCAG relative luminance, measured):
      on --ax-bg #070b18 —
@@ -46,12 +84,54 @@
        --ax-accent-ink #0a58d6 4.8   the column header, 12px, so AA small
        --ax-accent   #0c68ff   3.7   the 2px rail; UI, not text
        (--ax-accent-on-dark reaches 2.0 here and is NOT used in 06.)
+     on the HERO’s composited copy column — the render, filtered, under
+     layers 3, 2 and 1 above. NOT modelled: the page was rendered with
+     .ax-hero__copy hidden, so that every pixel inside the copy box is
+     ground, and the brightest one of all of them was taken. Measured on
+     the preview harness at 1920, 1440, 1200, 1100 and 1024 wide, over
+     hero heights from 380px to 964px — which spans the point where the
+     plate stops cropping vertically and starts cropping horizontally —
+     AND on the live page itself (ID 19019, hero 900px at 1440 and
+     1080px at 1920, with the copy and the cookie overlay hidden) —
+       brightest ground found anywhere in the copy box:  #070b18
+       --ax-heading  #ffffff  19.4 – 19.7
+       --ax-text     #aeb8d2   9.74 – 9.91   the lede
+       --ax-muted    #6f7da6   4.75 – 4.83   the eyebrow, the CTA meta
+     Re-measured after the copy column widened to 680px and the headline
+     ceiling went to 76px. --ax-scrim-0 moved with the copy, 50% → 60%
+     (and 58% → 66% below 1200). The scrim’s FALLOFF was shortened at the
+     same time — see the note on the gradient itself — because the longer
+     tail reached past the copy and measured the plate’s subject band 41%
+     dimmer than unscrimmed. Short tail: same text contrast, subject back
+     to within 1% of unscrimmed.
+     Those ARE the page’s own dark-ground figures, and that is the point:
+     the copy scrim is opaque as far as --ax-scrim-0, which is set to
+     clear the right edge of the copy box at every width, so the plate
+     never reaches the text at all. Two things had to move to get there,
+     and both are measured:
+       · The briefed scrim (.97/.90/.45/0) does NOT pass. #aeb8d2 fell to
+         3.0 at 1440 and to 1.0 at 768, because the render’s brightest
+         server rack sits at 40–53% of the frame — inside the copy box,
+         not outside it as the brief assumed.
+       · --ax-scrim-0 at a flat 50% does not pass at 1024 either: below
+         1200 the wrap is the viewport rather than a centred 1200px box,
+         so the copy’s right edge keeps walking right as the viewport
+         narrows. Hence the separate override there.
+     The text colours are untouched throughout; only the scrim moved.
+     on --ax-accent #0c68ff, the primary CTA’s fill —
+       #ffffff   4.7   the label, 16px/600 — AA
+       on its hover --ax-accent-ink #0a58d6 — #ffffff  6.3
+     The ghost CTA’s hover tint, rgba(12,104,255,.10) over --ax-bg,
+     composites to #08142f, where --ax-muted reaches only 4.47. The meta
+     line therefore steps to --ax-text on hover and focus — see
+     .ax-cta--ghost:hover .ax-cta__meta.
    ===================================================================== */
 
 /* ---- Tokens (declared once) ------------------------------------------ */
-.ax-s02, .ax-s03, .ax-s04, .ax-s05, .ax-s06 {
+.ax-s01, .ax-s02, .ax-s03, .ax-s04, .ax-s05, .ax-s06 {
   --ax-bg: #070b18;
   --ax-bg-2: #0d1330;
+  --ax-bg-0: #050810;                              /* one step under --ax-bg: the hero only */
   --ax-bg-light: #f3f7ff;
   --ax-accent: #0c68ff;
   --ax-accent-ink: #0a58d6;
@@ -72,6 +152,30 @@
   --ax-gx: 32px;                              /* step grid: column gap */
   --ax-gy: 58px;                              /* step grid: row gap    */
 
+  /* The hero plate’s two switches, and the only ones. Shipped as OPTION A,
+     “contain the red”: the render carries red cracks and ember debris at
+     centre-right, and this page spends its whole argument on one blue
+     meaning ARTEX. Measured over the frame, A takes the red from 2.02% of
+     pixels to 1.76% and its peak from rgb(180,33,45) to rgb(161,36,46) —
+     it contains it, it does not remove it. Flag 4 is the client’s call.
+     OPTION B, “neutralise”, is these two lines:
+       --ax-plate-filter: saturate(.35) contrast(1.04);
+       --ax-plate-tint: rgba(12, 104, 255, .16);
+     which takes the red to 0.10% of pixels and peak rgb(89,47,57), at the
+     cost of a flatter plate. NOT hue-rotate: it swings the blues with the
+     reds and lands the cube on a teal the palette does not contain. */
+  --ax-plate-filter: saturate(.82) contrast(1.04);
+  --ax-plate-tint: transparent;
+
+  /* How far across the hero the copy scrim stays FULLY opaque. The three
+     fading stops are derived from it, so moving the copy column only ever
+     moves this one value. It has to clear the right edge of the copy box:
+     at 1200 and up that edge sits at 48–49% of the viewport whatever the
+     width, because the wrap is a centred 1200px box — but at 1024 the
+     wrap is the viewport and the edge reaches 53%, which is past 50% and
+     measured --ax-muted at 4.24 against the plate. See the 1199 override. */
+  --ax-scrim-0: 60%;
+
   position: relative;
   display: block;
   overflow: clip;
@@ -83,6 +187,7 @@
 
 /* The site's Additional CSS gives every .e-con-inner side padding and no
    max-width; both are reset so .ax-wrap alone sets the measure. */
+.ax-s01.e-con > .e-con-inner,
 .ax-s02.e-con > .e-con-inner,
 .ax-s03.e-con > .e-con-inner,
 .ax-s04.e-con > .e-con-inner,
@@ -90,12 +195,20 @@
 .ax-s06.e-con > .e-con-inner { width: 100%; max-width: none; padding: 0; }
 
 /* ---- Grounds ---------------------------------------------------------
-   02 opens the page under the breadcrumb band and carries the whole
-   #070b18 → #0d1330 ramp on its own — it used to be the lower half of a
-   ramp shared with the hero, whose stops therefore ran outside 0–100%.
+   01 opens the page under the breadcrumb band, ramping --ax-bg-0 →
+   --ax-bg so its bottom edge lands on the colour 02 opens with. 02 keeps
+   the whole #070b18 → #0d1330 ramp it was given when the hero was
+   removed; it no longer has to open the page, but the ramp is right
+   either way and re-splitting it across two sections would only put a
+   second join where there is now none.
+   Both grounds are the floor, not the picture: the hero’s plate covers
+   .ax-s01 completely, so this gradient is what shows if Elementor blanks
+   the plate below the fold or the render fails to load. background-color
+   first, in the same rule, for the same reason.
    03 and 06 are the two light bands — the statement and the matrix, the
    page’s two moments of plain assertion. 02 and 04 stay dark between and
    around them. */
+.ax-s01 { background-image: linear-gradient(180deg, var(--ax-bg-0), var(--ax-bg)); }
 .ax-s02 { background-image: linear-gradient(180deg, var(--ax-bg), var(--ax-bg-2)); }
 .ax-s04 { background-image: linear-gradient(180deg, var(--ax-bg-2), var(--ax-bg)); }
 .ax-s03, .ax-s06 { background-color: var(--ax-bg-light); color: var(--ax-ink-soft); }
@@ -183,9 +296,10 @@
   content: ""; position: absolute; left: 0; top: -2px;
   width: 5px; height: 5px; border-radius: 50%; background: var(--ax-accent);
 }
-/* No section renders an eyebrow at present — every CONTENT.*.eyebrow is
-   blank at the client’s request — but the rules stay, here and above, so
-   putting a string back is the one edit it is meant to be. */
+/* Only the hero renders an eyebrow. Every CONTENT.*.eyebrow for 02–06 is
+   still blank at the client’s request, and an empty string renders no
+   eyebrow at all — so putting one back stays the one edit it is meant to
+   be. The hero is the proof that it works. */
 .ax-s03 .ax-eyebrow, .ax-s06 .ax-eyebrow { color: var(--ax-ink-soft); }
 .ax-s03 .ax-eyebrow__dot, .ax-s06 .ax-eyebrow__dot { background: rgba(10, 88, 214, .3); }
 
@@ -202,9 +316,18 @@
   max-width: 60ch; text-wrap: pretty;
 }
 
-/* No link of the page’s own survives the hero’s removal, but the ring is
-   kept so any link added back lands on the right focus style. */
+/* The page’s only links are the hero’s two CTAs. The ring was kept here
+   through the hero’s absence for exactly this; it has to clear the plate
+   as well as the scrim, which is why it is --ax-accent-on-dark (7.7 on
+   dark, and 3:1 as UI against the render’s brightest region) and not
+   --ax-accent. */
 .ax-sec a:focus-visible { outline: 2px solid var(--ax-accent-on-dark); outline-offset: 2px; border-radius: 6px; }
+
+/* Announced, never shown — the whitepaper CTA says what it hands you. */
+.ax-vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 
 /* ---- Motion ----------------------------------------------------------
    The resting style IS the final state. .is-armed, added by JS just
@@ -217,6 +340,257 @@
 .ax-sec.is-armed .ax-rise--3 { transition-delay: .26s; }
 .ax-sec.is-armed .ax-rise--n { transition-delay: calc(.26s + var(--i, 0) * .07s); }
 .ax-sec.is-in .ax-rise { opacity: 1; transform: none; }
+
+/* =====================================================================
+   01 — The hero. Copy left, the render right, nothing between them: no
+   framed console stage, no bordered card, no second box. The stage in
+   ARTEX-PAGE-PROMPT.md §6 existed to hold a product animation that still
+   does not exist, and a frame drawn around part of a background image is
+   a frame around nothing.
+
+   The asymmetry is not a grid. .ax-wrap stays the shared 1200px box and
+   the copy is simply capped at 680px inside it; the right half is the
+   plate showing through. That is why there is no column rule here and
+   why the breakpoints further down only move a max-width.
+
+   Layer order, the red, and how the bottom edge is pinned are all in
+   THE PLATE at the top of this file.
+   ===================================================================== */
+.ax-s01 .ax-sec {
+  display: grid; align-content: center;
+  /* Fill what is LEFT of the first screen, not a fixed slice of the whole
+     one. The sticky nav and the theme’s breadcrumb band sit above the
+     hero and take about 312px of the same viewport the hero is sizing
+     itself against, so 64vh measured the wrong thing twice over: on a
+     short window 560px + 312px overran the fold and cut the CTAs off,
+     and on a tall one the 720px ceiling left the section looking shallow
+     against all the screen around it.
+     --ax-hero-top is the measured height of everything above the hero.
+     It cannot be known from CSS — it is the theme’s markup, not ours —
+     so artex.js measures it and writes it onto this element. The
+     fallback is this template’s measured value, so with JS off the hero
+     still lands close rather than arbitrary.
+     svh, not vh: on a phone vh is the TALL viewport, so a “fits the
+     screen” hero would be exactly one URL bar too tall to fit.
+     Measured on the live page (ID 19019): the hero container is the
+     FIRST element in the Elementor document — there is no breadcrumb
+     band on /artex/ and the theme header overlays rather than occupying
+     flow — so --ax-hero-top is 0 there and the hero is a full 100svh.
+     The 0px fallback matches that. Other templates that do put a band
+     above the hero are handled by the measurement, not by this value.
+     The 340px floor is where the content stops shrinking; if a template
+     leaves less than that, the hero runs past the fold, which is the
+     honest outcome — the screen was spent above us and a 280px
+     letterbox would be worse than a little scroll. */
+  min-height: 560px;                     /* browsers without svh */
+  min-height: clamp(340px, calc(100svh - var(--ax-hero-top, 0px)), 1100px);
+}
+/* The one shell override the hero needs. Everywhere else .ax-sec__bg is
+   capped at 1200px so the hairline grid sits behind the copy column; the
+   plate is a room, and it bleeds or it reads as a panel. The hero gets no
+   hairline grid — the verticals belong to 02/04/05, the render already
+   supplies structure, and both at once reads as a bug. */
+.ax-s01 .ax-sec__bg { max-width: none; }
+/* Two overrides, both load-bearing.
+   position: static so .ax-hero__glow below measures against .ax-sec and
+   spans the full bleed rather than the 1200px box — nothing in the hero
+   is positioned against .ax-wrap: the seams are off and the rule is in
+   flow.
+   width: 100% because .ax-wrap is now a GRID ITEM (the section centres it
+   vertically) and it carries margin: 0 auto. An auto inline margin turns
+   off stretch alignment, so without this the wrap shrink-wraps to the
+   680px copy and the auto margins then centre it — the whole column
+   lands in the middle of the viewport instead of on the left gutter. */
+.ax-s01 .ax-wrap {
+  position: static; width: 100%;
+  /* The shared 72–116px band is 216px of padding inside a box that now
+     has to fit a screen. min-height sets the height here; the padding
+     only has to keep the copy off the edges, and has to be able to give
+     on a short window instead of forcing the section past the fold. */
+  padding-top: clamp(20px, 4.5svh, 80px);
+  padding-bottom: clamp(20px, 4.5svh, 80px);
+}
+
+.ax-s01 .ax-sec__bg::before,
+.ax-s01 .ax-sec__bg::after { content: ""; position: absolute; inset: 0; }
+
+/* Layer 4 — the render. It is on ::before rather than in .ax-sec__bg's
+   own layer list because `filter` has no per-layer form, and
+   --ax-plate-filter has to reach the render WITHOUT touching the scrims
+   above it.
+   background-position-x is 0%, not the briefed 76%: with `cover`, a HIGH
+   position-x crops from the LEFT, which walks the subject INTO the copy
+   column at every width narrow enough to crop at all — at 768 it put the
+   first server rack at 21% of the frame. At 0% the image's dark left edge
+   stays left, the subject stays right, and the red at 82–90% of the frame
+   is the first thing the right flank loses. Above ~1200px the box is
+   wider than 16:9, there is no horizontal crop, and the value is inert. */
+.ax-s01 .ax-sec__bg::before {
+  background-color: var(--ax-bg-0);
+  background-image:
+    linear-gradient(var(--ax-plate-tint), var(--ax-plate-tint)),
+    url("https://cybrhawk.com/wp-content/uploads/2026/12/Crystalline-AI-Cybersecurity-Core.webp");
+  background-repeat: no-repeat;
+  background-position: 0% 50%;
+  background-size: cover;
+  /* transparent multiplied over the render is the render; option B's tint
+     is a one-token change and needs no second rule. */
+  background-blend-mode: multiply, normal;
+  filter: var(--ax-plate-filter);
+  transition: opacity 1.1s var(--ax-ease), transform 1.1s var(--ax-ease);
+}
+
+/* Layers 1–3, painted top to bottom in this list.
+   The copy scrim is OPAQUE to 50%. The briefed ramp (.97 / .90 / .45 / 0)
+   left the render's brightest server rack — which sits at 40–53% of the
+   frame — inside the copy box, and #aeb8d2 measured 3.0 at 1440 and 1.0
+   at 768. Opaque to 50% puts the copy back on the page's own ground, so
+   the measured figures in the header are the plain --ax-bg figures, and
+   the plate simply starts where the copy stops. The three fading stops
+   are --ax-bg-0 at 72%, 26% and 0% alpha; CSS has no alpha() for a
+   custom property, so they are written out.
+   The falloff is deliberately SHORT — 8/17/26 points past the opaque
+   stop, not 12/24/36. Once the copy column widened, the opaque stop had
+   to sit at 60%, and a long tail from there veiled the cube itself: the
+   subject band measured 41% dimmer than unscrimmed, which took the
+   render’s one bright moment with it. A short tail keeps the same text
+   contrast and gives the plate back. */
+.ax-s01 .ax-sec__bg::after {
+  background-image:
+    linear-gradient(180deg, transparent 55%, var(--ax-bg) 92%),
+    linear-gradient(100deg,
+      var(--ax-bg-0) 0%, var(--ax-bg-0) var(--ax-scrim-0),
+      rgba(5, 8, 16, .72) calc(var(--ax-scrim-0) + 8%),
+      rgba(5, 8, 16, .26) calc(var(--ax-scrim-0) + 17%),
+      transparent calc(var(--ax-scrim-0) + 26%)),
+    radial-gradient(620px 440px at 52% 38%, rgba(12, 104, 255, .20), transparent 70%);
+}
+
+/* The one idle loop on the page, and the whole of what can honestly be
+   built toward the client's "product animation" from a still render. It
+   is light, not motion: one radial over the render's bright mass — the
+   centroid of its brightest 1% measures 74% / 50% — breathing
+   .10 → .18 → .10 over 8s. Nothing moves, nothing transforms, there is
+   no particle layer, no canvas, no scan line. The element exists only
+   when CONTENT.hero.idle is true, so the toggle removes it rather than
+   hiding it. Its resting opacity is the LOW end of the breath, so
+   reduced motion — which only stops the animation — leaves a static
+   .10 light rather than a bright one. */
+.ax-hero__glow {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(460px 340px at 74% 48%, rgba(12, 104, 255, .18), transparent 70%);
+  opacity: .56;                                 /* .18 × .56 ≈ .10 */
+  animation: ax-breathe 8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes ax-breathe { 50% { opacity: 1; } }   /* .18 — an 8% delta */
+
+/* position: relative here is load-bearing, not habit: .ax-hero__glow is
+   an absolutely positioned earlier sibling, so without it the glow paints
+   over the headline instead of under it. */
+.ax-hero__copy { position: relative; max-width: 680px; }
+
+/* .ax-hero__h exists only to widen the clamp. .ax-h2 itself is untouched
+   — 02 to 06 depend on it. No <br> and no span per line: the headline
+   finds its own breaks, which is two lines to about 1300px and three
+   above it, and at ≤520px it has to be free to rebreak. .ax-h2 already
+   carries text-wrap: balance. */
+.ax-hero__h {
+  /* min(vw, svh) so the headline answers to BOTH axes. On a wide, short
+     laptop the width alone would ask for more than a band that cannot
+     hold two lines of it, and the fold would take the CTAs.
+     The 76px ceiling replaces the brief’s 58px, which was written for a
+     560–720px hero. The hero is a full screen now and 58px sat in it
+     looking undersized. 76px is not arbitrary: measured in the browser,
+     “Penetration Testing.” sets to 678px at 76px, so the 680px copy
+     column above is exactly what keeps the headline on two lines. Raise
+     one and you must raise the other, or it breaks to four. */
+  margin-bottom: clamp(12px, 2svh, 22px);
+  font-size: clamp(30px, min(5.4vw, 8.6svh), 76px);
+  line-height: 1.06; letter-spacing: -.022em;
+}
+.ax-hero__lede {
+  margin: 0;
+  font-size: clamp(16px, min(1.6vw, 2.9svh), 23px); line-height: 1.55;
+  max-width: 46ch; color: var(--ax-text); text-wrap: pretty;
+}
+
+/* ---- The two CTAs ----------------------------------------------------
+   The first links the page has had since the hero went; the focus ring
+   above was kept for exactly this. */
+/* Hero only: 02–06 keep the shared 12.5px eyebrow. */
+.ax-s01 .ax-eyebrow { font-size: 13.5px; margin-bottom: 20px; }
+.ax-s01 .ax-eyebrow__dot { flex-basis: 44px; }
+
+.ax-cta-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: clamp(24px, 4.4svh, 40px); }
+.ax-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  /* wrap + symmetric padding so a meta line drops BELOW the label rather
+     than breaking the label itself. It mattered when the ghost CTA read
+     “Download the Whitepaper  PDF · 150 KB”: 347px of content in a 328px
+     column at 360, which wrapped into three columns of nothing. The label
+     is shorter now and the meta is gone, so nothing wraps — but this is
+     what keeps that true if either comes back. min-height still decides
+     the box on one line, so the tap target is unchanged either way. */
+  flex-wrap: wrap;
+  min-height: 54px; padding: 10px 30px; border-radius: 10px;
+  font-family: inherit;              /* mono is the meta line, never the label */
+  font-size: 17px; font-weight: 600; line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .25s var(--ax-ease), border-color .25s var(--ax-ease),
+              color .25s var(--ax-ease);
+}
+/* No gradient, no glow, no arrow that slides on hover. The house hover,
+   the same one .hs-cta--primary uses. */
+.ax-cta--primary {
+  background-color: var(--ax-accent); color: var(--ax-heading);
+  border: 1px solid transparent;     /* so both buttons measure 48px */
+}
+.ax-cta--primary:hover { background-color: var(--ax-accent-ink); }
+/* --ax-heading as the label, never --ax-accent: #0c68ff is 4.1 on this
+   ground and fails AA. The only blue allowed as text here is
+   --ax-accent-on-dark, and it is spent on the hover border. */
+.ax-cta--ghost {
+  background-color: transparent; border: 1px solid var(--ax-border);
+  color: var(--ax-heading);
+}
+.ax-cta--ghost:hover { border-color: var(--ax-accent-on-dark); background-color: rgba(12, 104, 255, .10); }
+/* Nothing renders this at present: CONTENT.hero.cta2.meta is empty at the
+   client's request, and an empty string emits no span at all — the same
+   convention as the blank eyebrows in 02–06. The rule stays so that putting
+   a string back is the one edit it is meant to be, and so the hover step
+   below comes back with it. */
+.ax-cta__meta {
+  font-family: var(--ax-mono); font-size: 12px; font-weight: 600;
+  letter-spacing: .08em; color: var(--ax-muted);
+  transition: color .25s var(--ax-ease);
+}
+/* The hover tint composites to #08142f, where --ax-muted reaches 4.47 and
+   misses AA for 11.5px text. The meta steps up rather than the tint
+   coming down, because the tint is what makes the hover read at all. */
+.ax-cta--ghost:hover .ax-cta__meta,
+.ax-cta--ghost:focus-visible .ax-cta__meta { color: var(--ax-text); }
+
+/* Nothing renders this at present: CONTENT.hero.rule is false at the
+   client's request, and false emits no element at all. The rule stays —
+   with its entrance below and its reduced-motion entry at the foot of the
+   file — so flipping that one toggle restores it whole. It drew left to
+   right once and then stopped; it was never the attack path and it started
+   nothing. See the header. */
+.ax-hero__rule {
+  display: block; width: 104px; height: 1px; margin-top: clamp(20px, 4svh, 42px);
+  background-color: var(--ax-accent);
+  transform-origin: left center;
+  transition: transform .6s var(--ax-ease);
+}
+.ax-sec.is-armed .ax-hero__rule { transform: scaleX(0); transition-delay: .34s; }
+.ax-sec.is-in .ax-hero__rule { transform: none; }
+
+/* The plate rides the same .is-armed / .is-in pair as everything else —
+   one mechanism for the page, as specified. Scale rather than translate:
+   a 4% zoom settling exposes no edge, and .ax-s01 clips anyway. */
+.ax-s01 .ax-sec.is-armed .ax-sec__bg::before { opacity: 0; transform: scale(1.04); }
+.ax-s01 .ax-sec.is-in .ax-sec__bg::before { opacity: 1; transform: none; }
 
 /* =====================================================================
    02 — The industry problem. The path is broken here, twice over: the
@@ -501,6 +875,52 @@
   .ax-s04 .ax-step__body { font-size: 15px; line-height: 1.55; }
 }
 
+/* The hero's copy column. 680px is ~57% of the 1200px wrap. It widened
+   with the headline: at 76px “Penetration Testing.” measures 678px in the
+   browser, and a narrower column breaks that line into four. Because the
+   wrap is centred, the right edge lands at 55–57% of the viewport at every
+   width from 1200 up, which is why one scrim stop serves all of them and
+   only the cap moves here. --ax-scrim-0 is set to clear it. */
+@media (max-width: 1199px) {
+  .ax-hero__copy { max-width: 600px; }
+  /* Below 1200 the wrap stops being a centred 1200px box and becomes the
+     viewport, so the copy box’s right edge walks right as the viewport
+     narrows. The scrim follows it. Measured with the copy hidden at 1100:
+     brightest ground under the copy box is rgb(5,14,29), --ax-text 9.74
+     and --ax-muted 4.75. Below 1024 the hero stacks and the copy sits on
+     flat --ax-bg, so the question stops arising. */
+  .ax-s01 { --ax-scrim-0: 66%; }
+}
+
+/* The hero stacks at 1023, not at 767 as briefed. Measured, not
+   preferred: at 768 the copy box is 620px of a 768px viewport, the
+   render's first server rack lands at 47% of the frame however the plate
+   is positioned, and #aeb8d2 over the composited ground falls to 1.0 —
+   the copy and the subject are in the same place and no scrim fixes that
+   without blacking the plate out entirely. 1024 is the narrowest width
+   where the side-by-side still clears AA (7.5 for the lede, 4.9 for the
+   eyebrow), so that is where it stops.
+   Stacked, the plate is a 16:9 block in flow above the copy and the copy
+   sits beneath it on flat --ax-bg. 16:9 is the render's own ratio to
+   within a pixel, so nothing is cropped and background-position stops
+   mattering. The horizontal scrim becomes vertical — it is the same job,
+   handing the plate down to the ground the copy sits on. */
+@media (max-width: 1023px) {
+  .ax-s01 .ax-sec { display: block; min-height: 0; }
+  .ax-s01 .ax-sec__bg {
+    position: relative; inset: auto;
+    width: 100%; aspect-ratio: 16 / 9;
+  }
+  .ax-s01 .ax-sec__bg::after {
+    background-image: linear-gradient(180deg, transparent 40%, var(--ax-bg) 100%);
+  }
+  .ax-s01 .ax-wrap { padding-top: clamp(40px, 6vw, 64px); }
+  .ax-hero__copy { max-width: 640px; }
+  /* The glow is placed on the desktop crop; stacked, the cube is
+     somewhere else entirely. One fewer loop on phones is the right trade. */
+  .ax-hero__glow { display: none; }
+}
+
 @media (max-width: 1023px) {
   .ax-caps { grid-template-columns: repeat(auto-fit, minmax(44%, 1fr)); }
   /* The matrix scrolls inside its own wrapper — never the page. The hint
@@ -566,6 +986,11 @@
   .ax-prob__node, .ax-step__node { width: 8px; height: 8px; left: -2px; }
   .ax-prob__node { margin-top: -4px; }
   .ax-step__num { font-size: 26px; }
+  /* The clamp floor is 34px; below 420 the headline needs the 30px the
+     brief specifies, and the two CTAs need the width more than the row. */
+  .ax-hero__h { font-size: 30px; }
+  .ax-cta-row { gap: 12px; }
+  .ax-cta { width: 100%; }
   /* 22px, not 23: at 23 the longest term is two pixels wider than a
      360px screen allows and breaks after "security". */
   .ax-stmt { font-size: 22px; gap: 18px; }
@@ -586,6 +1011,14 @@
   .ax-sec .ax-prob__seg, .ax-sec .ax-prob__tail {
     clip-path: none !important; transition: none !important;
   }
+  /* The hero: plate at scale(1), rule drawn, idle off. The glow keeps
+     its resting .56 opacity, which is the LOW end of the breath, so what
+     is left is a static .10 light rather than a bright one. */
+  .ax-s01 .ax-sec__bg::before {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+  .ax-sec .ax-hero__rule { transform: none !important; transition: none !important; }
+  .ax-hero__glow { animation: none; }
   /* The capability rule swaps colour instead of wiping. */
   .ax-cap__r::after { transform: none; opacity: 0; transition: opacity .2s linear; }
   .ax-cap:hover .ax-cap__r::after, .ax-cap:focus-within .ax-cap__r::after { opacity: 1; }

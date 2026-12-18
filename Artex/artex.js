@@ -1,23 +1,34 @@
 /* =====================================================================
-   CybrHawk — ARTEX product page: five sections, one spine
+   CybrHawk — ARTEX product page: six sections, one spine
    ---------------------------------------------------------------------
-   Builds sections 02–06 into five empty Elementor containers classed
-   ax-s02 … ax-s06. Pairs with artex.css. Nothing else on the page is
+   Builds sections 01–06 into six empty Elementor containers classed
+   ax-s01 … ax-s06. Pairs with artex.css. Nothing else on the page is
    touched, and `ax-` is unused anywhere else in the repo.
 
-   The hero (01) was removed at the client's request. The numbering of
-   the remaining five is deliberately left alone: it is the brief's own
-   numbering, and renumbering would rewrite every class, container and
-   anchor id for no gain. The page simply starts at 02.
+   The hero (01) was removed once at the client's request and is back:
+   the client supplied the headline, the second CTA's destination and a
+   background render, which were the three things it was missing. The
+   numbering never moved while it was gone, so nothing had to be renamed
+   to bring it back — the page simply starts at 01 again.
 
    The page's one device: a 1px path. MUTED and BROKEN through section 02
    (six dashed segments, one per problem), ACCENT and WHOLE through 04,
    where it threads all six steps. Strip the text and the argument still
-   reads. The crossings between bands are off — see SEAMS below.
+   reads. The crossings between bands are off — see SEAMS below — and the
+   hero neither emits a seam nor starts the path: ARTEX-PAGE-PROMPT.md §5
+   has it "entering at the bottom of the hero", and the client's seam
+   decision supersedes that. The hero carries no blue mark of its own at
+   all now: .ax-hero__rule, the 104px accent line that sat under the CTAs,
+   is off at the client's request — see CONTENT.hero.rule.
 
-   Headings: the theme prints the page <h1> inside .vl_default_breadcrumb,
-   so every section heading here is an <h2>. With the hero gone there is
-   no second candidate for the page <h1>. See artex.html.
+   Headings: the hero is the page <h1>; 02–06 are <h2> and 04's steps are
+   <h3>. The brief had the hero as an <h2> on the premise that the theme
+   prints the page title as an <h1> inside .vl_default_breadcrumb. The
+   live page (ID 19019) was fetched and checked: it HAS NO SUCH BAND, and
+   its only <h1> sits in a container hidden on desktop, tablet and mobile,
+   so display:none kept it out of the accessibility tree and the page had
+   no <h1> at all. CONTENT.hero.titleTag carries the level and the note
+   beside it carries the reasoning.
 
    ES5 only, no dependencies. Builders are idempotent, each wrapped in
    try/catch; every visible string lives in CONTENT; everything reaching
@@ -40,6 +51,99 @@
   var SEAMS = false;
 
   var CONTENT = {
+
+    /* Client note: the hero was cut and then restored, and the strings
+       below arrived in two batches. Everything the client has actually
+       said is here; the two DRAFT marks are the only words that are ours.
+       `titleWas` and `ghostWas` are the copy this build DISPLACES. They
+       are kept, unrendered, because retiring a line and forgetting one
+       look identical six months later — flags 1 and 2 in the handover. */
+    hero: {
+      // A label, not a sentence: mono, uppercase, no full stop. It renders
+      // through the .ax-eyebrow + .ax-eyebrow__dot rule that 02–06 have
+      // left unused since their own eyebrows were blanked.
+      eyebrow: "THE EVOLUTION OF PENETRATION TESTING",
+      // The full stop is the client's. Kept.
+      title: "Beyond Traditional Penetration Testing.",
+      lede: "AI-powered penetration testing built for the modern enterprise.",
+
+      /* h1, not h2. The brief specified h2 because the theme prints the
+         page title as an <h1> inside .vl_default_breadcrumb — but the
+         live page (ID 19019) HAS NO BREADCRUMB BAND, and its only <h1>
+         sits in an Elementor container hidden on desktop, tablet and
+         mobile, so display:none keeps it out of the accessibility tree.
+         The page therefore had no <h1> at all and opened at level 2.
+         This is the case ARTEX-HERO-PROMPT.md §8 anticipated: “if the
+         page ever ships standalone with the breadcrumb suppressed, this
+         becomes the <h1>”. Set it back to "h2" the day a breadcrumb band
+         is added — and delete the hidden widget either way, or
+         un-hiding it would give the page two. */
+      titleTag: "h1",
+
+      // The §4.1 headline this one displaces — verbatim client copy from
+      // the original brief, superseded by the newer line above. NOT
+      // rendered. Flag 1: confirm it is retired, not forgotten.
+      titleWas: ["Think Like an Attacker.", "Validate Like Never Before."],
+
+      cta: {
+        label: "Request a Demo",            // the client's word and the client's URL
+        href: "/request-for-demo/"
+      },
+      cta2: {
+        /* The client asked for this label on 2026-12-18, replacing our
+           draft "Download the Whitepaper". ARTEX in caps to match every
+           other mention of the product on the page and in CONTENT.
+
+           MISMATCH, AND IT IS DELIBERATE, NOT AN OVERSIGHT: the label now
+           says Explore, the href is still the whitepaper PDF, and the
+           anchor still carries `download`. A visitor clicking "Explore
+           ARTEX" gets a 150 KB file saved to their machine, which is not
+           what the words promise. Three ways out, all one edit, none of
+           them mine to pick:
+             1. point href at "#ax-s03" and drop `download`/`target` — the
+                in-page anchor this label originally had (see ghostWas);
+             2. keep the PDF but drop `download`/`target` so it opens in
+                the browser rather than downloading;
+             3. keep both and put the word Download back in the label.
+           Flag 3 is still open either way: the "-1" suffix on the filename
+           is WordPress's collision marker, so something was uploaded
+           twice. Confirm this is the current document. */
+        label: "Explore ARTEX",
+        href: "https://cybrhawk.com/wp-content/uploads/2026/12/ARTEX_Enterprise_Whitepaper-1.pdf",
+        // Empty renders no meta chip at all — same convention as the blank
+        // eyebrows in 02–06. Removed at the client's request on 2026-12-18;
+        // the .ax-cta__meta rule stays in artex.css so a string here brings
+        // it straight back.
+        meta: "",
+        /* Kept, and NOT the visible chip: this is the only thing left that
+           tells anyone the link hands them a file. It is announced, never
+           shown, so removing the chip did not remove it. If the href stops
+           being a download (options 1 and 2 above) empty this too — an
+           announcement of a PDF that no longer downloads is worse than
+           none. */
+        vh: "(PDF, 150 KB, opens in a new tab)"
+      },
+
+      // The secondary CTA before the whitepaper replaced it. Its LABEL is
+      // now back in use above; its destination is not. Kept so the pairing
+      // the label was written for is still on the record — see the
+      // mismatch note in cta2. NOT rendered.
+      ghostWas: { label: "Explore ARTEX", href: "#ax-s03" },
+
+      /* The 104px accent rule that sat under the CTAs. OFF at the client's
+         request, 2026-12-18. false emits no element at all rather than
+         hiding one, so it costs nothing while it is off — same convention
+         as SEAMS, the blank eyebrows and cta2.meta. The CSS for it is
+         still in artex.css, entrance and reduced-motion entries included,
+         so true brings the whole thing back in one edit. */
+      rule: false,
+
+      // The page's one permitted loop: a breathing glow over the render's
+      // bright mass, 8s, ≤8% opacity delta, nothing moving. false removes
+      // the element outright rather than hiding it; prefers-reduced-motion
+      // stops it in CSS. See .ax-hero__glow in artex.css.
+      idle: true
+    },
 
     /* Client note: "Explain why traditional penetration testing needs to
        evolve." The six items are the client's, word for word. No heading
@@ -168,12 +272,16 @@
 
   // An empty eyebrow string renders no eyebrow at all, rather than an empty
   // rule and dot above the heading. Same convention as the gated items in 05.
-  function head(id, eyebrow, title) {
+  function head(id, eyebrow, title, mod, tag) {
     return (eyebrow
         ? '<p class="ax-eyebrow ax-rise"><span class="ax-eyebrow__dot" aria-hidden="true"></span>' +
           esc(eyebrow) + "</p>"
         : "") +
-      '<h2 class="ax-h2 ax-rise ax-rise--1" id="' + id + '-title">' + esc(title) + "</h2>";
+      (function () {
+        var t = tag || "h2";          // every section but the hero is an h2
+        return "<" + t + ' class="ax-h2' + (mod ? " " + mod : "") +
+          ' ax-rise ax-rise--1" id="' + id + '-title">' + esc(title) + "</" + t + ">";
+      }());
   }
 
   // The path where it crosses between sections. Decoration only, and off
@@ -183,6 +291,44 @@
   function seam(mod) {
     if (!SEAMS) return "";
     return '<span class="ax-seam ax-seam--' + mod + '" aria-hidden="true"></span>';
+  }
+
+  /* ---- 01 The hero ------------------------------------------------------
+     Copy left, the render showing through on the right. No console stage:
+     the one in ARTEX-PAGE-PROMPT.md §6 was built to hold a product
+     animation that still does not exist, and a frame around part of a
+     background image is a frame around nothing (flag 6).
+     .ax-hero__copy is one element more than the brief's markup contract
+     shows. It earns it twice: it is the 560px cap in one rule instead of
+     four, and it is what puts the copy above .ax-hero__glow in paint
+     order — the glow is an absolutely positioned earlier sibling, so
+     without a positioned wrapper it would sit over the headline.
+     ---------------------------------------------------------------------- */
+  function s01() {
+    var c = CONTENT.hero;
+    return (c.idle ? '<span class="ax-hero__glow" aria-hidden="true"></span>' : "") +
+      '<div class="ax-hero__copy">' +
+        head("ax-s01", c.eyebrow, c.title, "ax-hero__h", c.titleTag) +
+        '<p class="ax-hero__lede ax-rise ax-rise--2">' + esc(c.lede) + "</p>" +
+        '<div class="ax-cta-row ax-rise ax-rise--3">' +
+          '<a class="ax-cta ax-cta--primary" href="' + esc(c.cta.href) + '">' +
+            esc(c.cta.label) + "</a>" +
+          // Same origin on the live site, so `download` is honoured; target
+          // and rel are for the case where LiteSpeed serves the PDF inline.
+          '<a class="ax-cta ax-cta--ghost" href="' + esc(c.cta2.href) + '"' +
+            ' download target="_blank" rel="noopener">' +
+            "<span>" + esc(c.cta2.label) + "</span>" +
+            (c.cta2.meta
+              ? '<span class="ax-cta__meta" aria-hidden="true">' + esc(c.cta2.meta) + "</span>"
+              : "") +
+            (c.cta2.vh ? '<span class="ax-vh">' + esc(c.cta2.vh) + "</span>" : "") +
+          "</a>" +
+        "</div>" +
+        // Off by default — see CONTENT.hero.rule. It never drew a seam or
+        // started the path even when it was on: SEAMS is false, so it was
+        // the section's own full stop, not the first segment of anything.
+        (c.rule ? '<span class="ax-hero__rule" aria-hidden="true"></span>' : "") +
+      "</div>";
   }
 
   /* ---- 02 The industry problem ------------------------------------------ */
@@ -330,12 +476,48 @@
     for (i = 0; i < steps.length; i++) nearIo.observe(steps[i]);
   }
 
+  /* The hero fills what is left of the first screen, and what is left
+     depends on the theme: the sticky nav and the .vl_default_breadcrumb
+     band above it are not ours and their height is not knowable from CSS.
+     So it is measured here and written to --ax-hero-top, which artex.css
+     clamps around. Read once at mount and again on resize, never on
+     scroll — the number is a layout fact, not a scroll position.
+     Measuring the hero's own top is safe: nothing above it depends on the
+     height this feeds, so there is no loop to settle. */
+  var fitPending = 0;
+
+  function fit(sec) {
+    if (!sec) return;
+
+    function set() {
+      fitPending = 0;
+      var top = sec.getBoundingClientRect().top + (window.pageYOffset || 0);
+      // ZERO IS THE NORMAL ANSWER on /artex/ and must be written through:
+      // the page has no breadcrumb band and the theme header overlays
+      // rather than occupying flow, so the hero starts at the very top of
+      // the document and should be a full 100svh. An earlier `top > 0`
+      // guard here silently left the fallback in place and cost the hero
+      // the whole height of a band that is not on this page.
+      if (typeof top !== "number" || top < 0 || top !== top) return;   // NaN
+      sec.style.setProperty("--ax-hero-top", Math.round(top) + "px");
+    }
+
+    set();
+    window.addEventListener("resize", function () {
+      if (fitPending) return;
+      fitPending = window.requestAnimationFrame
+        ? window.requestAnimationFrame(set)
+        : window.setTimeout(set, 120);
+    });
+  }
+
   /* ---- Mount -----------------------------------------------------------
      The Elementor container carries the ax-s0N class; the <section> with
      the id and aria-labelledby is injected inside it, so the markup
      contract holds whether or not Elementor is in the picture.
      ---------------------------------------------------------------------- */
   var SECTIONS = [
+    { k: "ax-s01", b: s01 },
     { k: "ax-s02", b: s02 },
     { k: "ax-s03", b: s03 },
     { k: "ax-s04", b: s04 },
@@ -361,6 +543,7 @@
 
     sec = root.querySelector(".ax-sec");
     arm(sec);
+    if (def.k === "ax-s01") fit(sec);
     if (def.k === "ax-s04") near(sec);
     return true;
   }

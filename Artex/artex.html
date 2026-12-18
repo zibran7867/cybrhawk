@@ -4,9 +4,10 @@
   CybrHawk — ARTEX product page: local preview harness
   ---------------------------------------------------------------------
   For previewing artex.js + artex.css in a browser. This file is not
-  deployed; on the live site Elementor supplies the five containers.
+  deployed; on the live site Elementor supplies the six containers.
 
-  Scope: FIVE sections on one new page —
+  Scope: SIX sections on one new page —
+    01 Hero                        ax-s01
     02 The industry problem        ax-s02
     03 Introducing ARTEX           ax-s03
     04 How ARTEX works             ax-s04
@@ -15,24 +16,33 @@
   No existing page, widget or global stylesheet is touched. The `ax-`
   prefix is unused everywhere else in the repo.
 
-  The hero (01) was removed at the client’s request. The remaining five
-  keep the brief’s numbering rather than shifting up, so nothing else —
-  class, anchor id or container — had to be renamed. The page opens on
-  section 02, directly under the breadcrumb band, and 02 now carries on
-  its own the dark ramp it used to share with the hero.
+  The hero (01) was removed once at the client’s request and has been
+  restored: the client supplied the headline, the second CTA’s
+  destination and a background render, which were the three things it
+  was missing. Because the numbering was never shifted up while it was
+  gone, nothing had to be renamed to bring it back — one more container,
+  first in the DOM, and the page opens on 01 again, directly under the
+  breadcrumb band. Section 02 keeps the whole dark ramp it was given
+  when the hero went; the hero’s own ramp ends on the colour 02 starts
+  with, pinned there by a scrim, so the two meet without a band. See
+  THE PLATE at the top of artex.css.
 
   Elementor setup
   ---------------
-  1. Add FIVE containers to the ARTEX page, in order, one per section:
+  1. Add SIX containers to the ARTEX page, in order, one per section:
 
        Content Width : Full Width
        Padding       : 0
        Background    : none
-       CSS Classes   : ax-s02 … ax-s06   (Advanced → CSS Classes)
+       CSS Classes   : ax-s01 … ax-s06   (Advanced → CSS Classes)
 
-     Leave every one of them empty. artex.js builds each section inside
-     its container, injects the <section> that carries the id and
-     aria-labelledby, and resets the .e-con-inner padding itself.
+     Leave every one of them empty — including ax-s01, which is
+     container #1 of six. Its background in particular must stay set to
+     none: the hero’s plate is a CSS background inside the injected
+     markup, and an Elementor section background would paint over it.
+     artex.js builds each section inside its container, injects the
+     <section> that carries the id and aria-labelledby, and resets the
+     .e-con-inner padding itself.
 
   2. Ship the CSS and JS as two "Simple Custom CSS and JS" snippets and
      register them for the ARTEX page ID in
@@ -41,18 +51,52 @@
        PAGE_ID => array( CSS_ID, JS_ID ), // /artex/ — ARTEX Page
 
      (Snippet IDs are the post IDs in Custom CSS & JS → All Custom Code;
-     hover the title → "post=12345".) The ARTEX page does not exist yet,
-     so PAGE_ID is still unknown — flag 8. Until the rule is added, the
-     snippets load on every page, which is the plugin's safe default but
-     is not what we want for this one.
+     hover the title → "post=12345".) PAGE_ID is 19019 — the page now
+     exists and the ID is in the preview URL. The rule is still NOT
+     registered, and it shows: every other page's snippet downloads and
+     parses on /artex/ too, the services page's cs-hr hero among them.
+     Checked on the live page: none of them RENDER anything here, because
+     their mount hooks are container classes this page does not carry.
+     The cost is bytes and parse time, not stray markup. Still worth
+     closing.
 
   3. Then LiteSpeed → Purge All. Without it the page keeps serving the
      cached HTML and neither snippet appears.
 
-  4. HEADINGS. The theme prints the page title as an <h1> inside
-     .vl_default_breadcrumb, and every heading this build injects is an
-     <h2>, with <h3> per step. With the hero gone there is no second
-     candidate for the page <h1>, on this template or a standalone one.
+  4. HEADINGS. The hero is the page <h1>, which reverses the brief. The
+     live page is why: /artex/ (page ID 19019) was fetched and has NO
+     .vl_default_breadcrumb band at all — the hero container is the
+     first element in the Elementor document — and the one <h1> in its
+     markup sits in a container carrying elementor-hidden-desktop,
+     -tablet AND -mobile, so display:none keeps it out of the
+     accessibility tree. The page had no <h1> and opened at level 2.
+     Order as shipped — 01 <h1>, 02 to 06 <h2>, 04’s six steps <h3>.
+     Two things follow:
+       · DELETE that hidden hero widget. It repeats this headline word
+         for word, and un-hiding it would give the page two <h1>s.
+       · If a breadcrumb band is ever added to this template, set
+         CONTENT.hero.titleTag back to "h2" in artex.js. One word.
+
+  5. PRELOAD. The hero’s render is the page’s largest above-the-fold
+     paint and it is a CSS background, so the browser does not find it
+     until the snippet CSS has downloaded and parsed. The preload in
+     home-page/preload-css-js.php is gated on CYBRHAWK_ARTEX_PAGE_ID,
+     now set to 19019.
+
+  6. CONTAINER WIDTH. The six containers on the live page are
+     e-con-boxed, not the Full Width step 1 asks for. It does not
+     matter: .ax-s0N.e-con > .e-con-inner is reset to width 100%,
+     max-width none and padding 0, so a boxed container behaves like a
+     full one and the hero still bleeds. Worth knowing before someone
+     “fixes” it.
+
+  7. HERO HEIGHT. The hero fills the screen: min-height is
+     100svh minus whatever sits above it, which artex.js measures into
+     --ax-hero-top. On the live page that measures 0 — the hero is the
+     first element in the document and the header overlays it — so the
+     hero is a full 100svh. In this harness the fake band measures
+     240px and the hero is 100svh - 240. Both were verified to land the
+     section’s bottom edge exactly on the fold.
 
   One deliberate departure from the markup contract
   -------------------------------------------------
@@ -76,8 +120,10 @@
 
   What happens with JS off
   ------------------------
-  The five Elementor containers are empty and stay empty — the same as
-  every other section on this site family. Nothing half-renders.
+  The six Elementor containers are empty and stay empty — the same as
+  every other section on this site family. Nothing half-renders, and
+  that includes the hero: its plate lives inside the injected markup, so
+  with JS off there is no orphaned background either.
 
   Also check before launch
   ------------------------
@@ -88,10 +134,32 @@
     own note says engineering must sign them off.
   - The matrix ships with the client's disclaimer visible beneath it and
     no competitor named.
-  - The hero’s copy, its two CTAs and the "Beyond Traditional Penetration
-    Testing." alternate headline went with section 01. The page now has
-    no call to action of its own — if one is still wanted, it belongs in
-    the site’s existing CTA container below section 06.
+  - THE SECOND CTA SAYS ONE THING AND DOES ANOTHER. The client set its
+    label to "Explore ARTEX" and had the "PDF · 150 KB" chip removed, but
+    its href is still the whitepaper PDF and the anchor still carries
+    `download`. Clicking it saves a 150 KB file, which is not what the
+    word Explore promises. One edit fixes it, and the choice is the
+    client's — the three options are written out beside cta2 in artex.js.
+    Until then the only thing announcing the download is the visually
+    hidden span, which was deliberately NOT removed with the chip.
+  - The whitepaper filename ends in "-1", which is WordPress’s collision
+    suffix: something was uploaded twice. Confirm it is the current
+    document before it goes behind a hero button.
+  - "Think Like an Attacker. / Validate Like Never Before." was the
+    client’s original hero headline and is displaced by their newer
+    "Beyond Traditional Penetration Testing." Both sit in CONTENT.hero;
+    only one renders. Confirm the older line is retired, not forgotten.
+  - The hero render carries RED — cracked panels and ember debris at
+    centre-right — on a page whose whole argument is that one blue means
+    ARTEX. It ships contained, not removed: see --ax-plate-filter in
+    artex.css, which has the measurements and the one-token switch to
+    the flatter, safer option. Client’s call.
+  - The render is 1672px wide, a 1x asset for a full-bleed hero. Fine as
+    atmosphere, visibly soft on a 2x display. The markup is ready for a
+    larger master if one exists.
+  - The "product animation" the client asked for still does not exist.
+    The hero builds its motion from the one still render that does; if
+    the console is wanted on screen, that is an asset request.
   - ARTEX is absent from components/mega-menu/ and from
     cybrhawk_ccj_rules(). Both are launch dependencies outside this
     build.
@@ -120,7 +188,12 @@
     }
     .preview-header span { font-weight: 500; font-size: 14px; opacity: .7; }
     /* Stand-in for the theme's breadcrumb band, which holds the page <h1>. */
+    /* Stand-in for the theme’s breadcrumb band. box-sizing matters here:
+       content-box made this 376px, not the 240px it is written as, which
+       is most of a short laptop screen and made the hero below it look
+       cut off in preview for a reason the live page would not share. */
     .preview-crumb {
+      box-sizing: border-box;
       display: grid; place-content: center; gap: 8px;
       min-height: 240px; padding: 96px 24px 40px; text-align: center;
       background: #11182e; color: #fff;
@@ -137,12 +210,8 @@
 <body>
   <header class="preview-header">CybrHawk <span>Fake 72px site header</span></header>
 
-  <div class="preview-crumb">
-    <h1>ARTEX</h1>
-    <p>Fake .vl_default_breadcrumb band — the page's only &lt;h1&gt;</p>
-  </div>
-
-  <!-- The five new containers. Empty on the live site, exactly like this. -->
+  <!-- The six new containers. Empty on the live site, exactly like this. -->
+  <div class="e-con e-con-full ax-s01"></div>
   <div class="e-con e-con-full ax-s02"></div>
   <div class="e-con e-con-full ax-s03"></div>
   <div class="e-con e-con-full ax-s04"></div>
