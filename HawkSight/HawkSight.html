@@ -1,0 +1,378 @@
+<!doctype html>
+<!--
+  =====================================================================
+  CybrHawk — HawkSight product page: local preview harness
+  ---------------------------------------------------------------------
+  For previewing HawkSight.js + HawkSight.css in a browser. This file is
+  NOT deployed; on the live site Elementor supplies the containers. Same
+  role HawkStrike/HawkStrike.html and Artex/artex.html play.
+
+  Scope: TEN sections on a new page,
+  /hawksight-network-security-policy-exposure-management/.
+  No existing section, widget or global stylesheet is touched, and
+  `hsg-` is unused anywhere else in the repo (hs- is HawkStrike, hk- is
+  HawkINT, ax- is ARTEX).
+
+  Elementor setup
+  ---------------
+  1. Add TEN containers to the page, in order. Each one:
+
+       Content Width : Full Width
+       Padding       : 0
+       Background    : none
+       CSS Classes   : hsg-s01 … hsg-s10   (Advanced → CSS Classes)
+
+     Leave every one of them EMPTY. HawkSight.js builds each section
+     inside its container, adds the id and aria-labelledby, and resets
+     the .e-con-inner padding itself.
+
+     hsg-s08 is gated off (see "Decisions" below) and renders nothing at
+     all — no placeholder, no "coming soon". Add its container anyway so
+     the section can be switched on with one boolean and no page edit.
+
+  2. Ship the CSS and JS as two "Simple Custom CSS and JS" snippets and
+     register them for the new page ID in
+     home-page/home-page-snippet.php, in cybrhawk_ccj_rules():
+
+       PAGE_ID => array( CSS_ID, JS_ID ), // /hawksight-…/ — HawkSight Page
+
+     (Snippet IDs are the post IDs in Custom CSS & JS → All Custom Code;
+     hover the title → "post=12345".) Then LiteSpeed → Purge All.
+
+     DO NOT SKIP THIS. A snippet that is not listed anywhere in
+     cybrhawk_ccj_rules() keeps loading on EVERY page — that is the
+     file's documented safe default — so an unregistered HawkSight
+     snippet leaks ~30 KB onto all 100+ pages of the site.
+
+  3. SEO fields, set in the page's SEO plugin, NOT injected by JS:
+
+       Slug      /hawksight-network-security-policy-exposure-management/
+       Title     HawkSight | Network Security Policy & Exposure Management
+       Meta      HawkSight turns fragmented firewall configurations into
+                 policy risk, vulnerability and control evidence for
+                 FortiGate and Palo Alto estates.
+       OG title  HawkSight — See beyond the firewall.
+       OG desc   Network security policy and exposure management. Analyse
+                 firewall policy risk, correlate CVEs and collect mapped
+                 control evidence.
+       OG image  1200×630 — DOES NOT EXIST YET, see decision 3
+       Canonical self        Robots  index, follow
+
+  4. Paste HawkSight-schema.html into the page head (one
+     application/ld+json @graph: SoftwareApplication, FAQPage,
+     BreadcrumbList, ItemList). No aggregateRating, no offers — there
+     are no reviews and no public price, and fabricating either is a
+     manual-action risk.
+
+  5. Once a hero poster exists, preload it in wp_head following the
+     pattern already in home-page/preload-css-js.php:
+
+       <link rel="preload" as="image" fetchpriority="high"
+             href="…/2026/12/HawkSight-stage.webp">
+
+     The stage declares aspect-ratio: 16/9 in CSS, so it contributes
+     zero CLS whether the poster arrives, 404s or never ships.
+
+  6. The page <h1> stays in the theme breadcrumb band
+     (.vl_default_breadcrumb). Every section heading here is an <h2> and
+     every sub-block an <h3> — see decision 1.
+
+  The one device: the evidence chain
+  ----------------------------------
+  Every assertion on this page carries its evidence state in a 1px rail
+  down its left edge.
+
+      SOLID  accent   HawkSight observed it
+      DASHED accent   HawkSight inferred it
+      DOTTED muted    a person has to confirm it
+
+  Where each one runs, and why:
+
+    01  solid   the hero copy — the product's own claim about itself
+    02  dashed  all four problems. HawkSight has observed none of this
+                yet; it is the condition, not a finding
+    03  solid   the pipeline, plus THE LEGEND — the only place the three
+                styles are named. Every state also carries a text label,
+                because a 1px dash pattern is invisible to a screen
+                reader and to plenty of sighted people
+    04  solid   the six check families; DOTTED on the two caveats, which
+                are the first place the page admits a bound
+    05  solid, solid, solid, DOTTED — software version, known
+                exploitation and policy permission are collected;
+                topology and NAT are not. The chain visibly stops short
+                of reachability, which is the section's whole argument.
+                The footnote (EPSS, exposure validation) is dotted too
+    06  solid   the framework table; the five evidence pills split
+                three ways — pass/fail solid, unknown dashed,
+                attestation due and approved exception dotted
+    07  per card, by who supplies the evidence: CISO and network
+                engineering solid, GRC dotted (an accountable owner
+                attests), operations dashed (approval is correlated,
+                not observed)
+    08  solid metrics, DOTTED limitations (gated, see decision 2)
+    09  solid   the five pilot phases; DOTTED on the ecosystem block —
+                HawkINT, HawkStrike and UCD are proposed, not
+                established, and the line says so before the sentence
+    10  no rail. The FAQ answers questions, it does not assert.
+
+  Strip the text and the argument is still legible: automated evidence
+  is bounded, attestation needs an owner.
+
+  Blue means exactly one thing — evidence HawkSight collected itself.
+  Never an attestation, never an unknown, never a problem in §02. No
+  amber, no green, no second accent; §08 carries severity by weight and
+  position, not by a colour ramp.
+
+  Grounds — the house system, not a new one
+  -----------------------------------------
+  HawkSight is a product page, so it takes the SIEM family's grounds and
+  neutrals EXACTLY as siem-xdr.css, siem-cloud.css, siem-ndr.css and
+  incident-response.css declare them. Those four share one neutral set;
+  this is now the fifth page on it. White by default, #f6f8fc for tint
+  bands, #070b18 / #0d1330 night for a few anchor sections:
+
+      01 Hero          night, gradient — every sibling hero is dark
+      02 Problem       white
+      03 How it works  tint
+      04 Policy        white
+      05 Exposure      night — the CVE/KEV console moment
+      06 Governance    white — the framework table reads as a document
+      07 Who it's for  tint
+      08 Sample        white  (gated off)
+      09 Pilot + CTA   night — the CTA band lands on dark, as the
+                       siblings' do
+      10 FAQ           white
+
+  Dark at 01, 05 and 09: three evenly spaced anchors, the same rhythm
+  siem-xdr uses at 01, 03, 05, 08.
+
+  Adopted verbatim from the SIEM sheets, with their measured contrast
+  ratios: #0d1330 headings, #5b6478 body, #ffffff / #c3cadb / #9aa3bd on
+  dark, #e6eaf2 borders, #0c68ff accent, #0a58d6 as blue text on light,
+  #6ea8ff as blue text on dark, and the 48px tick ruler at .05 / .08.
+  An earlier pass used #f3f7ff for the tint and #60a5fa for blue on dark
+  — both exist in the repo, but in home-page/services/ARTEX, not in the
+  product-page family this page belongs to. Corrected.
+
+  No component rule names a ground. They read --hsg-c-* context tokens,
+  which the three dark sections redefine in ONE block — the same
+  mechanism as .xd-section--dark. That is why the sheet contains no
+  per-section colour override at all, and why moving a section between
+  grounds is a one-line change.
+
+  The tint bands are not blank: each carries one very faint blue wash,
+  masked to transparent at both ends so it ends clean where it meets the
+  white above and below it. The 48px tick ruler runs on the dark grounds
+  only — on white it reads as a printing fault rather than an instrument.
+
+  Hero, as built — three things removed at the client's request
+  -------------------------------------------------------------
+  The hero is COPY ONLY: eyebrow, headline, sub-headline, paragraph, on
+  the solid rail. Removed, by request:
+
+    · the product stage (the empty "hawksight / policy" frame)
+    · the two hero buttons
+    · the mono trust strip
+
+  Nothing was deleted. Three booleans at the top of CONTENT.hero —
+  showStage, showCtas, showTrust — are false; the strings, the stage
+  builder and every rule in HawkSight.css are still in place, so each
+  comes back with one edit. The hero drops its 5/7 split automatically
+  when the stage is off (the two-column rule is keyed to
+  .hsg-hero--split, which JS only adds when the stage renders), and the
+  blue radial moved from 70% 14% — behind the stage's corner — to 26% 16%
+  so it lifts the copy instead of glowing over empty band.
+
+  TWO CONSEQUENCES WORTH A DECISION:
+
+    a) The page's ONLY call to action is now the band at the end of §09.
+       A visitor who does not scroll the full page is never asked to do
+       anything. That may be exactly what is wanted if a global
+       Elementor CTA sits above or below this page — but if not, it is
+       worth knowing before launch.
+    b) The trust strip carried the only above-the-fold statement of what
+       HawkSight supports — "Fortinet FortiGate · Palo Alto PAN-OS /
+       Panorama · 10 mapped frameworks". That information is NOT lost:
+       it is still in §07's coverage line and in FAQ answers 2 and 6.
+       It is simply no longer in the first screen.
+
+  No copy was deleted from the page as a whole, and the grid ruler and
+  the final CTA band were explicitly kept.
+
+  Drafts — approve or replace before launch
+  -----------------------------------------
+  All of these are web-only connective copy. None is in the two PDFs.
+  Every one is marked `// DRAFT — client approval` in the CONTENT block.
+
+    · the hero sub-headline, "Turn fragmented firewall configurations
+      into actionable security intelligence."
+    · all four §02 point headings. The fourth row's BODY is a draft too:
+      "Audit evidence is reconstructed at audit time rather than
+      collected continuously" is only implied by the source's "Audit
+      preparation → collect mapped control evidence", not stated.
+      Approve the row or cut it.
+    · the §03 legend — "Observed / Inferred / Confirmed by a person"
+      and their one-line descriptions. The three STATES are the
+      product's, from §06; the names given to them here are ours.
+    · the three §07 card evidence lines ("Evidence collected by
+      HawkSight", "Evidence supplied by an accountable owner",
+      "Evidence derived by correlation").
+
+  Everything else on the page is reproduced from HAWKSIGHT-CONTENT.md
+  exactly. No figure, customer name, percentage or competitor name is
+  invented anywhere in these three files.
+
+  Decisions for the client — raised, not resolved
+  -----------------------------------------------
+  1. HERO HEADING LEVEL. Built for the breadcrumb template: the theme
+     prints the page title as <h1> in .vl_default_breadcrumb, so the
+     hero is an <h2>. If the page ships standalone full-width instead,
+     set CONTENT.headingTag = "h1" — one string, nothing else changes.
+     OPEN.
+  2. DOES §08 SHIP? CONTENT.sample.publish is FALSE. "61 findings, 42
+     CVEs, 11 known exploited" from a two-firewall sample is the most
+     persuasive content on this page and the most exposed: the source
+     explicitly forbids reading it as a benchmark. Recommendation is to
+     keep it in the gated whitepaper and link to that from the page.
+     One boolean ships it, disclaimer and all. OPEN.
+  3. NO HERO ASSET EXISTS. No screenshot, no product animation, no OG
+     image. RESOLVED for now by removing the stage — see "Hero, as
+     built" below. The OG image is still missing and is still needed.
+     OPEN for OG only.
+  4. IS CVE CORRELATION PAN-OS-ONLY? The whitepaper evidences PAN-OS
+     only. §05's body currently generalises to both platforms. If
+     FortiGate correlation is not live this is a false claim and the
+     sentence must narrow to PAN-OS. Needs engineering. OPEN.
+  5. MEGA-MENU ENTRY. HawkSight has no item in components/mega-menu/.
+     Out of scope for this build; it is a launch dependency. OPEN.
+  6. WHITEPAPER GATING. Downloadable, form-gated, or not offered? It
+     changes the secondary CTA on three sections. Nothing is linked to
+     it yet, so nothing has to be undone either way. OPEN.
+  7. POSITIONING AGAINST HAWKSTRIKE AND ARTEX. HawkStrike is sold as
+     automated pen testing and security validation, ARTEX as AI-powered
+     penetration testing, and HawkSight's whitepaper names HawkStrike as
+     a PROPOSED integration for exposure validation. A visitor who sees
+     all three pages will ask which one validates exposure. Not a CSS
+     problem — the client's answer may rewrite §09's ecosystem
+     paragraph. OPEN.
+  8. DRAFT STRINGS. Listed above. OPEN.
+  9. THE SOURCE CONTRADICTS ITSELF ON ONE WORD — found during the build,
+     not in the brief's list. HAWKSIGHT-CONTENT.md §0.3 rule 1 says the
+     word "compliant" must not appear on this page. §10 question 3 is
+     "Does HawkSight make my organisation compliant?" — the word,
+     verbatim, in copy the brief says to reproduce exactly.
+     Shipped as written. The rule exists so the page never CLAIMS
+     compliance; here the word is a question whose answer begins "No.",
+     which serves the rule rather than breaking it, and it is the exact
+     phrase a prospect searches. If the ban is meant literally, the
+     question becomes "Does HawkSight certify my organisation?" and the
+     FAQPage block in HawkSight-schema.html must change in the same
+     edit or the rich result breaks. One-line fix either way. OPEN.
+
+  Also check
+  ----------
+  · SIZES, unminified, against the brief's 18 KB / 18 KB. Both are
+    over, and the JS cannot be brought under:
+
+               shipped   comments stripped   gzipped   budget
+      CSS      35.1 KB         21.5 KB        9.7 KB    18 KB
+      JS       37.1 KB         28.0 KB       11.7 KB    18 KB
+
+    (Moving onto the house grounds cut CSS code slightly — every
+    per-section colour override collapsed into one context-token block —
+    and spent it again on the comment explaining the system. Removing
+    the stage and hero CTAs did NOT shrink either file: their rules and
+    strings are kept so the three booleans can bring them back.)
+
+    The decisive number is this one: CONTENT — the object holding every
+    visible string on the page, and nothing else — is 18.6 KB on its
+    own. That is the whole JS budget spent before a single builder,
+    helper or observer is written. Ten sections of copy, four tables and
+    six FAQ answers do not fit in 18 KB in a file whose house convention
+    is that all copy lives in JS. The budget was set for a page with
+    less to say.
+    No library is used, nothing is minified, and the overage was NOT
+    bought back by deleting handover comments or dropping a named
+    section — both of those were the client's to decide, not mine.
+    If the number has to come down: minify at deploy (that is what the
+    gzip column already approximates), or move CONTENT into a PHP
+    wp_localize_script payload so the copy is server-rendered and the
+    snippet carries behaviour only. The second is a real option and it
+    would also put the copy in the DOM for crawlers without JS.
+  · JS off: the containers are empty and stay empty, exactly as for
+    every other section on this site family. Nothing SEO-relevant hides
+    behind the IntersectionObserver — the whole page is built on
+    DOM-ready, and the FAQ is <details>, whose content is indexable.
+  · The entrance arms itself: .is-armed is added by JS immediately
+    before observing, and the resting style is the final state. A
+    section that is never armed is never invisible.
+  · One IntersectionObserver for the whole page, not one per element.
+  · prefers-reduced-motion: reduce → every section at its final state,
+    every rail drawn, nothing moving.
+  · Click tracking: every button carries data-hsg-cta for GTM
+    (hero-primary, hero-secondary, footer-primary).
+  · The trust strip is mono text, not vendor logos: we hold no logo
+    rights from Fortinet or Palo Alto, and the framework table is text
+    for the same reason — a logo strip implies an endorsement none of
+    those bodies has given.
+  · §12.7 of the content file: the ten framework names live in ONE
+    array (CONTENT.gov.frameworks) so the count and the list cannot
+    drift apart.
+  =====================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HawkSight — preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="HawkSight.css">
+  <style>
+    /* Preview only. The live page loads no web font — the sections all
+       inherit, and Figtree is pulled in here only because the theme has
+       it, so the harness looks like the real page. */
+    body { margin: 0; font-family: "Figtree", sans-serif; }
+    .preview-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; padding: 0 24px; box-sizing: border-box;
+      background: rgba(7, 11, 24, .85); color: #fff;
+      font-weight: 700; font-size: 18px;
+    }
+    .preview-header span { font-weight: 500; font-size: 14px; opacity: .7; }
+    /* Stand-in for the theme's breadcrumb band, which holds the page <h1>. */
+    .preview-crumb {
+      display: grid; place-content: center; gap: 8px;
+      min-height: 240px; padding: 96px 24px 40px; text-align: center;
+      background: #11182e; color: #fff;
+    }
+    .preview-crumb h1 { margin: 0; font-size: 34px; }
+    .preview-crumb p { margin: 0; font-size: 13px; color: #8c98b8; }
+  </style>
+</head>
+<body>
+  <header class="preview-header">CybrHawk <span>Fake 72px site header</span></header>
+
+  <div class="preview-crumb">
+    <h1>HawkSight</h1>
+    <p>Fake .vl_default_breadcrumb band — the page's only &lt;h1&gt;</p>
+  </div>
+
+  <!-- The ten new containers. Empty on the live site, exactly like this. -->
+  <div class="e-con e-con-full hsg-s01"></div>
+  <div class="e-con e-con-full hsg-s02"></div>
+  <div class="e-con e-con-full hsg-s03"></div>
+  <div class="e-con e-con-full hsg-s04"></div>
+  <div class="e-con e-con-full hsg-s05"></div>
+  <div class="e-con e-con-full hsg-s06"></div>
+  <div class="e-con e-con-full hsg-s07"></div>
+  <!-- hsg-s08 is gated off (decision 2); it renders nothing at all. -->
+  <div class="e-con e-con-full hsg-s08"></div>
+  <div class="e-con e-con-full hsg-s09"></div>
+  <div class="e-con e-con-full hsg-s10"></div>
+
+  <script src="HawkSight.js"></script>
+</body>
+</html>

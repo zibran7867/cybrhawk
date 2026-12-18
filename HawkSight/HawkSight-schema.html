@@ -1,0 +1,137 @@
+<!--
+  CybrHawk — HawkSight structured data.
+  Paste this block, as-is, into the page head of
+  /hawksight-network-security-policy-exposure-management/.
+
+  One application/ld+json @graph, four nodes:
+    SoftwareApplication · FAQPage · BreadcrumbList · ItemList
+
+  NO aggregateRating and NO offers. There are no public reviews and no
+  public price; fabricating either is a manual-action risk.
+
+  The six FAQ answers below are reproduced CHARACTER FOR CHARACTER from
+  CONTENT.faq.items in HawkSight.js, which is what renders into the DOM.
+  Edit both or neither — a mismatch is what gets an FAQ rich result
+  pulled. The ItemList is the four pipeline steps from §03: ItemList,
+  not HowTo, because Google retired HowTo rich results.
+
+  Update the three URLs below if the slug changes.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://cybrhawk.com/hawksight-network-security-policy-exposure-management/#software",
+      "name": "HawkSight",
+      "applicationCategory": "SecurityApplication",
+      "description": "Network security policy and exposure management. HawkSight analyses firewall policy risk, correlates software versions with vulnerability intelligence and collects mapped control evidence across Fortinet FortiGate and Palo Alto PAN-OS and Panorama estates.",
+      "url": "https://cybrhawk.com/hawksight-network-security-policy-exposure-management/",
+      "operatingSystem": "Web",
+      "publisher": {
+        "@type": "Organization",
+        "name": "CybrHawk",
+        "url": "https://cybrhawk.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cybrhawk.com/hawksight-network-security-policy-exposure-management/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is network security policy and exposure management?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the practice of analysing firewall configurations to identify policy risk, correlating software versions with vulnerability intelligence, and organising the results as control evidence for governance and audit. HawkSight performs this across heterogeneous firewall estates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which firewalls does HawkSight support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HawkSight demonstrates configuration analysis for Fortinet FortiGate and Palo Alto PAN-OS and Panorama. Supported versions and collection methods are confirmed during technical discovery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does HawkSight make my organisation compliant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. HawkSight maps selected firewall-related checks to ten frameworks and produces control evidence. Mapped-control pass rates do not represent organization-wide compliance, and HawkSight does not issue certifications or audit opinions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does HawkSight prioritise firewall vulnerabilities?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It associates firewall software versions with known CVEs, known exploited vulnerability entries and ransomware-related indicators, then supports a workflow of confirming applicability, assessing reachability and asset importance, reviewing compensating controls and assigning ownership."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can HawkSight tell me which firewall rules are unused?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It classifies rule activity only where historical evidence is sufficient. Unknown usage is not proof that a rule is unused, so hit-count availability, observation windows and collection freshness are tracked alongside every usage classification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which frameworks does HawkSight map to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PCI DSS, ISO/IEC 27001, SOC 2, HIPAA, GDPR, DORA, NIS2, NERC CIP, NIST SP 800-53 and SOX ITGC — selected network access, logging, configuration and change controls in each."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://cybrhawk.com/hawksight-network-security-policy-exposure-management/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cybrhawk.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://cybrhawk.com/products/" },
+        { "@type": "ListItem", "position": 3, "name": "HawkSight" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://cybrhawk.com/hawksight-network-security-policy-exposure-management/#pipeline",
+      "name": "HawkSight assessment pipeline",
+      "description": "A conceptual assessment pipeline, independent of a specific deployment topology.",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Collect",
+          "description": "Configurations collected from FortiGate and Palo Alto are normalised into a common representation, enabling cross-device review of rules, actions, address and service objects, NAT, routes and interfaces."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Analyze",
+          "description": "Policy checks produce findings with severity and affected entities. Software version intelligence adds vulnerability context."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Prioritize",
+          "description": "Findings, configuration comparisons and control evidence are organised for remediation decisions."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Govern",
+          "description": "Selected controls consume assessment results and attestation evidence, supporting review and change decisions."
+        }
+      ]
+    }
+  ]
+}
+</script>
